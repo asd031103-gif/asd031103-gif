@@ -1,7 +1,7 @@
 <p align="center"><img src="./banner.svg" width="100%" alt="It&#39;s-a me, Yubin!" /></p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=14&duration=3000&pause=800&color=FF1744&center=true&vCenter=true&width=680&lines=Fixing+bugs...;Thank+you!+But+my+bug+is+in+another+castle.;Leveling+up%2C+one+bug+at+a+time." alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=14&duration=3000&pause=800&color=FF1744&center=true&vCenter=true&width=680&lines=Fixing+bugs..." alt="typing" />
 </p>
 
 ### 🍄 About me
