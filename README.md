@@ -5,9 +5,7 @@
 </p>
 
 ### 🍄 About me
-- 🏫 Hansung Univ. · Frontend Developer
-- 🛠️ React · JavaScript · CSS
-- 🏰 Currently building **Dogether** — 할 일을, 함께.
+- 🏫 Hansung Univ.
 
 ### ⭐ Power-ups
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
