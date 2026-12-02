@@ -21,6 +21,8 @@ Hansung Univ. · CSE · Web Engineering Student
 - 판정 오류 원인 분석, 검색 재현율 80% → 100% (이후 Code Map으로 대체)
 - 화면 매핑·자동 채점 도구 개발
 - 블라인드 정답지 2인 라벨링, 최종 검증 세트로 사용
+- 검색·판정 규칙 효과를 나눠 재는 단계별 실험 설계 (이후 Code Map으로 대체)
+- 요구사항 추출 파이프라인에 정규화·JSON 내보내기·단독 실행 API 추가
 
 ### 🌳 Codetree
 [![Codetree](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree)
