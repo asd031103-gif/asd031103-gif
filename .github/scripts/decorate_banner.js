@@ -61,15 +61,20 @@ for (let i = 0; i < 34; i++) {
   flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${SNOW[i % 2]}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
 }
 
-// ④ 글자 위 눈: 위에 다른 점이 없는(위가 뚫린) 글자 점마다 얇은 눈 모자가 천천히 쌓였다 같이 사라짐
+// ④ 글자 위 눈: 위가 뚫린 글자 점마다 얇은 눈이 천천히 쌓였다 같이 사라짐 (산타 모자 쓴 I 윗줄은 뺌)
 const dots = [...svg.slice(head, svg.indexOf("<g>")).matchAll(/x="(\d+)" y="(\d+)"/g)].map((m) => [+m[1], +m[2]]);
 const has = new Set(dots.map(([x, y]) => `${x},${y}`));
 let caps = "";
-dots.filter(([x, y]) => !has.has(`${x},${y - 10}`)).forEach(([x, y], i) => {
+dots.filter(([x, y]) => !has.has(`${x},${y - 10}`) && !(y === 41 && x >= 463 && x <= 503)).forEach(([x, y], i) => {
   const on = (15 + rand() * 50).toFixed(2), k = n + 1000 + i;
   css += `@keyframes q${k}{0%,${on}%{opacity:0}${(+on + 3).toFixed(2)}%,86%{opacity:1}94%,100%{opacity:0}}.q${k}{animation-name:q${k}}`;
   caps += `<rect class="q q${k}" x="${x - 0.5}" y="${y - 3.5}" width="9" height="4.5" rx="2" fill="${SNOW[i % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
 });
+
+// ⑤ I 위 산타 모자: 작은 도트, 꼬리가 오른쪽으로 축 늘어지고 방울이 대롱
+const HAT = ["..RRRR....", ".RRRRRRR..", ".RRRRRRRRr", "RRRRRRRR.W", "WWWWWWWW.."];
+const HC = { R: "#e5534b", r: "#c93c37", W: "#ffffff" };
+const hat = HAT.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${475 + k * 3}" y="${41 - (HAT.length - r) * 3}" width="2.6" height="2.6" rx=".7" fill="${HC[c]}"${c === "W" ? ' stroke="#c9d1d9" stroke-width=".5"' : ""}/>`)).join("")).join("");
 
 const style =
   `<style>` +
@@ -77,6 +82,6 @@ const style =
   `.q{opacity:0;animation-duration:${CYCLE}s;animation-timing-function:linear;animation-iteration-count:infinite}${css}` +
   `</style>`;
 
-svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${caps}${flakes}${grass}</g></svg>`);
+svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${caps}${hat}${flakes}${grass}</g></svg>`);
 fs.writeFileSync(out, svg);
 console.log("ok", out, svg.length, "bytes", "max height", Math.max(...heights));
