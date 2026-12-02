@@ -37,7 +37,7 @@ Web Engineering Student @ Hansung Univ.
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/garden.svg" width="100%" alt="Weekly Pots — Codetree solves grow a pot each week" />
 
 ## 📊 Top Languages
-<img src="./langs.svg" alt="Top Languages" />
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
 <br>
 
