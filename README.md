@@ -39,6 +39,8 @@ Web Engineering Student @ Hansung Univ.
 ## 📊 Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
+
 <br>
 
 <picture>
