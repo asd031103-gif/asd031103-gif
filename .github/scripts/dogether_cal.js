@@ -39,18 +39,18 @@ function calendar(days) {
   const ym = Object.entries(months).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] || new Date().toISOString().slice(0, 7);
   const [Y, M] = ym.split("-").map(Number), first = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay(), last = new Date(Date.UTC(Y, M, 0)).getUTCDate();
   const P = 26, y0 = 50, rows = Math.ceil((first + last) / 7);
-  const W = 7 * P - 1, tw = [..."DOGETHER"].reduce((a, ch) => a + (glyph(ch)[0].length + 1) * 3, -3);
+  const W = 7 * P - 3, tw = [..."DOGETHER"].reduce((a, ch) => a + (glyph(ch)[0].length + 1) * 3, -3);
   let b = dot("DOGETHER", W - tw, 0, 3, "#39d353") + `<text x="${W}" y="40" text-anchor="end" class="g">${MON[M - 1]} ${Y} · my commits ${months[ym] || 0}</text>`;
   ["S", "M", "T", "W", "T", "F", "S"].forEach((d, i) => (b += `<text x="${i * P + 11.5}" y="${y0 + 8}" text-anchor="middle" class="t">${d}</text>`));
   for (let d = 1; d <= last; d++) {
     const k = first + d - 1, x = (k % 7) * P, y = y0 + 14 + Math.floor(k / 7) * P, key = `${ym}-${String(d).padStart(2, "0")}`, n = days[key] || 0;
     b += `<g><title>${key} · ${n} commits</title><rect x="${x}" y="${y}" width="${P - 3}" height="${P - 3}" rx="5" fill="${n ? "#fff" : "#f6f8fa"}" stroke="${n ? GR[2] : "#d8dee4"}"/>`;
-    b += `<text x="${x + 3}" y="${y + 9}" class="n">${d}</text>`;
+    b += `<text x="${x + 11.5}" y="${y + 9}" text-anchor="middle" class="n">${d}</text>`; // 요일 글자와 같은 가운데 줄
     for (let t = 0; t < Math.min(6, n); t++) b += `<rect x="${x + 3 + (t % 3) * 6.5}" y="${y + 11 + Math.floor(t / 3) * 5.5}" width="5.5" height="4.6" rx="1.3" fill="${GR[lvl(n)]}"/>`;
     b += `</g>`;
   }
   const H = y0 + 14 + rows * P;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:600 10px ui-monospace,Consolas,monospace;fill:#8b949e}.g{font:600 11px ui-monospace,Consolas,monospace;fill:#30a14e}.n{font:8px ui-monospace,Consolas,monospace;fill:#8b949e}</style>${b}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W + 1}" height="${H}" viewBox="0 0 ${W + 1} ${H}"><style>.t{font:600 10px ui-monospace,Consolas,monospace;fill:#8b949e}.g{font:600 11px ui-monospace,Consolas,monospace;fill:#30a14e}.n{font:8px ui-monospace,Consolas,monospace;fill:#8b949e}</style>${b}</svg>`;
 }
 
 // 자기 점검: 2026-11 커밋 20개 날은 블럭 6개, 달 이름은 NOV
