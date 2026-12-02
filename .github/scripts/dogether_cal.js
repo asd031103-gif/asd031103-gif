@@ -1,4 +1,4 @@
-// Dogether 저장소의 내 커밋을 블럭 달력으로 그린다 → dogether_cal.svg (README에서 Dogether 설명 왼쪽)
+// Dogether 저장소의 내 커밋을 블럭 달력으로 그린다 → dogether_cal.svg (README에서 Dogether 설명 오른쪽, 제목·글씨 오른쪽 정렬)
 // 제일 많이 커밋한 달을 보여줌 · 칸 안 블럭 수 = 그날 커밋 수(최대 6개), 색 = 많을수록 진한 잔디
 // 사용: node dogether_cal.js <user> [repo=Dogether] [출력=dogether_cal.svg]   (GH_TOKEN 필요, gh CLI 사용)
 const { execSync } = require("child_process");
@@ -39,7 +39,8 @@ function calendar(days) {
   const ym = Object.entries(months).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] || new Date().toISOString().slice(0, 7);
   const [Y, M] = ym.split("-").map(Number), first = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay(), last = new Date(Date.UTC(Y, M, 0)).getUTCDate();
   const P = 26, y0 = 58, rows = Math.ceil((first + last) / 7);
-  let b = dot("DOGETHER", 0, 0, 3, "#39d353") + `<text x="0" y="44" class="g">${MON[M - 1]} ${Y} · my commits ${months[ym] || 0}</text>`;
+  const W = 7 * P - 1, tw = [..."DOGETHER"].reduce((a, ch) => a + (glyph(ch)[0].length + 1) * 3, -3);
+  let b = dot("DOGETHER", W - tw, 0, 3, "#39d353") + `<text x="${W}" y="44" text-anchor="end" class="g">${MON[M - 1]} ${Y} · my commits ${months[ym] || 0}</text>`;
   ["S", "M", "T", "W", "T", "F", "S"].forEach((d, i) => (b += `<text x="${i * P + 11.5}" y="${y0 + 8}" text-anchor="middle" class="t">${d}</text>`));
   for (let d = 1; d <= last; d++) {
     const k = first + d - 1, x = (k % 7) * P, y = y0 + 14 + Math.floor(k / 7) * P, key = `${ym}-${String(d).padStart(2, "0")}`, n = days[key] || 0;
@@ -48,7 +49,7 @@ function calendar(days) {
     for (let t = 0; t < Math.min(6, n); t++) b += `<rect x="${x + 3 + (t % 3) * 6.5}" y="${y + 11 + Math.floor(t / 3) * 5.5}" width="5.5" height="4.6" rx="1.3" fill="${GR[lvl(n)]}"/>`;
     b += `</g>`;
   }
-  const W = 7 * P + 18, H = y0 + 14 + rows * P;
+  const H = y0 + 14 + rows * P;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:600 10px ui-monospace,Consolas,monospace;fill:#8b949e}.g{font:600 11px ui-monospace,Consolas,monospace;fill:#30a14e}.n{font:8px ui-monospace,Consolas,monospace;fill:#8b949e}</style>${b}</svg>`;
 }
 
