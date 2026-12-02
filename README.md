@@ -4,7 +4,7 @@
 
 ### 🍄 About Me
 
-Computer Engineering student at Hansung University · Web Engineering Track
+Hansung Univ. · CSE · Web Engineering
 
 ### 🚀 Projects
 
