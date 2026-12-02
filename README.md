@@ -22,6 +22,8 @@ Web Engineering Student @ Hansung Univ.
 - 공통 디자인 토큰 정의와 전체 화면 디자인 통일
 
 ### [SpecPilot](https://github.com/asd031103-gif/SpecPilot)
+<img align="right" width="300" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
+
 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
 <sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당 · Python · FastAPI · Claude API</sub>
 
@@ -38,8 +40,6 @@ Web Engineering Student @ Hansung Univ.
 
 ## 📊 Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
-
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
 
 <br>
 
