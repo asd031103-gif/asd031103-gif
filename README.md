@@ -23,8 +23,6 @@ Web Engineering Student @ Hansung Univ.
 - 등급 25단계·메달 보상 시스템 구현 (기획은 팀 공동)
 - 공통 디자인 토큰 정의와 전체 화면 디자인 통일
 
-<br clear="left">
-
 ### [SpecPilot](https://github.com/asd031103-gif/SpecPilot)
 <img align="right" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
 
