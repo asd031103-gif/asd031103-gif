@@ -6,7 +6,7 @@
 
 Hansung Univ. · CSE · Web Engineering Student
 
-### 🚀 Projects
+### 🌱 Projects
 
 #### [Dogether](https://github.com/asd031103-gif/Dogether)
 할 일·목표·타이머·통계를 잇는 목표 관리 웹 앱  
