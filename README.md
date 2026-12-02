@@ -4,6 +4,13 @@
 
 ### 🚀 Projects
 
+**[Dogether](https://github.com/asd031103-gif/Dogether)** — 할 일·목표·타이머·통계를 하나로 잇는 목표 관리 웹 앱
+<sub>2026.11 ~ 2026.12 · 팀 3명 · 할 일·홈·캘린더 담당 · React, Vite, FullCalendar</sub>
+
+- 할 일·카테고리 관리와 홈 대시보드 구현, 할 일 데이터를 공용 상태로 제공해 목표 진행도·통계와 연동
+- FullCalendar 기반 월·주·일 캘린더와 일정 추가·수정·삭제, 날짜별 일정·할 일 패널 구현
+- 공통 디자인 토큰 정의와 전체 화면 디자인 통일, 등급·메달 보상 시스템 구현 (기획은 팀 공동)
+
 **[SpecPilot](https://github.com/asd031103-gif/SpecPilot)** — 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구
 <sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당, 판정 정확도 분석 참여 · Python, FastAPI, Claude API</sub>
 
