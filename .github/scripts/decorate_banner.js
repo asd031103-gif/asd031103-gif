@@ -2,11 +2,13 @@
 // 사용: node decorate_banner.js banner_base.svg out.svg   (원본은 꾸미기 전 배너)
 const fs = require("fs");
 const [src, out] = process.argv.slice(2);
-let svg = fs.readFileSync(src, "utf8");
+let svg = fs.readFileSync(src, "utf8")
+  .replace('height="150" viewBox="0 0 854 150"', 'height="170" viewBox="0 0 854 170"')
+  .replace(/ 158"/g, ' 178"'); // 떨어지는 네모도 새 바닥까지
 if (svg.includes('class="deco"')) throw new Error("이미 꾸민 배너 — 꾸미기 전 원본을 넣어야 함");
 
 const W = 854;
-const H = 150;
+const H = 170; // 원본 150 + 20: 글자와 바닥 잔디 사이 2칸 띄움
 
 // ① 글자 점: 떨어지는 네모(<g> 안)는 빼고, 맨 바깥 rect만 글자 점
 const head = svg.indexOf("<rect");
