@@ -2,14 +2,9 @@
 
 
 
-### 👋 About Me
+### 🍄 About Me
 
-한성대학교 컴퓨터공학부 웹공학트랙에 재학 중인 학생 조유빈입니다.
-
-- 코드를 읽을 때 문법보다 "이 줄이 실행되면 어떤 값이 들어가고 화면이 어떻게 바뀌는지"를 따라가며 이해합니다.
-- 팀 프로젝트에서 기능마다 브랜치를 만들고, PR과 리뷰를 거쳐 합치는 방식으로 협업했습니다.
-- 결과가 왜 그렇게 나왔는지 원인을 나눠 보는 걸 좋아합니다.
-- 코드트리로 매일 알고리즘 문제를 풀고 있습니다.
+Computer Engineering student at Hansung University · Web Engineering Track
 
 ### 🚀 Projects
 
