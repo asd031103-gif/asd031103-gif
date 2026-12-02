@@ -10,8 +10,7 @@ Hansung Univ. · CSE · Web Engineering Student
 
 #### [Dogether](https://github.com/asd031103-gif/Dogether)
 할 일·목표·타이머·통계를 잇는 목표 관리 웹 앱  
-<sub>2026.11 · 팀 3명 · 홈·캘린더 담당</sub>  
-`React` `Vite` `FullCalendar`
+<sub>2026.11 · 팀 3명 · 홈·캘린더 담당</sub> &nbsp; `React` `Vite` `FullCalendar`
 
 - 홈 화면: 할 일 관리, 요약 카드, 주간 실천일
 - 캘린더: 월·주·일 보기, 일정 관리
@@ -19,8 +18,7 @@ Hansung Univ. · CSE · Web Engineering Student
 
 #### [SpecPilot](https://github.com/asd031103-gif/SpecPilot)
 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
-<sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당</sub>  
-`Python` `FastAPI` `Claude API`
+<sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당</sub> &nbsp; `Python` `FastAPI` `Claude API`
 
 - 판정 오류 원인 분석, 검색 재현율 80% → 100% (이후 Code Map으로 대체)
 - 화면 매핑·자동 채점 도구 개발
