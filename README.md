@@ -1,6 +1,6 @@
-<p align="center"><img src="./banner.svg?v=mushroom1" width="100%" alt="YUBIN" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/banner.svg?v=mushroom1" width="100%" alt="YUBIN" /></p>
 
-<p align="center"><img src="./typing.svg" width="100%" alt="Tracing code, one value at a time. From spec to screen." /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/typing.svg?v=2" width="100%" alt="Tracing code, one value at a time. From spec to screen." /></p>
 
 
 
