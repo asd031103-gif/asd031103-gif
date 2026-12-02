@@ -1,5 +1,6 @@
 // 내 공개 저장소(포크 제외)를 블럭 책장으로 그린다 → shelf.svg (프로필 README의 Top Languages 아래)
-// 책 1권 = 저장소 1개 · 키 = 코드 양(log) · 색 = 주 언어 · 책등 = 세로 점 글씨 · 끝에 북엔드와 작은 버섯
+// 책 1권 = 저장소 1개 · 키 = 코드 양(log) · 색 = 주 언어 · 책등 = 세로 점 글씨 · 왼쪽에 작은 버섯, 끝에 북엔드
+// 책장 바닥(base)은 README에서 옆 SpecPilot 설명 마지막 줄과 높이를 맞춘 값
 // 사용: node shelf.js <user> [출력=shelf.svg]   (GH_TOKEN 필요, gh CLI 사용)
 const { execSync } = require("child_process");
 const fs = require("fs");
@@ -38,8 +39,12 @@ const dot = (t, x, y, p, col) => {
 };
 
 function shelf(repos) {
-  const base = 150;
-  let b = dot("REPO SHELF", 2, 2, 3, "#39d353"), x = 20;
+  const base = 176;
+  let b = dot("REPO SHELF", 2, 2, 3, "#39d353"), x = 4;
+  // 작은 버섯 (맨 왼쪽)
+  const MU = [".RRR.", "RWRWR", "RRRRR", ".SSS.", ".SSS."], MC = { R: "#e5534b", W: "#ffffff", S: "#f3e6c9" };
+  MU.forEach((row, r) => [...row].forEach((ch, k) => { if (ch !== ".") b += blk(x + k * 5, base - (MU.length - r) * 5, MC[ch], 5); }));
+  x += 34;
   const marked = repos.reduce((m, r, i) => (r.size > repos[m].size ? i : m), 0); // 책갈피는 제일 큰 책 한 권만
   repos.forEach((r, i) => {
     const l = LANG[r.language] ? r.language : null, lv = Math.log2(Math.max(r.size, 2));
@@ -57,14 +62,11 @@ function shelf(repos) {
   // 북엔드
   for (let r = 0; r < 4; r++) b += blk(x + 4, base - (r + 1) * C, "#57606a");
   b += blk(x + 4 + C, base - C, "#57606a");
-  // 작은 버섯
-  const MU = [".RRR.", "RWRWR", "RRRRR", ".SSS.", ".SSS."], MC = { R: "#e5534b", W: "#ffffff", S: "#f3e6c9" };
-  MU.forEach((row, r) => [...row].forEach((ch, k) => { if (ch !== ".") b += blk(x + 34 + k * 5, base - (MU.length - r) * 5, MC[ch], 5); }));
-  const W = Math.max(x + 70, 230);
+  const W = Math.max(x + 26, 200);
   for (let c = 0; c * C < W; c++) b += blk(c * C, base, c % 3 ? "#c89b6d" : "#b5885b");
   const legend = repos.map((r) => `${(SHORT[r.name] || r.name.slice(0, 3)).toUpperCase()} = ${r.name === USER ? "profile" : esc(r.name)}`).map((t, i, a) => (i % 2 ? t : i + 1 < a.length ? t + " · " : t));
   for (let k = 0; k < legend.length; k += 2) b += `<text x="0" y="${base + 22 + (k / 2) * 14}" class="s">${legend.slice(k, k + 2).join("")}</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${base + 14 + 14 * Math.ceil(legend.length / 2)}" viewBox="0 0 ${W} ${base + 14 + 14 * Math.ceil(legend.length / 2)}"><style>.s{font:11px ui-monospace,Consolas,monospace;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${b}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${base + 14 + 14 * Math.ceil(legend.length / 2)}" viewBox="0 0 ${W} ${base + 14 + 14 * Math.ceil(legend.length / 2)}"><style>.s{font:11px -apple-system,'Segoe UI',sans-serif;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${b}</svg>`;
 }
 
 // 자기 점검: 가짜 저장소로 그려서 책 수·버섯이 들어갔는지
