@@ -4,7 +4,7 @@
 
 ### 🍄 About Me
 
-Hansung Univ. · CSE · Web Engineering
+Hansung Univ. · CSE · Web Engineering Student
 
 ### 🚀 Projects
 
