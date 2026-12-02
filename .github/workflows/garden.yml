@@ -1,0 +1,30 @@
+# 매일 한국시간 자정에 코드트리 풀이 기록을 읽어 주간 화분 그림(garden.svg)을 다시 그림
+# 한 주(7일) 풀이 수가 쌓일수록 그 주 화분이 자라고, 주가 끝나면 다음 화분으로 넘어감 (계절마다 새 선반 13주)
+name: garden
+on:
+  schedule:
+    - cron: '0 15 * * *'  # 한국시간 자정
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: garden
+jobs:
+  garden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/codetree
+          path: ct
+          fetch-depth: 0
+      - run: node .github/scripts/make_garden.js ct garden.svg
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add garden.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update weekly garden"
+          for i in 1 2 3; do timeout 30 git push && exit 0; git pull --rebase; done; exit 1
