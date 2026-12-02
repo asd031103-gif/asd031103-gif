@@ -2,7 +2,7 @@
 // 사용: node make_typing.js typing.svg
 const fs = require("fs");
 
-const LINES = ["HI, I'M YUBIN", "TRACING CODE, ONE VALUE AT A TIME", "FROM SPEC TO SCREEN"];
+const LINES = ["TRACING CODE, ONE VALUE AT A TIME", "FROM SPEC TO SCREEN"];
 
 // 5x7 점 글꼴 (1 = 점)
 const FONT = {
@@ -93,7 +93,7 @@ layout.forEach((l, li) => {
 
 const svg =
   `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
-  `<desc>Hi, I'm Yubin / Tracing code, one value at a time / From spec to screen</desc>` +
+  `<desc>Tracing code, one value at a time / From spec to screen</desc>` +
   `<style>.g{opacity:0;animation-duration:${TOTAL.toFixed(2)}s;animation-timing-function:step-end;animation-iteration-count:infinite}${css}</style>` +
   body +
   `</svg>`;
