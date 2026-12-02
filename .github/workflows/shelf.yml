@@ -1,0 +1,23 @@
+# 매일 한 번 공개 저장소 목록·크기·언어를 읽어 shelf.svg(블럭 책장) 갱신 (프로필 README가 이 그림을 보여줌)
+name: repo-shelf
+on:
+  schedule:
+    - cron: '0 15 * * *'  # 한국시간 자정
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shelf
+jobs:
+  shelf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/shelf.js ${{ github.repository_owner }} shelf.svg
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add shelf.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update repo shelf" && git pull --rebase -q && git push
