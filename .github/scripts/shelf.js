@@ -39,7 +39,7 @@ const dot = (t, x, y, p, col) => {
 };
 
 function shelf(repos) {
-  const base = 176;
+  const base = 170;
   let b = dot("REPO SHELF", 2, 2, 3, "#39d353"), x = 4;
   // 작은 버섯 (맨 왼쪽)
   const MU = [".RRR.", "RWRWR", "RRRRR", ".SSS.", ".SSS."], MC = { R: "#e5534b", W: "#ffffff", S: "#f3e6c9" };
