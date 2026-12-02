@@ -8,14 +8,19 @@ Hansung Univ. · CSE · Web Engineering Student
 
 ### 🌱 Projects
 
-**[Dogether](https://github.com/asd031103-gif/Dogether)** — 할 일·목표·타이머·통계를 잇는 목표 관리 웹 앱  
+**[Dogether](https://github.com/asd031103-gif/Dogether)**  
+할 일·목표·타이머·통계를 잇는 목표 관리 웹 앱  
 <sub>2026.11 · 팀 3명 · 홈·캘린더 담당 · React · Vite · FullCalendar</sub>
 
-- 홈 화면: 할 일 관리, 요약 카드, 주간 실천일
-- 캘린더: 월·주·일 보기, 일정 관리
-- 등급·메달 보상 시스템, 공통 디자인 토큰
+- 홈 화면: 인사말, 주간 실천일·연속 접속일, 요약 카드, 함께하는 목표 카드
+- 할 일: 추가·수정·삭제, 오늘/이번 주 목록, 상태 필터, 할 일에서 타이머 시작
+- 할 일 데이터: 사용자별 관리·브라우저 저장, Context로 목표·통계·타이머와 공유
+- 캘린더: 월·주·일 보기, 일정 추가·수정·삭제, 날짜별 일정·할 일 패널
+- 보상: 등급 25단계, 메달·히든 메달, 메달 모음 창 (기획은 팀 공동)
+- 디자인: 공통 디자인 토큰·UI 스타일 정의, 전체 화면 디자인 통일
 
-**[SpecPilot](https://github.com/asd031103-gif/SpecPilot)** — 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
+**[SpecPilot](https://github.com/asd031103-gif/SpecPilot)**  
+기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
 <sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당 · Python · FastAPI · Claude API</sub>
 
 - 판정 오류 원인 분석, 검색 재현율 80% → 100% (이후 Code Map으로 대체)
