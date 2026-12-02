@@ -60,11 +60,11 @@ function shelf(repos) {
   // 작은 버섯
   const MU = [".RRR.", "RWRWR", "RRRRR", ".SSS.", ".SSS."], MC = { R: "#e5534b", W: "#ffffff", S: "#f3e6c9" };
   MU.forEach((row, r) => [...row].forEach((ch, k) => { if (ch !== ".") b += blk(x + 34 + k * 5, base - (MU.length - r) * 5, MC[ch], 5); }));
-  const W = x + 70;
+  const W = Math.max(x + 70, 230);
   for (let c = 0; c * C < W; c++) b += blk(c * C, base, c % 3 ? "#c89b6d" : "#b5885b");
-  const legend = repos.map((r) => `${(SHORT[r.name] || r.name.slice(0, 3)).toUpperCase()} = ${r.name === USER ? "profile" : esc(r.name)}`).join(" · ");
-  b += `<text x="0" y="${base + 24}" class="s">${legend}</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.max(W, 420)}" height="${base + 30}" viewBox="0 0 ${Math.max(W, 420)} ${base + 30}"><style>.s{font:11px ui-monospace,Consolas,monospace;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${b}</svg>`;
+  const legend = repos.map((r) => `${(SHORT[r.name] || r.name.slice(0, 3)).toUpperCase()} = ${r.name === USER ? "profile" : esc(r.name)}`).map((t, i, a) => (i % 2 ? t : i + 1 < a.length ? t + " · " : t));
+  for (let k = 0; k < legend.length; k += 2) b += `<text x="0" y="${base + 22 + (k / 2) * 14}" class="s">${legend.slice(k, k + 2).join("")}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${base + 14 + 14 * Math.ceil(legend.length / 2)}" viewBox="0 0 ${W} ${base + 14 + 14 * Math.ceil(legend.length / 2)}"><style>.s{font:11px ui-monospace,Consolas,monospace;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${b}</svg>`;
 }
 
 // 자기 점검: 가짜 저장소로 그려서 책 수·버섯이 들어갔는지
