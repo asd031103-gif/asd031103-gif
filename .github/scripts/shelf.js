@@ -44,6 +44,7 @@ function shelf(repos) {
   for (let r = 0; r < 4; r++) b += blk(x, base - (r + 1) * C, "#57606a");
   b += blk(x + C, base - C, "#57606a");
   x += 2 * C + 6;
+  const small = repos.reduce((m, r, i) => (r.size < repos[m].size ? i : m), 0); // 제일 작은 책이 비스듬히 기댐
   const marked = repos.reduce((m, r, i) => (r.size > repos[m].size ? i : m), 0); // 책갈피는 제일 큰 책 한 권만
   repos.forEach((r, i) => {
     const l = LANG[r.language] ? r.language : null, lv = Math.log2(Math.max(r.size, 2));
@@ -52,7 +53,7 @@ function shelf(repos) {
     let o = `<title>${esc(r.name)} · ${r.language || "-"} · ${r.size}KB</title>`;
     for (let rr = 0; rr < h; rr++) for (let c = 0; c < w; c++) o += blk(x + c * C, base - (rr + 1) * C, rr === 1 || rr === h - 2 ? light : c === 0 ? dark : main);
     if (i === marked) { const bx = x + w * C - 7, by = base - h * C; o += `<path d="M${bx} ${by + 3}V${by - 10}l2.5 3l2.5 -3V${by + 3}z" fill="#e5534b"/>`; }
-    const lean = i === 1 && repos.length > 2;
+    const lean = i === small && i > 0;
     b += lean ? `<g transform="rotate(12 ${x} ${base})">${o}</g>` : `<g class="pull" style="animation-delay:${(i * .15).toFixed(2)}s">${o}</g>`;
     x += w * C + (lean ? 20 : 5);
   });
@@ -81,6 +82,6 @@ function shelf(repos) {
 }
 
 const gh = (p) => JSON.parse(execSync(`gh api --paginate "${p}"`, { encoding: "utf8" }));
-const repos = gh(`users/${USER}/repos?type=owner&per_page=100`).filter((r) => !r.fork && !r.private).sort((a, b) => a.created_at.localeCompare(b.created_at));
+const repos = gh(`users/${USER}/repos?type=owner&per_page=100`).filter((r) => !r.fork && !r.private).sort((a, b) => b.created_at.localeCompare(a.created_at)); // 최신 저장소가 북엔드 쪽(왼쪽)
 fs.writeFileSync(OUT, shelf(repos));
 console.log(`${OUT}: ${repos.length} books`);
