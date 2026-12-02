@@ -1,4 +1,4 @@
-# 매일 한 번 공개 레포 언어 비율을 다시 계산해서 langs.svg 갱신 (프로필 README가 이 그림을 보여줌)
+# 매일 한 번 공개 레포 언어 비율을 다시 계산해서 langs.svg(블럭 막대) 갱신 (프로필 README가 이 그림을 보여줌)
 name: top-languages
 on:
   schedule:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/langs.py ${{ github.repository_owner }}
+      - run: node .github/scripts/langs.js ${{ github.repository_owner }} langs.svg bar
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |
