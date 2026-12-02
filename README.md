@@ -1,5 +1,7 @@
 <p align="center"><img src="./banner.svg?v=grass-rain2" width="100%" alt="YUBIN" /></p>
 
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1200&color=2ECC71&center=true&vCenter=true&width=520&lines=Hi%2C+I%27m+Yubin+%F0%9F%8D%84;Tracing+code%2C+one+value+at+a+time;From+spec+to+screen" alt="Hi, I am Yubin. Tracing code, one value at a time. From spec to screen." /></p>
+
 
 
 ## 🍄 About Me
