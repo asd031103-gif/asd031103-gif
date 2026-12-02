@@ -1,5 +1,5 @@
-// 주간 화분 정원(garden.svg): 코드트리 풀이 기록으로 이번 계절 13주 화분이 자란다. 매일 자정(KST) 워크플로가 다시 그림.
-// 사용: node make_garden.js <codetree 저장소 폴더> <출력 svg>   (DEMO=2027-02-20 이면 예시 데이터로 그 날짜 기준)
+// 주간 잔디 기둥 정원(garden.svg): 이번 계절 13주, 주마다 7일 잔디 칸이 기둥으로 쌓이고 그 주 풀이 수만큼 위에 식물이 자람 (53+면 🍄)
+// 매일 한국시간 자정에 워크플로가 다시 그림. 사용: node make_garden.js <codetree 폴더> <출력 svg>  (DEMO=2027-02-20 이면 예시 데이터)
 // 한 주 풀이 수 → 흙 · 새싹(1–4) · 잎(5–12) · 꽃봉오리(13–20) · 꽃(21–36) · 세 송이(37–52) · 세 송이 + 🍄 버섯(53+)
 const fs = require("fs");
 const { execSync } = require("child_process");
@@ -136,26 +136,82 @@ function seasonWeeks(today) {
   return { weeks, season: SEASON(sm) };
 }
 
-function weekly(data) {
+
+// ───── 잔디 블럭 컨셉 시안 (make_garden.js 앞부분의 데이터·도트 그림을 그대로 씀) ─────
+const GR = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]; // 깃허브 잔디 5단계
+const VW = 854;
+const dayLevel = (n) => (n === 0 ? 0 : n <= 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
+// 둥근 네모 블럭으로 도트 그림 찍기 (배너 글자와 같은 느낌)
+const blocks = (rows, col, x, y, p, r = 1) =>
+  rows.map((row, ri) => [...row].map((c, k) => (c === "." || !col[c] ? "" : `<rect x="${x + k * p}" y="${y + ri * p}" width="${p - 1}" height="${p - 1}" rx="${r}" fill="${col[c]}"/>`)).join("")).join("");
+
+// 5x7 점 글꼴 (타이핑 배너와 같은 글씨)
+const DF = {
+  W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"], E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"], L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+  Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"], P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"], T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"], " ": ["000", "000", "000", "000", "000", "000", "000"],
+};
+function dotText(str, x, y, p, colors) {
+  let s = "", cx = x;
+  for (const ch of str) {
+    const g = DF[ch];
+    g.forEach((row, r) => [...row].forEach((b, k) => { if (b === "1") s += `<rect x="${cx + k * p}" y="${y + r * p}" width="${p - 0.6}" height="${p - 0.6}" rx="${p / 5}" fill="${colors[(r + k) % colors.length]}"/>`; }));
+    cx += (g[0].length + 1) * p;
+  }
+  return s;
+}
+const CSS2 = `.sw{animation:sw 3.2s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tw{animation:tw 1.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.s{font:11px ${FONT};fill:#8b949e}.lab{font:600 10px ui-monospace,Consolas,monospace;fill:#8b949e}.st{font:600 11px ui-monospace,Consolas,monospace;fill:#30a14e}
+.n{font:700 10px ui-monospace,Consolas,monospace;fill:#57606a}`;
+function header(sub, right) {
+  return `${dotText("WEEKLY POTS", 22, 14, 3, ["#39d353", "#26a641"])}<text x="22" y="52" class="s">${sub}</text><text x="${VW - 22}" y="30" text-anchor="end" class="st">${right}</text>`;
+}
+function weeksOf(data) {
   const { weeks, season } = seasonWeeks(data.today);
-  const slot = (W - 40) / 13;
+  return {
+    season,
+    list: weeks.map((wk, w) => {
+      const past = wk.filter((d) => d <= data.today);
+      return { w, wk, past, n: past.reduce((a, d) => a + (data.solved[d] || 0), 0), now: wk.includes(data.today), future: past.length === 0 };
+    }),
+  };
+}
+const sparkles = (cx, top) =>
+  `<g class="tw">${blocks(["..W..", ".WYW.", "..W.."], { W: "#9be9a8", Y: "#39d353" }, cx - 32, top - 50, 3, 0.6)}</g><g class="tw" style="animation-delay:-.7s">${blocks(["..W..", ".WYW.", "..W.."], { W: "#9be9a8", Y: "#39d353" }, cx + 18, top - 34, 3, 0.6)}</g>`;
+const swayG = (inner, i, cx, oy) => `<g class="sw" style="animation-delay:-${(i % 5) * 0.6}s;transform-origin:${cx}px ${oy}px">${inner}</g>`;
+const label = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" class="lab">${t}</text>`;
+const right = (data, total) => `${total} solved · ${streakOf(data)}d streak`;
+const svgWrap = (h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${VW}" height="${h}" viewBox="0 0 ${VW} ${h}"><style>${CSS2}</style>${body}</svg>`;
+const slotX = (w) => 20 + ((VW - 40) / 13) * w + (VW - 40) / 26;
+
+// B. 주간 잔디 기둥: 화분 대신 그 주 7일 잔디 칸이 쌓인 기둥, 위에 식물
+function vB(data) {
+  const { season, list } = weeksOf(data), BASEY = 212, P = 5;
   let body = "", total = 0;
-  weeks.forEach((wk, w) => {
-    const past = wk.filter((d) => d <= data.today);
-    const n = past.reduce((a, d) => a + (data.solved[d] || 0), 0);
-    total += n;
-    const cx = 20 + slot * w + slot / 2;
-    const state = past.length === 0 ? "future" : { now: wk.includes(data.today), buddy: n > 52 };
-    body += `<g><title>Week ${w + 1} (${wk[0].slice(5)} ~ ${wk.at(-1).slice(5)}) · ${n} solved</title>${pot(cx, n, stageOf(n), season, w, state)}</g>`;
-    const newMonth = w === 0 || wk[0].slice(5, 7) !== weeks[w - 1][0].slice(5, 7);
-    body += `<text x="${cx}" y="${SHELF + 32}" text-anchor="middle" class="lab">${newMonth ? MON[+wk[0].slice(5, 7) - 1] + " " : ""}W${w + 1}</text>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>${CSS}</style>
-<text x="22" y="30" class="h">Weekly Pots</text><text x="22" y="48" class="s">${SEASON_NAME[season]} season · one pot a week · grows with every solve</text>
-<text x="${W - 22}" y="30" text-anchor="end" class="st">${total} solved · 🔥 ${streakOf(data)} day streak</text>
-${body}${shelf}${butterfly}</svg>`;
+  for (const k of list) {
+    total += k.n;
+    const cx = slotX(k.w);
+    const col7 = k.wk.slice(0, 7).map((d, j) => {
+      const fut = d > data.today, lv = fut ? 0 : dayLevel(data.solved[d] || 0);
+      return `<rect x="${cx - 6}" y="${BASEY - (j + 1) * 12}" width="11" height="11" rx="2.5" fill="${fut ? "none" : GR[lv]}"${fut ? ' stroke="#d0d7de" stroke-dasharray="2 2"' : ""}><title>${d} · ${data.solved[d] ?? "-"} solved</title></rect>`;
+    }).join("");
+    const top = BASEY - 7 * 12 - 2;
+    body += col7;
+    if (!k.future) {
+      const st = stageOf(k.n);
+      if (k.now) body += sparkles(cx, top + 6);
+      if (st !== "empty") body += swayG(blocks(STAGES[st], colorsFor(season, k.w), cx - 27.5, top - 60, P), k.w, cx, top);
+      if (k.n > 52) body += blocks(MUSH, BASE, cx + 10, top - 22, 4);
+      body += label(cx, BASEY + 14, `W${k.w + 1}`);
+    } else body += label(cx, BASEY + 14, `W${k.w + 1}`);
+  }
+  return svgWrap(232, header(`${SEASON_NAME[season]} season · each pillar = one week of grass`, right(data, total)) + body);
 }
 
+
 const data = process.env.DEMO ? demoData(process.env.DEMO) : realData(kstToday);
-fs.writeFileSync(outFile, weekly(data));
-console.log("garden", data.today, "season total written to", outFile);
+fs.writeFileSync(outFile, vB(data));
+console.log("garden", data.today, "->", outFile);
