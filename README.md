@@ -1,4 +1,4 @@
-<p align="center"><img src="./banner.svg?v=grass-rain2" width="100%" alt="YUBIN" /></p>
+<p align="center"><img src="./banner.svg?v=mushroom1" width="100%" alt="YUBIN" /></p>
 
 <p align="center"><img src="./typing.svg" width="100%" alt="Tracing code, one value at a time. From spec to screen." /></p>
 
