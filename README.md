@@ -11,6 +11,8 @@ Web Engineering Student @ Hansung Univ.
 ## 🌱 Projects
 
 ### [Dogether](https://github.com/asd031103-gif/Dogether)
+<img align="left" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/dogether_cal.svg" alt="Dogether — my commits as a block calendar" />
+
 할 일·목표·타이머·통계를 잇는 목표 관리 웹 서비스  
 <sub>2026.11 · 팀 3명 · 홈·캘린더 담당 · React · Vite · FullCalendar</sub>
 
@@ -20,6 +22,8 @@ Web Engineering Student @ Hansung Univ.
 - FullCalendar 기반 월·주·일 캘린더, 일정 관리와 날짜별 일정·할 일 패널
 - 등급 25단계·메달 보상 시스템 구현 (기획은 팀 공동)
 - 공통 디자인 토큰 정의와 전체 화면 디자인 통일
+
+<br clear="left">
 
 ### [SpecPilot](https://github.com/asd031103-gif/SpecPilot)
 <img align="right" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
@@ -50,3 +54,5 @@ Web Engineering Student @ Hansung Univ.
 </picture>
 
 <p align="right"><img src="https://komarev.com/ghpvc/?username=asd031103-gif&label=Profile%20views&color=2ECC71&style=flat-square" alt="Profile views" /></p>
+
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg" width="100%" alt="Grass hills with snow and mushrooms — thanks for visiting" />
