@@ -6,7 +6,7 @@
 
 ## 🍄 About Me
 
-Hansung Univ. · CSE · Web Engineering Student &nbsp; ![Profile views](https://komarev.com/ghpvc/?username=asd031103-gif&label=Profile%20views&color=2ECC71&style=flat-square)
+Web Engineering Student @ Hansung Univ.
 
 ## 🌱 Projects
 
@@ -43,3 +43,5 @@ Hansung Univ. · CSE · Web Engineering Student &nbsp; ![Profile views](https://
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/output/snake-dark.svg" />
   <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/output/snake.svg" alt="contribution snake" width="100%" />
 </picture>
+
+<p align="right"><img src="https://komarev.com/ghpvc/?username=asd031103-gif&label=Profile%20views&color=2ECC71&style=flat-square" alt="Profile views" /></p>
