@@ -61,12 +61,22 @@ for (let i = 0; i < 34; i++) {
   flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${SNOW[i % 2]}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
 }
 
+// ④ 글자 위 눈: 위에 다른 점이 없는(위가 뚫린) 글자 점마다 얇은 눈 모자가 천천히 쌓였다 같이 사라짐
+const dots = [...svg.slice(head, svg.indexOf("<g>")).matchAll(/x="(\d+)" y="(\d+)"/g)].map((m) => [+m[1], +m[2]]);
+const has = new Set(dots.map(([x, y]) => `${x},${y}`));
+let caps = "";
+dots.filter(([x, y]) => !has.has(`${x},${y - 10}`)).forEach(([x, y], i) => {
+  const on = (15 + rand() * 50).toFixed(2), k = n + 1000 + i;
+  css += `@keyframes q${k}{0%,${on}%{opacity:0}${(+on + 3).toFixed(2)}%,86%{opacity:1}94%,100%{opacity:0}}.q${k}{animation-name:q${k}}`;
+  caps += `<rect class="q q${k}" x="${x - 0.5}" y="${y - 3.5}" width="9" height="4.5" rx="2" fill="${SNOW[i % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
+});
+
 const style =
   `<style>` +
   `.l{animation:shine 2.4s ease-in-out infinite}@keyframes shine{0%,100%{fill:#26a641}50%{fill:#56e07a}}` +
   `.q{opacity:0;animation-duration:${CYCLE}s;animation-timing-function:linear;animation-iteration-count:infinite}${css}` +
   `</style>`;
 
-svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${flakes}${grass}</g></svg>`);
+svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${caps}${flakes}${grass}</g></svg>`);
 fs.writeFileSync(out, svg);
 console.log("ok", out, svg.length, "bytes", "max height", Math.max(...heights));
