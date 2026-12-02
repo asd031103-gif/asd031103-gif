@@ -1,4 +1,4 @@
-// 배너(banner.svg)에 두 가지를 더한다: ① YUBIN 글자 점이 물결처럼 반짝임 ② 바닥에 잔디가 울퉁불퉁 쌓였다 사라짐
+// 배너(banner.svg)에 더한다: ① YUBIN 글자 점 물결 반짝임 ② 바닥에 잔디+눈이 울퉁불퉁 쌓였다 사라짐 ③ 흰 눈 블럭이 내림
 // 사용: node decorate_banner.js banner_base.svg out.svg   (원본은 꾸미기 전 배너)
 const fs = require("fs");
 const [src, out] = process.argv.slice(2);
@@ -21,6 +21,7 @@ svg = svg.slice(0, head) + letters + svg.slice(firstG);
 
 // ② 바닥 잔디: 열마다 높이(1~3칸)가 달라 울퉁불퉁. 아래 칸부터 하나씩 자라고, 끝에 다 같이 사라짐
 const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const SNOW = ["#f2f8ff", "#dcecff"]; // 밝은 화면에서도 보이게 살짝 하늘빛
 const CYCLE = 20;
 const cols = Math.floor(W / 10);
 let seed = 11;
@@ -41,14 +42,24 @@ heights.forEach((h, c) => {
   for (let r = 0; r < h; r++) {
     const on = t.toFixed(2);
     css += `@keyframes q${n}{0%,${on}%{opacity:0}${(t + 1.5).toFixed(2)}%,86%{opacity:1}94%,100%{opacity:0}}.q${n}{animation-name:q${n}}`;
-    const fill = GREENS[Math.min(3, r + Math.floor(rand() * 2))]; // 위로 갈수록 진한 초록
-    grass += `<rect class="q q${n}" x="${c * 10 + 3}" y="${H - 11 - r * 10}" width="8" height="8" rx="2" fill="${fill}"/>`;
-    t += 6 + rand() * 14; // 다음 칸은 조금 뒤에 위로 쌓임
+    const next = t + 6 + rand() * 14; // 다음 칸은 조금 뒤에 위로 쌓임
+    const isTop = r === h - 1 || next > 80;
+    const snow = isTop && rand() < 0.55; // 맨 위 칸 절반쯤은 눈이 덮임
+    const fill = snow ? SNOW[Math.floor(rand() * 2)] : GREENS[Math.min(3, r + Math.floor(rand() * 2))]; // 위로 갈수록 진한 초록
+    grass += `<rect class="q q${n}" x="${c * 10 + 3}" y="${H - 11 - r * 10}" width="8" height="8" rx="2" fill="${fill}"${snow ? ' stroke="#a9cdf0" stroke-width=".9"' : ""}/>`;
+    t = next;
     if (t > 80) break;
     n++;
   }
   n++;
 });
+
+// ③ 내리는 눈: 초록 네모 사이로 흰 눈 블럭이 천천히 비스듬히 떨어짐
+let flakes = "";
+for (let i = 0; i < 34; i++) {
+  const x = Math.round(rand() * W), s = rand() < 0.5 ? 5 : 6, dur = (7 + rand() * 6).toFixed(1), del = (-rand() * 12).toFixed(1), drift = Math.round(-14 + rand() * 28);
+  flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${SNOW[i % 2]}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
+}
 
 const style =
   `<style>` +
@@ -56,6 +67,6 @@ const style =
   `.q{opacity:0;animation-duration:${CYCLE}s;animation-timing-function:linear;animation-iteration-count:infinite}${css}` +
   `</style>`;
 
-svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${grass}</g></svg>`);
+svg = svg.replace("</defs>", "</defs>" + style).replace("</svg>", `<g class="deco">${flakes}${grass}</g></svg>`);
 fs.writeFileSync(out, svg);
 console.log("ok", out, svg.length, "bytes", "max height", Math.max(...heights));
