@@ -38,8 +38,8 @@ function calendar(days) {
   for (const [d, n] of Object.entries(days)) months[d.slice(0, 7)] = (months[d.slice(0, 7)] || 0) + n;
   const ym = Object.entries(months).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] || new Date().toISOString().slice(0, 7);
   const [Y, M] = ym.split("-").map(Number), first = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay(), last = new Date(Date.UTC(Y, M, 0)).getUTCDate();
-  const P = 26, y0 = 50, rows = Math.ceil((first + last) / 7);
-  let b = dot("DOGETHER", 0, 0, 3, "#39d353") + `<text x="0" y="40" class="g">${MON[M - 1]} ${Y} · my commits ${months[ym] || 0}</text>`;
+  const P = 26, y0 = 58, rows = Math.ceil((first + last) / 7);
+  let b = dot("DOGETHER", 0, 0, 3, "#39d353") + `<text x="0" y="44" class="g">${MON[M - 1]} ${Y} · my commits ${months[ym] || 0}</text>`;
   ["S", "M", "T", "W", "T", "F", "S"].forEach((d, i) => (b += `<text x="${i * P + 11.5}" y="${y0 + 8}" text-anchor="middle" class="t">${d}</text>`));
   for (let d = 1; d <= last; d++) {
     const k = first + d - 1, x = (k % 7) * P, y = y0 + 14 + Math.floor(k / 7) * P, key = `${ym}-${String(d).padStart(2, "0")}`, n = days[key] || 0;
