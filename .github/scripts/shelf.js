@@ -1,6 +1,5 @@
 // 내 공개 저장소(포크 제외)를 블럭 책장으로 그린다 → shelf.svg (프로필 README의 Top Languages 아래)
-// 책 1권 = 저장소 1개 · 키 = 코드 양(log) · 색 = 주 언어 · 아래 색 네모 = 어떤 저장소인지(Top Languages처럼) · 전부 오른쪽 정렬 · 왼쪽에 작은 버섯, 끝에 북엔드
-// 책장 바닥(base)은 README에서 옆 SpecPilot 설명 마지막 줄과 높이를 맞춘 값
+// 책 1권 = 저장소 1개 · 키 = 코드 양(log) · 색 = 주 언어 · 아래 색 네모 = 어떤 저장소인지(Top Languages처럼) · 전부 왼쪽 정렬(README에서 SpecPilot 설명 밑) · 왼쪽에 작은 버섯, 끝에 북엔드
 // 사용: node shelf.js <user> [출력=shelf.svg]   (GH_TOKEN 필요, gh CLI 사용)
 const { execSync } = require("child_process");
 const fs = require("fs");
@@ -38,7 +37,7 @@ const dot = (t, x, y, p, col) => {
 };
 
 function shelf(repos) {
-  const base = 170;
+  const base = 150;
   let b = "", x = 0; // 책장 내용은 0부터 그리고 마지막에 오른쪽 끝으로 밀어 붙임
   // 작은 버섯 (맨 왼쪽)
   const MU = [".RRR.", "RWRWR", "RRRRR", ".SSS.", ".SSS."], MC = { R: "#e5534b", W: "#ffffff", S: "#f3e6c9" };
@@ -59,20 +58,19 @@ function shelf(repos) {
   // 북엔드
   for (let r = 0; r < 4; r++) b += blk(x + 4, base - (r + 1) * C, "#57606a");
   b += blk(x + 4 + C, base - C, "#57606a");
-  const CW = x + 4 + 2 * C, W = 220, off = W - CW;
+  const CW = x + 4 + 2 * C, W = Math.max(CW + 12, 210);
   let shelfRow = "";
-  for (let c = 0; c * C < CW + 8; c++) shelfRow += blk(CW + 8 - (c + 1) * C, base, c % 3 ? "#c89b6d" : "#b5885b");
-  const title = "REPO SHELF", tw = [...title].reduce((a, ch) => a + (glyph(ch)[0].length + 1) * 3, -3);
-  // 설명: 이름 + 색 네모(오른쪽), 2칸씩 오른쪽 끝에 맞춤
+  for (let c = 0; c * C < CW + 8; c++) shelfRow += blk(c * C, base, c % 3 ? "#c89b6d" : "#b5885b");
+  const title = "REPO SHELF";
+  // 설명: 색 네모 + 이름, 2칸씩 (Top Languages처럼)
   let leg = "";
-  const nm = (r) => (r.name === USER ? "profile" : r.name), cw = (r) => 17 + nm(r).length * 7.2; // 12px 고정폭 글자 ≈ 7.2px
-  const col2 = Math.max(0, ...repos.filter((_, i) => i % 2).map(cw)); // 오른쪽 칸 폭 → 왼쪽 칸 오른쪽 끝 위치
+  const nm = (r) => (r.name === USER ? "profile" : r.name);
   repos.forEach((r, i) => {
-    const l = LANG[r.language] ? r.language : null, right = i % 2 ? W - 2 : W - 2 - col2 - 14, ny = base + 20 + Math.floor(i / 2) * 20;
-    leg += blk(right - 11, ny, l ? LANG[l] : GRAY[0], 11) + `<text x="${right - 17}" y="${ny + 9.5}" text-anchor="end" class="t">${esc(nm(r))}</text>`;
+    const l = LANG[r.language] ? r.language : null, nx = (i % 2) * 104, ny = base + 20 + Math.floor(i / 2) * 20;
+    leg += blk(nx, ny, l ? LANG[l] : GRAY[0], 11) + `<text x="${nx + 17}" y="${ny + 9.5}" class="t">${esc(nm(r))}</text>`;
   });
   const H = base + 20 + 20 * Math.ceil(repos.length / 2);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${dot(title, W - tw - 2, 2, 3, "#39d353")}<g transform="translate(${off - 8} 0)">${b}${shelfRow}</g>${leg}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.pull{animation:pull .6s ease-out both}@keyframes pull{from{transform:translateY(-20px);opacity:0}}</style>${dot(title, 0, 2, 3, "#39d353")}<g transform="translate(4 0)">${b}${shelfRow}</g>${leg}</svg>`;
 }
 
 // 자기 점검: 가짜 저장소로 그려서 책 수·버섯이 들어갔는지
