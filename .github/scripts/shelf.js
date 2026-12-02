@@ -40,6 +40,7 @@ const dot = (t, x, y, p, col) => {
 function shelf(repos) {
   const base = 150;
   let b = dot("REPO SHELF", 2, 2, 3, "#39d353"), x = 20;
+  const marked = repos.reduce((m, r, i) => (r.size > repos[m].size ? i : m), 0); // 책갈피는 제일 큰 책 한 권만
   repos.forEach((r, i) => {
     const l = LANG[r.language] ? r.language : null, lv = Math.log2(Math.max(r.size, 2));
     const h = Math.min(14, Math.round(lv) + 2), w = lv > 10 ? 3 : 2; // 너무 크지 않게: 최대 14칸(112px)
@@ -48,6 +49,7 @@ function shelf(repos) {
     for (let rr = 0; rr < h; rr++) for (let c = 0; c < w; c++) o += blk(x + c * C, base - (rr + 1) * C, rr === 1 || rr === h - 2 ? light : c === 0 ? dark : main);
     const sh = (SHORT[r.name] || r.name.slice(0, 3)).toUpperCase().slice(0, Math.max(1, Math.floor((h - 4) * C / 9.5)));
     sh.split("").forEach((ch, k) => (o += dot(ch, x + (w * C - 6.5) / 2, base - (h - 2.5) * C + k * 9.5, 1.3, l === "JavaScript" ? "#5c4a00" : "#ffffff")));
+    if (i === marked) { const bx = x + w * C - 7, by = base - h * C; o += `<path d="M${bx} ${by + 3}V${by - 10}l2.5 3l2.5 -3V${by + 3}z" fill="#e5534b"/>`; }
     const lean = i === 1 && repos.length > 2;
     b += lean ? `<g transform="rotate(12 ${x} ${base})">${o}</g>` : `<g class="pull" style="animation-delay:${(i * .15).toFixed(2)}s">${o}</g>`;
     x += w * C + (lean ? 20 : 5);
