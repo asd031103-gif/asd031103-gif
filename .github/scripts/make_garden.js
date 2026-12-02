@@ -151,9 +151,7 @@ function weekly(data) {
     body += `<text x="${cx}" y="${SHELF + 32}" text-anchor="middle" class="lab">${newMonth ? MON[+wk[0].slice(5, 7) - 1] + " " : ""}W${w + 1}</text>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>${CSS}</style>
-<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf6"/><stop offset="1" stop-color="#f6efe4"/></linearGradient></defs>
-<rect width="${W}" height="${H}" rx="12" fill="url(#wall)"/>
-<text x="22" y="30" class="h">🪴 Weekly Pots</text><text x="22" y="48" class="s">${SEASON_NAME[season]} season · one pot a week · grows with every solve</text>
+<text x="22" y="30" class="h">Weekly Pots</text><text x="22" y="48" class="s">${SEASON_NAME[season]} season · one pot a week · grows with every solve</text>
 <text x="${W - 22}" y="30" text-anchor="end" class="st">${total} solved · 🔥 ${streakOf(data)} day streak</text>
 ${body}${shelf}${butterfly}</svg>`;
 }
