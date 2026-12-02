@@ -1,4 +1,4 @@
-<p align="center"><img src="./banner.svg?v=grass-rain" width="100%" alt="YUBIN" /></p>
+<p align="center"><img src="./banner.svg?v=grass-rain2" width="100%" alt="YUBIN" /></p>
 
 
 ### 🍄 About me
