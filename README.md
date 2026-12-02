@@ -22,7 +22,7 @@ Web Engineering Student @ Hansung Univ.
 - 공통 디자인 토큰 정의와 전체 화면 디자인 통일
 
 ### [SpecPilot](https://github.com/asd031103-gif/SpecPilot)
-<img align="right" width="300" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
+<img align="right" width="220" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
 
 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
 <sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당 · Python · FastAPI · Claude API</sub>
@@ -32,6 +32,7 @@ Web Engineering Student @ Hansung Univ.
 - 블라인드 정답지 2인 라벨링, 최종 검증 세트로 사용
 - 검색·판정 규칙 효과를 나눠 재는 단계별 실험 설계 (이후 Code Map으로 대체)
 - 요구사항 추출 파이프라인에 정규화·JSON 내보내기·단독 실행 API 추가
+<br clear="right">
 
 ## 🌳 Codetree
 [![Codetree](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree)
