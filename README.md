@@ -3,4 +3,4 @@
 
 
 ### 🌳 Codetree
-[![Codetree Solved](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square)](https://github.com/asd031103-gif/codetree)
+[![Codetree Python](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge-python.json&style=flat-square)](https://github.com/asd031103-gif/codetree) [![Codetree JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge-javascript.json&style=flat-square)](https://github.com/asd031103-gif/codetree)
