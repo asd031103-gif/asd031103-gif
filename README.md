@@ -48,5 +48,6 @@ Web Engineering Student @ Hansung Univ.
   <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/output/snake.svg" alt="contribution snake" width="100%" />
 </picture>
 
+<br><br><br>
 
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game1" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
