@@ -11,7 +11,7 @@ const LEAF = ["#2da44e", "#1a7f37", "#238636", "#116329"];
 const TRUNK = "#7a5c48", SNOW = "#e3efff";
 const SPOTS = [140, 250, 510]; // 언덕 위 심을 자리 (10px 칸 x)
 const LAYERS = [4, 3, 2];      // 큰 순서대로 전나무 층 수
-const DOWN = 52, TXT = 38;     // 범례와 나무 사이를 띄우려고 풍경은 52 아래로, 글씨는 38만 → 글씨가 잔디에서 14px 더 떨어짐
+const DOWN = 72, TXT = 58;     // 범례와 나무 사이를 넉넉히 띄우려고 풍경은 72 아래로, 글씨는 58만 → 글씨가 잔디에서 14px 더 떨어짐
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const hash = (a, b, s = 1) => ((a * 73856093) ^ (b * 19349663) ^ (s * 83492791)) >>> 0;
 const blk = (x, y, c, p, extra = "") => `<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+(p * 0.9).toFixed(2)}" height="${+(p * 0.9).toFixed(2)}" rx="${+(p / 4).toFixed(2)}" fill="${c}"${extra}/>`;
