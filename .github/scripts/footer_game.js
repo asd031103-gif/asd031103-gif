@@ -44,12 +44,18 @@ function render(base, projects) {
   const style = (base.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
   const parts = base.slice(head.length).replace(style, "").replace(/<\/svg>\s*$/, "").match(/<rect[^>]*\/>|<[^>]+>[^<]*<\/[^>]+>|<[^>]+\/>/g) || [];
   const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
-  const land = parts.filter((e) => !isText(e)).join(""), text = parts.filter(isText).join("");
-  const top = {};
-  for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) top[+m[1]] = +m[2];
+  const isFlake = (e) => /class="fl"/.test(e);  // 원래 짧게 떨어지던 눈 → 배너처럼 새로 그림
+  const land = parts.filter((e) => !isText(e) && !isFlake(e)).join(""), text = parts.filter(isText).join("");
+  const top = {}, topFill = {};
+  for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"[^>]*fill="(#\w+)"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) { top[+m[1]] = +m[2]; topFill[+m[1]] = m[3]; }
   const g = (x) => top[Math.max(0, Math.min(850, Math.round(x / 10) * 10))];
 
-  let o = "", css = "", leg = "", lx = 2;
+  let o = "", css = "", leg = "", lx = 2, caps = "", nq = 0;
+  // 배너처럼: 맨 위 칸마다 얇은 눈이 천천히 쌓였다가 같이 사라짐 (20초 주기)
+  let seed = 7;
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const cap = (x, y, w = 9) => { const on = (10 + rand() * 60).toFixed(2), k = nq++; css += `@keyframes q${k}{0%,${on}%{opacity:0}${(+on + 3).toFixed(2)}%,86%{opacity:1}94%,100%{opacity:0}}.q${k}{animation-name:q${k}}`; return `<rect class="q q${k}" x="${x - 0.5}" y="${y - 3.5}" width="${w}" height="4.5" rx="2" fill="${k % 2 ? "#f2f8ff" : "#dcecff"}" stroke="#a9cdf0" stroke-width=".9"/>`; };
+  for (const x of Object.keys(top).map(Number)) if (!/^#(e3efff|dcecff|f2f8ff)$/i.test(topFill[x])) caps += cap(x, top[x]);
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12, hit = 10 + i * 20;
@@ -62,6 +68,7 @@ function render(base, projects) {
       blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
         : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
     }
+    for (let k = -(n >> 1); k <= n >> 1; k++) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
     o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
@@ -74,7 +81,7 @@ function render(base, projects) {
   const gy = g(GX), ph = 58, ptop = gy - ph;
   o += blk(GX - 6, gy - 10, "#8b949e", 12) + `<rect x="${GX - 1}" y="${ptop}" width="2.4" height="${ph - 10}" fill="#8b949e"/><rect x="${GX - 3}" y="${ptop - 6}" width="7" height="7" rx="3.5" fill="#2da44e"/>`;
   o += `<g class="gf"><path d="M${GX - 1} ${gy - 22}h-22l6 5-6 5h22z" fill="#2da44e"/></g>`;
-  o += `<g class="clr" opacity="0">${label(GX - 40, ptop + 4, "CLEAR!", "#2da44e")}${label(GX - 40, ptop + 14, `${projects.length} PROJECTS`)}</g>`;
+  o += `<g class="clr" opacity="0">${label(GX - 62, ptop + 4, "CLEAR!", "#2da44e")}${label(GX - 62, ptop + 14, `${projects.length} PROJECTS`)}</g>`;
   pts.push([60, 700], [66, GX - 14], [69, GX - 12, 44], [72, GX - 12, 40], [80, GX - 12], [83, GX + 14], [90, GX + 14], [100, 30]);
   css += `.gf{animation:gf ${T}s infinite}@keyframes gf{0%,72%{transform:none}80%,94%{transform:translateY(-${ph - 32}px)}100%{transform:none}}`;
   css += `.clr{animation:clr ${T}s infinite}@keyframes clr{0%,80%{opacity:0}81%,94%{opacity:1}96%,100%{opacity:0}}`;
@@ -89,7 +96,14 @@ function render(base, projects) {
   o += `<g class="w"><g class="vis">${hero}</g></g>`;
 
   const H = 130 + DOWN;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style>${leg}<g transform="translate(0 ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${o}</g></svg>`;
+  // 배너처럼 내리는 눈: 흰 눈 블럭이 위에서 바닥까지 천천히 비스듬히
+  let flakes = "";
+  for (let i = 0; i < 34; i++) {
+    const x = Math.round(rand() * 854), s = rand() < 0.5 ? 5 : 6, dur = (7 + rand() * 6).toFixed(1), del = (-rand() * 12).toFixed(1), drift = Math.round(-14 + rand() * 28);
+    flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${i % 2 ? "#dcecff" : "#f2f8ff"}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
+  }
+  css += `.q{opacity:0;animation-duration:20s;animation-timing-function:linear;animation-iteration-count:infinite}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style>${leg}<g transform="translate(0 ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${caps}${o}</g>${flakes}</svg>`;
 }
 
 // 자체 확인
