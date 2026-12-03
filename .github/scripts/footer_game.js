@@ -45,7 +45,8 @@ function render(base, projects) {
   const parts = base.slice(head.length).replace(style, "").replace(/<\/svg>\s*$/, "").match(/<rect[^>]*\/>|<[^>]+>[^<]*<\/[^>]+>|<[^>]+\/>/g) || [];
   const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
   const isFlake = (e) => /class="fl"/.test(e);  // 원래 짧게 떨어지던 눈 → 배너처럼 새로 그림
-  const land = parts.filter((e) => !isText(e) && !isFlake(e)).join(""), text = parts.filter(isText).join("");
+  const isMush = (e) => /width="1\.4"/.test(e);  // x≈300 작은 버섯 → 눈사람으로 바꿈
+  const land = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e)).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
   for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"[^>]*fill="(#\w+)"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) { top[+m[1]] = +m[2]; topFill[+m[1]] = m[3]; }
   const g = (x) => top[Math.max(0, Math.min(850, Math.round(x / 10) * 10))];
@@ -76,6 +77,15 @@ function render(base, projects) {
     const sx = x - CW / 2;
     pts.push([hit - 5, sx], [hit - 2, sx], [hit, sx, 12], [hit + 3, sx], [hit + 6, sx]);
   });
+
+  // 눈사람 (버섯 하나 대신): 2px 칸, w 눈, k 모자·눈·단추, n 당근 코, r 목도리, t 나뭇가지 팔
+  const SNOWMAN = [
+    "...kkkk...", "...kkkk...", "..kkkkkk..", "...wwww...", "..wkwwkw..", "..wwwwnn..", "...wwww...",
+    "..rrrrrr..", "...wwwrr..", "t.wwwwww.t", ".twwkwwwt.", "..wwwwww..", ".wwwwkwww.", ".wwwwwwww.", "..wwwwww..",
+  ];
+  const SC = { w: "#f2f8ff", k: "#30363d", n: "#f0883e", r: "#e5534b", t: "#7a5c48" };
+  const smx = 296, smy = g(305) - SNOWMAN.length * 2;
+  o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
   const gy = g(GX), ph = 58, ptop = gy - ph;
