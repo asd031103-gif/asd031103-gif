@@ -11,7 +11,7 @@ const LEAF = ["#2da44e", "#1a7f37", "#238636", "#116329"];
 const TRUNK = "#7a5c48", SNOW = "#e3efff";
 const SPOTS = [140, 250, 510]; // 언덕 위 심을 자리 (10px 칸 x)
 const LAYERS = [4, 3, 2];      // 큰 순서대로 전나무 층 수
-const DOWN = 40, TXT = 26;     // 풍경은 40 아래로, 글씨는 26만 → 글씨가 잔디에서 14px 더 떨어짐
+const DOWN = 52, TXT = 38;     // 범례와 나무 사이를 띄우려고 풍경은 52 아래로, 글씨는 38만 → 글씨가 잔디에서 14px 더 떨어짐
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const hash = (a, b, s = 1) => ((a * 73856093) ^ (b * 19349663) ^ (s * 83492791)) >>> 0;
 const blk = (x, y, c, p, extra = "") => `<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+(p * 0.9).toFixed(2)}" height="${+(p * 0.9).toFixed(2)}" rx="${+(p / 4).toFixed(2)}" fill="${c}"${extra}/>`;
@@ -75,7 +75,7 @@ function render(base, projects) {
 {
   const t = render(`<svg xmlns="http://www.w3.org/2000/svg" width="854" height="130"><style>.x{}</style><rect x="140" y="70" width="9" height="9" fill="#40c463"/><rect x="250" y="80" width="9" height="9" fill="#40c463"/><rect x="510" y="90" width="9" height="9" fill="#40c463"/><rect x="600" y="12" width="2.13" height="2.13" fill="#39d353"/></svg>`,
     [{ name: "a", lang: "Python" }, { name: "b", lang: "Java" }]);
-  if (!t.includes("#3572A5") || !t.includes('translate(0 26)"><rect x="600"') || (t.match(/class="lt"/g) || []).length !== 2) throw new Error("footer self-check failed");
+  if (!t.includes("#3572A5") || !t.includes(`translate(0 ${TXT})"><rect x="600"`) || (t.match(/class="lt"/g) || []).length !== 2) throw new Error("footer self-check failed");
 }
 
 const repos = JSON.parse(execSync(`gh api "users/${USER}/repos?per_page=100&type=owner"`, { encoding: "utf8" }))
