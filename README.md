@@ -10,7 +10,7 @@ Web Engineering Student @ Hansung Univ.
 
 ## 🌱 Projects
 
-### <img align="right" src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/dogether_cal.svg" alt="Dogether — my commits as a block calendar" />[Dogether](https://github.com/asd031103-gif/Dogether)
+### [Dogether](https://github.com/asd031103-gif/Dogether)
 
 할 일·목표·타이머·통계를 잇는 목표 관리 웹 서비스  
 <sub>2026.11 · 팀 3명 · 홈·캘린더 담당 · React · Vite · FullCalendar</sub>
