@@ -8,11 +8,6 @@
 
 Web Engineering Student @ Hansung Univ.
 
-## 🌳 Codetree
-[![Codetree](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree)
-
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/garden.svg" width="100%" alt="Weekly Pots — Codetree solves grow a pot each week" />
-
 ## 🌱 Projects
 
 ### [Dogether](https://github.com/asd031103-gif/Dogether)
@@ -39,7 +34,10 @@ Web Engineering Student @ Hansung Univ.
 - 요구사항 추출 파이프라인에 정규화·JSON 내보내기·단독 실행 API 추가
 <br clear="right">
 
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/shelf.svg" alt="Repo shelf — one block book per repository" />
+## 🌳 Codetree
+[![Codetree](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree)
+
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/garden.svg" width="100%" alt="Weekly Pots — Codetree solves grow a pot each week" />
 
 ## 📊 Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
