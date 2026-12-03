@@ -1,18 +1,18 @@
-# 매일 한 번 footer.svg(프로젝트 전나무 푸터) 갱신 (프로필 README가 이 그림을 보여줌)
-name: footer-trees
+# 매일 한 번 footer.svg(프로젝트 블럭 + 골 깃발 게임 푸터) 갱신 (프로필 README가 이 그림을 보여줌)
+name: footer-game
 on:
   schedule:
     - cron: '0 15 * * *'  # 한국시간 자정
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: footer-trees
+concurrency: footer-game
 jobs:
   shelf:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node .github/scripts/footer_trees.js ${{ github.repository_owner }} footer_base.svg footer.svg
+      - run: node .github/scripts/footer_game.js ${{ github.repository_owner }} footer_base.svg footer.svg
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |
@@ -20,4 +20,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update footer trees" && git pull --rebase -q && git push
+          git commit -m "chore: update footer game" && git pull --rebase -q && git push

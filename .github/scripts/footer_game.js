@@ -1,0 +1,106 @@
+// footer_base.svg(블럭 언덕 + THANKS FOR VISITING) 위에 플랫포머 장면을 그린다 → footer.svg (README 맨 아래)
+// 공중 블럭 줄 1개 = 프로젝트 1개: 가운데 언어 색 아이템 블럭(머리글자) + 양옆 벽돌, 벽돌 줄 길이 = 코드 양(log)
+// 빨간 모자 캐릭터가 블럭을 머리로 치면 보석 + 이름 + 용량이 튀어나오고, 마지막엔 골 깃대에 매달려 내려오며 CLEAR!
+// 맨 위에 Top Languages처럼 색 = 어떤 프로젝트인지 범례
+// 사용: node footer_game.js <user> [바탕=footer_base.svg] [출력=footer.svg]   (GH_TOKEN 필요, gh CLI 사용)
+const { execSync } = require("child_process");
+const fs = require("fs");
+const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = process.argv.slice(2);
+
+const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
+const SPOT = [150, 470];                     // 블럭 줄 가운데 x
+const GX = 790;                              // 골 깃대 x
+const DOWN = 72, TXT = 22;                   // 풍경은 72 아래로, 글씨는 22만 → 글씨가 잔디에서 50px 위
+const T = 14;                                // 한 바퀴 초
+const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const F = {
+  A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110", C: "01110 10001 10000 10000 10000 10001 01110",
+  D: "11110 10001 10001 10001 10001 10001 11110", E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
+  G: "01110 10001 10000 10111 10001 10001 01111", H: "10001 10001 10001 11111 10001 10001 10001", I: "111 010 010 010 010 010 111",
+  J: "00111 00010 00010 00010 00010 10010 01100", K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
+  M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 11001 10101 10011 10001 10001 10001", O: "01110 10001 10001 10001 10001 10001 01110",
+  P: "11110 10001 10001 11110 10000 10000 10000", Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
+  S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100", U: "10001 10001 10001 10001 10001 10001 01110",
+  V: "10001 10001 10001 10001 10001 01010 00100", W: "10001 10001 10001 10101 10101 11011 10001", X: "10001 10001 01010 00100 01010 10001 10001",
+  Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
+};
+const glyph = (ch, x, y, p, col) => (F[ch] || F.O).split(" ").map((row, r) => [...row].map((b, k) => (b === "1" ? `<rect x="${+(x + k * p).toFixed(2)}" y="${+(y + r * p).toFixed(2)}" width="${+(p * 0.85).toFixed(2)}" height="${+(p * 0.85).toFixed(2)}" fill="${col}"/>` : "")).join("")).join("");
+const blk = (x, y, c, s = 10, extra = "") => `<rect x="${x}" y="${y}" width="${s - 1}" height="${s - 1}" rx="${s / 4}" fill="${c}"${extra}/>`;
+const label = (x, y, t, c = "#8b949e") => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 9px ui-monospace,Consolas,monospace" fill="${c}">${esc(t)}</text>`;
+const sizeTxt = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1) + "MB" : kb + "KB");
+
+// 빨간 모자 캐릭터 (2px 칸, 오른쪽 보기)
+const P = 2;
+const BODY = ["..cccc..", ".cccccc.", ".hsss...", ".ssss...", "..ss....", ".ybby...", "yybbyy..", "sbbbbs..", ".bbbb...", ".bbbb..."];
+const LEGS_A = [".b..b...", "kk..kk.."], LEGS_B = ["..bb....", "..kk...."];
+const COL = { c: "#e5534b", h: "#5b3a22", s: "#f3c9a0", y: "#e5534b", b: "#6b4a32", k: "#30363d" };
+const pix = (rows, oy = 0) => rows.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${k * P}" y="${(r + oy) * P}" width="${P}" height="${P}" fill="${COL[c]}"/>`)).join("")).join("");
+const CH = (BODY.length + 2) * P, CW = 8 * P;
+const hero = `<g class="flip">${pix(BODY)}<g class="la">${pix(LEGS_A, BODY.length)}</g><g class="lb">${pix(LEGS_B, BODY.length)}</g></g>`;
+
+function render(base, projects) {
+  const head = base.match(/^<svg[^>]*>/)[0];
+  const style = (base.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
+  const parts = base.slice(head.length).replace(style, "").replace(/<\/svg>\s*$/, "").match(/<rect[^>]*\/>|<[^>]+>[^<]*<\/[^>]+>|<[^>]+\/>/g) || [];
+  const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
+  const land = parts.filter((e) => !isText(e)).join(""), text = parts.filter(isText).join("");
+  const top = {};
+  for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) top[+m[1]] = +m[2];
+  const g = (x) => top[Math.max(0, Math.min(850, Math.round(x / 10) * 10))];
+
+  let o = "", css = "", leg = "", lx = 2;
+  const pts = [[0, 30]]; // [시점%, x, 점프 높이]
+  projects.forEach((p, i) => {
+    const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12, hit = 10 + i * 20;
+    leg += `<rect x="${lx}" y="4" width="10" height="10" rx="2.5" fill="${c}"/><text x="${lx + 17}" y="13.5" class="lt">${esc(p.name)} <tspan class="lp">${esc(p.lang)}</tspan></text>`;
+    lx += 17 + (p.name.length + 1 + p.lang.length) * 7.2 + 22;
+    const n = 2 * Math.max(0, Math.min(3, Math.round((Math.log10(Math.max(p.kb, 1)) - 1.2) * 2) >> 1)) + 1; // 1,3,5,7칸
+    let blocks = "";
+    for (let k = -(n >> 1); k <= n >> 1; k++) {
+      const bx = x - 6 + k * 12;
+      blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
+        : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
+    }
+    o += `<g class="bk${i}">${blocks}</g>`;
+    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
+    css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
+    css += `.gm${i}{animation:gm${i} ${T}s infinite}@keyframes gm${i}{0%,${hit}%{opacity:0;transform:none}${hit + 2}%{opacity:1;transform:translateY(-6px)}${hit + 16}%{opacity:1;transform:translateY(-6px)}${hit + 20}%,100%{opacity:0;transform:translateY(-6px)}}`;
+    const sx = x - CW / 2;
+    pts.push([hit - 5, sx], [hit - 2, sx], [hit, sx, 12], [hit + 3, sx], [hit + 6, sx]);
+  });
+
+  // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
+  const gy = g(GX), ph = 58, ptop = gy - ph;
+  o += blk(GX - 6, gy - 10, "#8b949e", 12) + `<rect x="${GX - 1}" y="${ptop}" width="2.4" height="${ph - 10}" fill="#8b949e"/><rect x="${GX - 3}" y="${ptop - 6}" width="7" height="7" rx="3.5" fill="#2da44e"/>`;
+  o += `<g class="gf"><path d="M${GX - 1} ${gy - 22}h-22l6 5-6 5h22z" fill="#2da44e"/></g>`;
+  o += `<g class="clr" opacity="0">${label(GX - 40, ptop + 4, "CLEAR!", "#2da44e")}${label(GX - 40, ptop + 14, `${projects.length} PROJECTS`)}</g>`;
+  pts.push([60, 700], [66, GX - 14], [69, GX - 12, 44], [72, GX - 12, 40], [80, GX - 12], [83, GX + 14], [90, GX + 14], [100, 30]);
+  css += `.gf{animation:gf ${T}s infinite}@keyframes gf{0%,72%{transform:none}80%,94%{transform:translateY(-${ph - 32}px)}100%{transform:none}}`;
+  css += `.clr{animation:clr ${T}s infinite}@keyframes clr{0%,80%{opacity:0}81%,94%{opacity:1}96%,100%{opacity:0}}`;
+  css += `.vis{animation:vis ${T}s infinite}@keyframes vis{0%,89%{opacity:1}90%,99%{opacity:0}100%{opacity:1}}`;
+
+  // 걷기: 땅 높이 따라가고, 다음 지점이 왼쪽이면 뒤집기
+  const kf = pts.map(([t, x, j = 0]) => `${t}%{transform:translate(${x}px,${g(x + CW / 2) - CH - j}px)}`).join("");
+  let fk = "";
+  pts.forEach(([t, x], i) => { const n = pts[i + 1]; if (n && n[1] !== x) fk += `${t}%{transform:scaleX(${n[1] < x ? -1 : 1})}`; });
+  css += `.w{animation:w ${T}s infinite}@keyframes w{${kf}}.flip{transform-box:fill-box;transform-origin:center;animation:wf ${T}s steps(1) infinite}@keyframes wf{${fk}}`;
+  css += `.la{animation:la .3s steps(1) infinite}.lb{animation:lb .3s steps(1) infinite}@keyframes la{0%{opacity:1}50%{opacity:0}}@keyframes lb{0%{opacity:0}50%{opacity:1}}`;
+  o += `<g class="w"><g class="vis">${hero}</g></g>`;
+
+  const H = 130 + DOWN;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style>${leg}<g transform="translate(0 ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${o}</g></svg>`;
+}
+
+// 자체 확인
+{
+  const land = SPOT.concat(GX, 30, 700).map((x) => `<rect x="${Math.round(x / 10) * 10}" y="80" width="9" height="9" fill="#40c463"/>`).join("");
+  const t = render(`<svg xmlns="http://www.w3.org/2000/svg" width="854" height="130"><style>.x{}</style>${land}<rect x="600" y="12" width="2.13" height="2.13" fill="#39d353"/></svg>`,
+    [{ name: "SpecPilot", lang: "Python", kb: 5471 }, { name: "Dogether", lang: "JavaScript", kb: 534 }]);
+  if (!t.includes("#3572A5") || !t.includes("5.3MB") || !t.includes("2 PROJECTS") || (t.match(/class="lt"/g) || []).length !== 2 || (t.match(/fill="#c8805a"/g) || []).length !== 6) throw new Error("footer self-check failed");
+}
+
+const all = JSON.parse(execSync(`gh api "users/${USER}/repos?per_page=100&type=owner"`, { encoding: "utf8" }));
+const projects = PROJECTS.map((n) => all.find((r) => r.name === n)).filter(Boolean).map((r) => ({ name: r.name, lang: r.language || "Code", kb: r.size }));
+fs.writeFileSync(OUT, render(fs.readFileSync(BASE, "utf8"), projects));
+console.log(`${OUT}: ${projects.map((p) => `${p.name}(${p.lang}, ${sizeTxt(p.kb)})`).join(", ")}`);
