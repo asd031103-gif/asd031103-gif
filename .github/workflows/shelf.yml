@@ -1,4 +1,4 @@
-# 매일 한 번 dogether_cal.svg(Dogether 내 커밋 블럭 달력) 갱신 (프로필 README가 이 그림을 보여줌)
+# 매일 한 번 dogether_cal.svg(Dogether 내 커밋 블럭 달력)와 footer.svg(프로젝트 전나무 푸터) 갱신 (프로필 README가 이 그림을 보여줌)
 name: repo-shelf
 on:
   schedule:
@@ -15,9 +15,12 @@ jobs:
       - run: node .github/scripts/dogether_cal.js ${{ github.repository_owner }} Dogether dogether_cal.svg
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: node .github/scripts/footer_trees.js ${{ github.repository_owner }} footer_base.svg footer.svg
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: |
-          git add dogether_cal.svg
+          git add dogether_cal.svg footer.svg
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update Dogether calendar" && git pull --rebase -q && git push
+          git commit -m "chore: update Dogether calendar and footer trees" && git pull --rebase -q && git push

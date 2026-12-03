@@ -51,4 +51,4 @@ Web Engineering Student @ Hansung Univ.
 
 <p align="right"><img src="https://komarev.com/ghpvc/?username=asd031103-gif&label=Profile%20views&color=2ECC71&style=flat-square" alt="Profile views" /></p>
 
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg" width="100%" alt="Grass hills with snow and mushrooms — thanks for visiting" />
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=trees" width="100%" alt="Project fir trees on snowy grass hills — ornaments in each project's main language, thanks for visiting" />
