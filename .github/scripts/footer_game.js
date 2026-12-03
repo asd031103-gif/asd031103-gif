@@ -78,9 +78,9 @@ function render(base, projects) {
     pts.push([hit - 5, sx], [hit - 2, sx], [hit, sx, 12], [hit + 3, sx], [hit + 6, sx]);
   });
 
-  // 눈사람 (버섯 하나 대신): 2px 칸, w 눈, k 모자·눈·단추, n 당근 코, r 목도리, t 나뭇가지 팔
+  // 눈사람 (버섯 하나 대신): 2px 칸, w 눈, k 눈·단추, n 당근 코, r 목도리, t 나뭇가지 팔
   const SNOWMAN = [
-    "...kkkk...", "...kkkk...", "..kkkkkk..", "...wwww...", "..wkwwkw..", "..wwwwnn..", "...wwww...",
+    "...wwww...", "..wkwwkw..", "..wwwwnn..", "...wwww...",
     "..rrrrrr..", "...wwwrr..", "t.wwwwww.t", ".twwkwwwt.", "..wwwwww..", ".wwwwkwww.", ".wwwwwwww.", "..wwwwww..",
   ];
   const SC = { w: "#f2f8ff", k: "#30363d", n: "#f0883e", r: "#e5534b", t: "#7a5c48" };
