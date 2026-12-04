@@ -10,13 +10,13 @@ const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 86400e
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const LANG_MAP = {
-  zh: { label: "中文", color: "#58CC02" },
-  ja: { label: "日本語", color: "#1CB0F6" },
-  en: { label: "EN", color: "#FF9600" },
-  es: { label: "ES", color: "#CE82FF" },
-  fr: { label: "FR", color: "#1CB0F6" },
-  de: { label: "DE", color: "#FF9600" },
-  ko: { label: "한국어", color: "#58CC02" },
+  zh: { label: "Chinese", color: "#58CC02" },
+  ja: { label: "Japanese", color: "#1CB0F6" },
+  en: { label: "English", color: "#FF9600" },
+  es: { label: "Spanish", color: "#CE82FF" },
+  fr: { label: "French", color: "#1CB0F6" },
+  de: { label: "German", color: "#FF9600" },
+  ko: { label: "Korean", color: "#58CC02" },
 };
 const CHIP_PALETTE = ["#58CC02", "#1CB0F6", "#FF9600", "#CE82FF"];
 
