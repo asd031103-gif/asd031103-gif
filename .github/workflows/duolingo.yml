@@ -1,0 +1,28 @@
+# 듀오링고 학습 기록을 주기적으로 조회해 duolingo.json에 누적하고 duolingo.svg를 갱신한다
+name: duolingo
+on:
+  schedule:
+    - cron: '0 0,6,12 * * *'  # KST 09:00, 15:00, 21:00
+    - cron: '55 14 * * *'     # KST 23:55 (당일 최종 XP 확정)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: duolingo
+jobs:
+  duolingo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/scripts/duolingo.js ph.y7rG1n duolingo.json duolingo.svg
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add duolingo.json duolingo.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update duolingo stats"
+          for i in 1 2 3; do timeout 30 git push && exit 0; git pull --rebase; done; exit 1

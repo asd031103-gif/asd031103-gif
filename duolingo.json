@@ -1,0 +1,29 @@
+{
+  "username": "ph.y7rG1n",
+  "currentDay": "2026-12-04",
+  "baselineXp": 4623,
+  "lastTotalXp": 4623,
+  "dailyXp": {
+    "2026-12-04": 0
+  },
+  "courses": [
+    {
+      "lang": "zh",
+      "title": "Chinese (Simplified)",
+      "xp": 4623
+    },
+    {
+      "lang": "ja",
+      "title": "Japanese",
+      "xp": 130
+    },
+    {
+      "lang": "en",
+      "title": "English",
+      "xp": 25
+    }
+  ],
+  "streak": 0,
+  "totalXp": 4623,
+  "updatedAtKst": "2026-12-04 22:46 KST"
+}
