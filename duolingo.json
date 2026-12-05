@@ -1,10 +1,11 @@
 {
   "username": "ph.y7rG1n",
-  "currentDay": "2026-12-04",
+  "currentDay": "2026-12-05",
   "baselineXp": 4623,
   "lastTotalXp": 4623,
   "dailyXp": {
-    "2026-12-04": 0
+    "2026-12-04": 0,
+    "2026-12-05": 0
   },
   "courses": [
     {
@@ -25,5 +26,5 @@
   ],
   "streak": 0,
   "totalXp": 4623,
-  "updatedAtKst": "2026-12-04 22:54 KST"
+  "updatedAtKst": "2026-12-05 15:52 KST"
 }

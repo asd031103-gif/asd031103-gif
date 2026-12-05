@@ -45,13 +45,13 @@
       <text x="693" y="41" text-anchor="middle" style="font:800 11px -apple-system,'Segoe UI',sans-serif;fill:#8b949e">T</text>
       <text x="693" y="66" text-anchor="middle" style="font:700 10px ui-monospace,Consolas,monospace;fill:#8b949e">-</text>
     </g><g >
-      <rect x="716" y="22" width="30" height="30" rx="7" fill="rgba(139,148,158,0.18)" stroke="#FFC800" stroke-width="2"/>
+      <rect x="716" y="22" width="30" height="30" rx="7" fill="rgba(139,148,158,0.18)"/>
       <text x="731" y="41" text-anchor="middle" style="font:800 11px -apple-system,'Segoe UI',sans-serif;fill:#8b949e">F</text>
       <text x="731" y="66" text-anchor="middle" style="font:700 10px ui-monospace,Consolas,monospace;fill:#8b949e">-</text>
     </g><g >
-      <rect x="754" y="22" width="30" height="30" rx="7" fill="rgba(139,148,158,0.18)"/>
+      <rect x="754" y="22" width="30" height="30" rx="7" fill="rgba(139,148,158,0.18)" stroke="#FFC800" stroke-width="2"/>
       <text x="769" y="41" text-anchor="middle" style="font:800 11px -apple-system,'Segoe UI',sans-serif;fill:#8b949e">S</text>
-      <text x="769" y="66" text-anchor="middle" style="font:700 10px ui-monospace,Consolas,monospace;fill:#8b949e"></text>
+      <text x="769" y="66" text-anchor="middle" style="font:700 10px ui-monospace,Consolas,monospace;fill:#8b949e">-</text>
     </g><g >
       <rect x="792" y="22" width="30" height="30" rx="7" fill="rgba(139,148,158,0.18)"/>
       <text x="807" y="41" text-anchor="middle" style="font:800 11px -apple-system,'Segoe UI',sans-serif;fill:#8b949e">S</text>
