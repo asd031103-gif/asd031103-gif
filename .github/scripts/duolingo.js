@@ -83,11 +83,12 @@ const PC = {
   O: "#FF9600",
   r: "#E5534B",
   k: "#57606a",
+  R: "#E07B00",
   s: "#d0d7de",
 };
 
-const FLAME = ["....O.....", "....OO....", "...OOO..O.", "...OOOO.O.", "..OOOOOOO.", ".OOOYOOOOO", ".OOYYYOOOO", "OOOYYYYOOO", "OOYYwYYYOO", "OOYYwwYYOO", ".OOYwwYYO.", "..OOOOOO.."];
-const CAL = ["..k....k..", ".rkrrrrkr.", "rrrrrrrrrr", "sWWWWWWWWs", "sWWWWWWGGs", "sWWWWWGGWs", "sGGWWGGWWs", "sWGGGGWWWs", "sWWGGWWWWs", "sWWWWWWWWs", ".ssssssss."];
+const FLAME = ["......R.....", ".....RR.....", ".....ROR....", "....ROOR....", "....ROOOR.R.", "...ROOOOR.RR", "..ROOOOOOROR", ".ROOOOYOOOOR", ".ROOOYYOOOOR", "ROOOYYYYOOOR", "ROOYYwwYYOOR", "ROOYwwwwYOOR", ".ROOYwwYOOR.", "..RRRRRRRR.."];
+const CAL = ["...k....k...", ".ssksssskss.", ".srrrrrrrrs.", "srrrrrrrrrrs", "sWWWWWWWWWWs", "sWGGWGGWGGWs", "sWGGWGGWGGWs", "sWWWWWWWWWWs", "sWGGWbbWWWWs", "sWGGWbbWWWWs", ".sWWWWWWWWs.", "..ssssssss.."];
 
 const dotGrid = (rows, x, y, s) =>
   rows
@@ -232,8 +233,8 @@ function renderSvg(state) {
     (sub ? `<text x="${TEXT_X}" y="72" class="sub">${sub}</text>` : "");
 
   const owl = `<g transform="translate(24,17)"><g class="fa">${dotGrid(OWL_A, 0, 0, 2.3)}</g><g class="fb">${dotGrid(OWL_B, 0, 0, 2.3)}</g></g>`;
-  const flame = `<g transform="translate(30,13)"><g class="flk">${dotGrid(FLAME, 0, 0, 4.8)}</g></g>`;
-  const cal = `<g transform="translate(30,16)">${dotGrid(CAL, 0, 0, 4.8)}</g>`;
+  const flame = `<g transform="translate(30,14)">${dotGrid(FLAME, 0, 0, 4)}</g>`;
+  const cal = `<g transform="translate(28,16)">${dotGrid(CAL, 0, 0, 4.4)}</g>`;
   const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
   const prog = state.progress;
 
@@ -260,8 +261,6 @@ function renderSvg(state) {
     .fb{opacity:0;animation:fb .9s steps(1) infinite}
     @keyframes fa{0%{opacity:1}50%{opacity:0}}
     @keyframes fb{0%{opacity:0}50%{opacity:1}}
-    .flk{animation:flk 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-    @keyframes flk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.1)}}
   </style>
   ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp)))}
   ${tile(1, cal + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
