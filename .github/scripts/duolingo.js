@@ -87,8 +87,8 @@ const PC = {
   s: "#d0d7de",
 };
 
-const FLAME = ["......R.....", ".....RR.....", ".....ROR....", "....ROOR....", "....ROOOR.R.", "...ROOOOR.RR", "..ROOOOOOROR", ".ROOOOYOOOOR", ".ROOOYYOOOOR", "ROOOYYYYOOOR", "ROOYYwwYYOOR", "ROOYwwwwYOOR", ".ROOYwwYOOR.", "..RRRRRRRR.."];
-const CAL = ["...k....k...", ".ssksssskss.", ".srrrrrrrrs.", "srrrrrrrrrrs", "sWWWWWWWWWWs", "sWGGWGGWGGWs", "sWGGWGGWGGWs", "sWWWWWWWWWWs", "sWGGWbbWWWWs", "sWGGWbbWWWWs", ".sWWWWWWWWs.", "..ssssssss.."];
+const FLAME = ["......O.....", ".....OO.....", ".....OOO....", "....OOOO....", "....OOOOO.O.", "...OOOOOO.OO", "..OOOOOOOOOO", ".OOOOOYOOOOO", ".OOOOYYOOOOO", "OOOOYYYYOOOO", "OOOYYwwYYOOO", "OOOYwwwwYOOO", ".OOOYwwYOOO.", "..OOOOOOOO.."];
+const CAL = [".r....r.", "rrrrrrrr", "sWWWWWWs", "sGWGWGWs", "sWWWWWWs", "sGWGWbWs", "sWWWWWWs", "ssssssss"];
 
 const dotGrid = (rows, x, y, s) =>
   rows
@@ -207,6 +207,13 @@ function updateState(user, today, history, progress) {
   state.studyDays = active.length;
   state.firstStudyDay = active[0] || null;
   if (progress) state.progress = progress;
+  let best = 0, run = 0, prev = null;
+  for (const d of active) {
+    run = prev && addDays(prev, 1) === d ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = d;
+  }
+  state.bestStreak = Math.max(best, state.streak || 0);
   state.lastTotalXp = totalXp;
   state.streak = streak;
   state.totalXp = totalXp;
@@ -219,42 +226,50 @@ function updateState(user, today, history, progress) {
 const TILE_W = 203;
 const TILE_GAP = 14;
 const TILE_H = 84;
-const TEXT_X = 98;
+const PAD_X = 24; // 타일 안쪽 좌우 여백 (아이콘 왼쪽 끝 = 코스 목록 왼쪽 끝)
+const ICON_W = 60; // 아이콘 칸 너비, 아이콘은 이 칸의 가운데
+const TEXT_X = PAD_X + ICON_W + 14;
+const Y_LAB = 28; // 모든 타일 공통 기준선: 라벨 / 숫자 / 보조줄
+const Y_VAL = 54;
+const Y_SUB = 72;
 
-function renderSvg(state) {
+function renderSvg(state, today) {
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const tile = (i, body) => {
     const x = i * (TILE_W + TILE_GAP);
     return `<g transform="translate(${x},0)"><rect class="bg" width="${TILE_W}" height="${TILE_H}" rx="10"/>${body}</g>`;
   };
   const stat = (label, value, unit, sub) =>
-    `<text x="${TEXT_X}" y="${sub ? 30 : 36}" class="lab">${label}</text>` +
-    `<text x="${TEXT_X}" y="${sub ? 57 : 63}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
-    (sub ? `<text x="${TEXT_X}" y="72" class="sub">${sub}</text>` : "");
-
-  const owl = `<g transform="translate(24,17)"><g class="fa">${dotGrid(OWL_A, 0, 0, 2.3)}</g><g class="fb">${dotGrid(OWL_B, 0, 0, 2.3)}</g></g>`;
-  const flame = `<g transform="translate(30,14)">${dotGrid(FLAME, 0, 0, 4)}</g>`;
-  const cal = `<g transform="translate(28,16)">${dotGrid(CAL, 0, 0, 4.4)}</g>`;
+    `<text x="${TEXT_X}" y="${Y_LAB}" class="lab">${label}</text>` +
+    `<text x="${TEXT_X}" y="${Y_VAL}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
+    `<text x="${TEXT_X}" y="${Y_SUB}" class="sub">${sub}</text>`;
+  // 아이콘을 아이콘 칸(PAD_X..PAD_X+ICON_W)과 타일 세로 가운데에 놓는다
+  const icon = (rows, s, cls = "") => {
+    const w = rows[0].length * s, h = rows.length * s;
+    return `<g transform="translate(${+(PAD_X + (ICON_W - w) / 2).toFixed(1)},${+((TILE_H - h) / 2).toFixed(1)})"${cls ? ` class="${cls}"` : ""}>${dotGrid(rows, 0, 0, s)}</g>`;
+  };
+  const owl = `${icon(OWL_A, 2.3, "fa")}${icon(OWL_B, 2.3, "fb")}`;
   const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
   const prog = state.progress;
 
   const rows = state.courses
     .map((c, idx) => {
       const meta = LANG_MAP[c.lang] || { label: c.lang.toUpperCase(), color: CHIP_PALETTE[idx % CHIP_PALETTE.length] };
-      const y = 44 + idx * 15;
+      const y = Y_LAB + 16 + idx * 14; // 마지막 줄이 보조줄(Y_SUB)과 같은 높이
       const tag = prog && prog.lang === c.lang ? `<tspan class="mut"> S${prog.section}·U${prog.unit}</tspan>` : "";
-      return `<rect x="16" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="30" y="${y}" class="row">${esc(meta.label)}${tag}</text><text x="${TILE_W - 16}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
+      return `<rect x="${PAD_X}" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="${PAD_X + 14}" y="${y}" class="row">${esc(meta.label)}${tag}</text><text x="${TILE_W - PAD_X}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
     })
     .join("");
 
   return `<svg viewBox="0 0 854 ${TILE_H}" width="854" height="${TILE_H}" xmlns="http://www.w3.org/2000/svg">
   <style>
+    text{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
     .bg{fill:#f6f8fa}
-    .lab{font:600 11px ui-monospace,Consolas,monospace;fill:#59636e}
-    .val{font:800 24px -apple-system,'Segoe UI',sans-serif;fill:#1f2328}
-    .unit{font:600 13px -apple-system,'Segoe UI',sans-serif;fill:#59636e}
-    .sub{font:10px ui-monospace,Consolas,monospace;fill:#59636e}
-    .row{font:12px ui-monospace,Consolas,monospace;fill:#1f2328}
+    .lab{font-size:11px;font-weight:600;fill:#59636e}
+    .val{font-size:22px;font-weight:700;fill:#1f2328}
+    .unit{font-size:12px;font-weight:600;fill:#59636e}
+    .sub{font-size:10px;fill:#59636e}
+    .row{font-size:11.5px;fill:#1f2328}
     .mut{fill:#59636e}
     @media (prefers-color-scheme:dark){.bg{fill:#161b22}.val,.row{fill:#e6edf3}.lab,.unit,.sub,.mut{fill:#8b949e}}
     .fa{animation:fa .9s steps(1) infinite}
@@ -262,10 +277,10 @@ function renderSvg(state) {
     @keyframes fa{0%{opacity:1}50%{opacity:0}}
     @keyframes fb{0%{opacity:0}50%{opacity:1}}
   </style>
-  ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp)))}
-  ${tile(1, cal + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
-  ${tile(2, flame + stat("STREAK", fmt(state.streak), "days"))}
-  ${tile(3, `<text x="16" y="24" class="lab">COURSES</text>${rows}`)}
+  ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp), "", `+${fmt(state.dailyXp[today] || 0)} today`))}
+  ${tile(1, icon(CAL, 6) + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
+  ${tile(2, icon(FLAME, 4) + stat("STREAK", fmt(state.streak), "days", `best ${fmt(state.bestStreak || 0)}d`))}
+  ${tile(3, `<text x="${PAD_X}" y="${Y_LAB}" class="lab">COURSES</text>${rows}`)}
 </svg>`;
 }
 
@@ -276,6 +291,6 @@ function renderSvg(state) {
   const progress = await fetchProgress(user);
   const state = updateState(user, today, history, progress);
   fs.writeFileSync(DATA_FILE, JSON.stringify(state, null, 2) + "\n");
-  fs.writeFileSync(OUT_SVG, renderSvg(state));
+  fs.writeFileSync(OUT_SVG, renderSvg(state, today));
   console.log(`ok: ${state.username} | streak=${state.streak}d | totalXp=${state.totalXp} | studyDays=${state.studyDays} | history=${history ? Object.keys(history).length + "d" : "none"} | progress=${progress ? `${progress.lang} S${progress.section}U${progress.unit}` : "none"}`);
 })();
