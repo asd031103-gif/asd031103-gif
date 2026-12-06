@@ -232,8 +232,6 @@ function updateState(user, today, history, progress) {
 // ── 도트 전광판(I시안) ─────────────────────────────────────────────
 const BOARD_W = 854;
 const BOARD_H = 112;
-const LED_ON = "#89E219";
-const LED_OFF = "#0F2209";
 const FONT_5x7 = {
   0: "01110100011001110101110011000101110", 1: "00100011000010000100001000010001110",
   2: "01110100010000100010001000100011111", 3: "11110000010000101110000010000111110",
@@ -243,14 +241,14 @@ const FONT_5x7 = {
 };
 // 정면 부엉이 (12x12)
 const OWL_FRONT = ["..d......d..", ".ddg....gdd.", ".gggggggggg.", "gwwwwggwwwwg", "gwwkkggwwkkg", "gwwkkggwwkkg", "gwwwwoowwwwg", "glllllllllg".padEnd(11, "l") + "g", "dgllllllllgd", "dgllllllllgd", ".dgllllllgd.", "..oo....oo.."];
-const OWL_PAL = { g: "#58CC02", d: "#58A700", l: "#89E219", w: "#FFFFFF", k: "#0A1A05", o: "#FF9600" };
+const OWL_PAL = { g: "#58CC02", d: "#58A700", l: "#89E219", w: "#FFFFFF", k: "#1F2328", o: "#FF9600" };
 
 // 숫자를 3x5 도트로 그린다. 꺼진 도트도 찍어 전광판 느낌을 낸다. 반환: [svg, 너비]
 function ledNumber(text, x, y, dot, gap) {
   const step = dot + gap;
   const r = +(dot / 3).toFixed(1);
   let cx = x, out = "";
-  const led = (px, py, on) => `<rect x="${+px.toFixed(1)}" y="${+py.toFixed(1)}" width="${dot}" height="${dot}" rx="${r}" fill="${on ? LED_ON : LED_OFF}"/>`;
+  const led = (px, py, on) => `<rect x="${+px.toFixed(1)}" y="${+py.toFixed(1)}" width="${dot}" height="${dot}" rx="${r}" class="${on ? "on" : "off"}"/>`;
   for (const ch of String(text)) {
     if (ch === ",") {
       out += led(cx, y + 6 * step, true) + led(cx, y + 5 * step, true);
@@ -288,19 +286,23 @@ function renderSvg(state, today) {
     })
     .join("");
 
-  const sep = (x) => `<line x1="${x}" y1="20" x2="${x}" y2="92" stroke="#1F3A12" stroke-width="2" stroke-dasharray="2 4"/>`;
+  const sep = (x) => `<line x1="${x}" y1="20" x2="${x}" y2="92" class="sep" stroke-width="1.5" stroke-dasharray="2 4"/>`;
 
   return `<svg viewBox="0 0 ${BOARD_W} ${BOARD_H}" width="${BOARD_W}" height="${BOARD_H}" xmlns="http://www.w3.org/2000/svg">
   <style>
     text{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
-    .lab{font-size:11px;font-weight:700;fill:${LED_ON};letter-spacing:.5px}
-    .unit{font-size:11px;fill:#58A700}
-    .sub{font-size:10px;fill:#58A700}
-    .row{font-size:12px;fill:#C8F0A8}
+    .on{fill:#58A700}
+    .off{fill:#EEF1F4}
+    .lab{font-size:11px;font-weight:700;fill:#58A700;letter-spacing:.5px}
+    .unit,.sub{font-size:10.5px;fill:#59636E}
+    .row{font-size:12px;fill:#1F2328}
     .dim{fill:#58A700}
-    .fa{animation:fa .9s steps(1) infinite}
+    .sep{stroke:#D0D7DE}
+    @media (prefers-color-scheme:dark){
+      .on{fill:#89E219}.off{fill:#161B22}.lab,.dim{fill:#89E219}
+      .unit,.sub{fill:#8B949E}.row{fill:#E6EDF3}.sep{stroke:#30363D}
+    }
   </style>
-  <rect width="${BOARD_W}" height="${BOARD_H}" rx="14" fill="#0A1A05"/>
   <g transform="translate(24,26)">${owl}</g>
   <text x="104" y="24" class="lab">TOTAL XP</text>
   ${xpDots}
