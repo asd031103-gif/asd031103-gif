@@ -20,51 +20,59 @@ const LANG_MAP = {
 };
 const CHIP_PALETTE = ["#58CC02", "#1CB0F6", "#FF9600", "#CE82FF"];
 
-// 픽셀 3: 잔디 도트 질감 + 산타 모자 듀오 (20x18)
-const OWL_BODY = [
-  ".....rrrrr..........",
-  "....rrrrrrrr........",
-  "...rrrrrrrrWW.......",
-  "...WWWWWWWWWW.......",
-  "..oGGGoooooooGGGo...",
-  ".oGGGGGGGGGGGGGGGo..",
-  ".oGlllllGGGlllllGo..",
-  "oGlWWWWWlGlWWWWWlGo.",
-  "oGlWWWWWlGlWWWWWlGo.",
-  "oGlWWWWWlGlWWWWWlGo.",
-  "oGGlllllYYYlllllGGo.",
-  "oGGGGGGGGOGGGGGGGGo.",
-  "oGGGGGlllllllGGGGGo.",
-  ".oGGGllblllbllGGGo..",
-  ".oGGGGlllllllGGGGo..",
-  "..ooGGGGGGGGGGGoo...",
-  "....ooo.....ooo.....",
-  "....OOO.....OOO.....",
+// 옆모습 힐끔 부엉이 (26x22): 프레임 A/B를 번갈아 보여 엉덩이를 씰룩인다
+const OWL_A = [
+"..........................",
+"........oooo....oooo......",
+".......oGGGo....oGGGo.....",
+"......oGGGGGooooGGGGGo....",
+".....oGGGGGGGGGGGGGGGlo...",
+".....oGGGGGGGGGGGGGGllo...",
+".....oGGGGGGGGGGGGGGllo...",
+".....oGGGGGGGGGGGGGlllo...",
+".....oGGGGGGGGGGGGllloo...",
+".....oGGGGGGGGGGGGloolo...",
+"...ooGGGGGGGGGGGGGldddo...",
+"..oGGGGGGGGGGGGGGGlKKWoYY.",
+".oGGllGGGGGGGGGGGdlWWWoYYY",
+"oGGlGGGGGGlllGGGdGlllloYO.",
+"oGGGGGGGGGGGGGGGdGGlllo...",
+"oGGGGGGGGdGGGGGGdGGGllo...",
+"oGGGGGGGGdGGGGGGdGGGGGo...",
+"oGGGGGGGGdGGGGGGGdGGGGo...",
+".oGGGGGGGdGGGGGGGGdGGo....",
+"..oGGGGGGdGGGGGGGGGGo.....",
+"...ooooooooooooooooOOO....",
+"....................OOO..."
 ];
-const OWL_EYES = [
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  ".....KW.....WK......",
-  ".....KK.....KK......",
+const OWL_B = [
+"..........................",
+"........oooo....oooo......",
+".......oGGGo....oGGGo.....",
+"......oGGGGGooooGGGGGo....",
+".....oGGGGGGGGGGGGGGGlo...",
+".....oGGGGGGGGGGGGGGllo...",
+".....oGGGGGGGGGGGGGGllo...",
+".....oGGGGGGGGGGGGGlllo...",
+".....oGGGGGGGGGGGGllloo...",
+".....oGGGGGGGGGGGGloolo...",
+"..oooGGGGGGGGGGGGGldddo...",
+".oGGGGGGGGGGGGGGGGlKKWoYY.",
+"oGGllGGGGGGGGGGGGdlWWWoYYY",
+"oGlGGGGGGlllGGGGdGlllloYO.",
+"oGGGGGGGGGGGGGGGdGGlllo...",
+"oGGGGGGGdGGGGGGGdGGGllo...",
+"oGGGGGGGdGGGGGGGdGGGGGo...",
+"oGGGGGGGdGGGGGGGGdGGGGo...",
+"oGGGGGGGdGGGGGGGGGdGGo....",
+".oGGGGGGdGGGGGGGGGGGo.....",
+"..oooooooooooooooooOOO....",
+"....................OOO..."
 ];
-const OWL_BLINK = [
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "....................",
-  "...ooooo...ooooo....",
-];
+
 const PC = {
   o: "#357a00",
+  d: "#46a302",
   G: "#58CC02",
   l: "#89E219",
   b: "#B4F272",
@@ -134,7 +142,31 @@ async function fetchHistory(user, today) {
   }
 }
 
-function updateState(user, today, history) {
+// 로그인 토큰이 있으면 현재 코스의 진도(섹션·유닛)를 가져온다. 실패하면 null.
+async function fetchProgress(user) {
+  const jwt = process.env.DUOLINGO_JWT;
+  if (!jwt) return null;
+  try {
+    const res = await fetch(`https://www.duolingo.com/2023-05-23/users/${user.id}?fields=currentCourse`, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; github-profile-sync/1.0)",
+        Accept: "application/json",
+        Authorization: `Bearer ${jwt}`,
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const c = (await res.json())?.currentCourse;
+    const secs = c?.pathSectioned || [];
+    const i = secs.findIndex((x) => (x.completedUnits || 0) < (x.totalUnits || 0));
+    if (!c?.learningLanguage || i < 0) return null;
+    return { lang: c.learningLanguage, section: i + 1, unit: (secs[i].completedUnits || 0) + 1 };
+  } catch (e) {
+    console.warn(`progress skipped: ${e.message}`);
+    return null;
+  }
+}
+
+function updateState(user, today, history, progress) {
   let state = { username: USERNAME, currentDay: today, baselineXp: null, lastTotalXp: null, dailyXp: {}, courses: [] };
   if (fs.existsSync(DATA_FILE)) {
     try {
@@ -170,6 +202,7 @@ function updateState(user, today, history) {
   const active = Object.keys(state.dailyXp).filter((d) => state.dailyXp[d] > 0);
   state.studyDays = active.length;
   state.firstStudyDay = active[0] || null;
+  if (progress) state.progress = progress;
   state.lastTotalXp = totalXp;
   state.streak = streak;
   state.totalXp = totalXp;
@@ -182,53 +215,54 @@ function updateState(user, today, history) {
 const TILE_W = 203;
 const TILE_GAP = 14;
 const TILE_H = 84;
+const TEXT_X = 98;
 
 function renderSvg(state) {
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const tile = (i, body) => {
     const x = i * (TILE_W + TILE_GAP);
-    return `<g transform="translate(${x},0)"><rect class="bd" x="0.6" y="0.6" width="${TILE_W - 1.2}" height="${TILE_H - 1.2}" rx="10" fill="none" stroke-width="1.2"/>${body}</g>`;
+    return `<g transform="translate(${x},0)"><rect class="bg" width="${TILE_W}" height="${TILE_H}" rx="10"/>${body}</g>`;
   };
   const stat = (label, value, unit, sub) =>
-    `<text x="82" y="${sub ? 30 : 36}" class="lab">${label}</text>` +
-    `<text x="82" y="${sub ? 57 : 63}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
-    (sub ? `<text x="82" y="72" class="sub">${sub}</text>` : "");
+    `<text x="${TEXT_X}" y="${sub ? 30 : 36}" class="lab">${label}</text>` +
+    `<text x="${TEXT_X}" y="${sub ? 57 : 63}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
+    (sub ? `<text x="${TEXT_X}" y="72" class="sub">${sub}</text>` : "");
 
-  const owl = `<g transform="translate(16,19)"><g class="bob">${dotGrid(OWL_BODY, 0, 0, 2.5)}<g class="eyes">${dotGrid(OWL_EYES, 0, 0, 2.5)}</g><g class="blink">${dotGrid(OWL_BLINK, 0, 0, 2.5)}</g></g></g>`;
-  const flame = `<g transform="translate(18,18)"><g class="flk">${dotGrid(FLAME, 0, 0, 6)}</g></g>`;
-  const cal = `<g transform="translate(18,18)">${dotGrid(CAL, 0, 0, 6)}</g>`;
+  const owl = `<g transform="translate(14,14)"><g class="fa">${dotGrid(OWL_A, 0, 0, 2.6)}</g><g class="fb">${dotGrid(OWL_B, 0, 0, 2.6)}</g></g>`;
+  const flame = `<g transform="translate(26,18)"><g class="flk">${dotGrid(FLAME, 0, 0, 6)}</g></g>`;
+  const cal = `<g transform="translate(26,18)">${dotGrid(CAL, 0, 0, 6)}</g>`;
   const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
+  const prog = state.progress;
 
   const rows = state.courses
     .map((c, idx) => {
       const meta = LANG_MAP[c.lang] || { label: c.lang.toUpperCase(), color: CHIP_PALETTE[idx % CHIP_PALETTE.length] };
       const y = 44 + idx * 15;
-      return `<rect x="16" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="30" y="${y}" class="row">${esc(meta.label)}</text><text x="${TILE_W - 16}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
+      const tag = prog && prog.lang === c.lang ? `<tspan class="mut"> S${prog.section}·U${prog.unit}</tspan>` : "";
+      return `<rect x="16" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="30" y="${y}" class="row">${esc(meta.label)}${tag}</text><text x="${TILE_W - 16}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
     })
     .join("");
 
   return `<svg viewBox="0 0 854 ${TILE_H}" width="854" height="${TILE_H}" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .bd{stroke:#d0d7de}
+    .bg{fill:#f6f8fa}
     .lab{font:600 11px ui-monospace,Consolas,monospace;fill:#59636e}
     .val{font:800 24px -apple-system,'Segoe UI',sans-serif;fill:#1f2328}
     .unit{font:600 13px -apple-system,'Segoe UI',sans-serif;fill:#59636e}
     .sub{font:10px ui-monospace,Consolas,monospace;fill:#59636e}
     .row{font:12px ui-monospace,Consolas,monospace;fill:#1f2328}
     .mut{fill:#59636e}
-    @media (prefers-color-scheme:dark){.bd{stroke:#30363d}.val,.row{fill:#e6edf3}.lab,.unit,.sub,.mut{fill:#8b949e}}
-    .bob{animation:bob 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-    .eyes{animation:eo 4.2s infinite}
-    @keyframes eo{0%,88%,100%{opacity:1}91%,96%{opacity:0}}
-    .blink{opacity:0;animation:eb 4.2s infinite}
-    @keyframes eb{0%,88%,100%{opacity:0}91%,96%{opacity:1}}
+    @media (prefers-color-scheme:dark){.bg{fill:#161b22}.val,.row{fill:#e6edf3}.lab,.unit,.sub,.mut{fill:#8b949e}}
+    .fa{animation:fa .9s steps(1) infinite}
+    .fb{opacity:0;animation:fb .9s steps(1) infinite}
+    @keyframes fa{0%{opacity:1}50%{opacity:0}}
+    @keyframes fb{0%{opacity:0}50%{opacity:1}}
     .flk{animation:flk 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
     @keyframes flk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.1)}}
   </style>
   ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp)))}
-  ${tile(1, flame + stat("STREAK", fmt(state.streak), "days"))}
-  ${tile(2, cal + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
+  ${tile(1, cal + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
+  ${tile(2, flame + stat("STREAK", fmt(state.streak), "days"))}
   ${tile(3, `<text x="16" y="24" class="lab">COURSES</text>${rows}`)}
 </svg>`;
 }
@@ -237,8 +271,9 @@ function renderSvg(state) {
   const today = kstDate();
   const user = await fetchDuolingo(USERNAME);
   const history = await fetchHistory(user, today);
-  const state = updateState(user, today, history);
+  const progress = await fetchProgress(user);
+  const state = updateState(user, today, history, progress);
   fs.writeFileSync(DATA_FILE, JSON.stringify(state, null, 2) + "\n");
   fs.writeFileSync(OUT_SVG, renderSvg(state));
-  console.log(`ok: ${state.username} | streak=${state.streak}d | totalXp=${state.totalXp} | studyDays=${state.studyDays} | history=${history ? Object.keys(history).length + "d" : "none"}`);
+  console.log(`ok: ${state.username} | streak=${state.streak}d | totalXp=${state.totalXp} | studyDays=${state.studyDays} | history=${history ? Object.keys(history).length + "d" : "none"} | progress=${progress ? `${progress.lang} S${progress.section}U${progress.unit}` : "none"}`);
 })();
