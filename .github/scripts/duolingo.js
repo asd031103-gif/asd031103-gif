@@ -86,10 +86,15 @@ const PC = {
   R: "#E07B00",
   s: "#d0d7de",
   v: "#e6ebef",
+  q: "#f85149",
+  z: "#e6edf3",
+  x: "#39d353",
+  y: "#8b949e",
 };
 
 const FLAME = ["......O.....", ".....OO.....", ".....OOO....", "....OOOO..O.", "...OOOOOO.O.", "...OOOOOOO..", "..OOOOYOOOO.", ".OOOOYYOOOO.", ".OOOYYYYOOOO", "OOOYYwwYYOOO", "OOOYwwwwYOOO", ".OOYwwwwYOO.", "..OOYwwYOO..", "...OOOOOO..."];
-const CAL = ["..k....k..", ".rkrrrrkr.", "rrrrrrrrrr", "sWWWWWWWWs", "sWGWGWGWGs", "sWWWWWWWWs", "sWGWGWbWvs", "sWWWWWWWWs", "sWvWvWvWvs", ".ssssssss."];
+// D시안 달력 (캔버스 첫 시안)
+const CAL = [".q....q.", "qqqqqqqq", "zzzzzzzz", "zxzxzxzz", "zzzzzzzz", "zxzxzyzz", "zzzzzzzz", "yyyyyyyy"];
 
 const dotGrid = (rows, x, y, s) =>
   rows
@@ -279,7 +284,7 @@ function renderSvg(state, today) {
     @keyframes fb{0%{opacity:0}50%{opacity:1}}
   </style>
   ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp), "", `+${fmt(state.dailyXp[today] || 0)} today`))}
-  ${tile(1, icon(CAL, 5) + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
+  ${tile(1, icon(CAL, 6) + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
   ${tile(2, icon(FLAME, 4) + stat("STREAK", fmt(state.streak), "days", `best ${fmt(state.bestStreak || 0)}d`))}
   ${tile(3, `<text x="${PAD_X}" y="${Y_LAB}" class="lab">COURSES</text>${rows}`)}
 </svg>`;
