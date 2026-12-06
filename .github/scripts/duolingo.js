@@ -229,64 +229,89 @@ function updateState(user, today, history, progress) {
   return state;
 }
 
-const TILE_W = 203;
-const TILE_GAP = 14;
-const TILE_H = 84;
-const PAD_X = 24; // 타일 안쪽 좌우 여백 (아이콘 왼쪽 끝 = 코스 목록 왼쪽 끝)
-const ICON_W = 60; // 아이콘 칸 너비, 아이콘은 이 칸의 가운데
-const TEXT_X = PAD_X + ICON_W + 14;
-const Y_LAB = 28; // 모든 타일 공통 기준선: 라벨 / 숫자 / 보조줄
-const Y_VAL = 54;
-const Y_SUB = 72;
+// ── 도트 전광판(I시안) ─────────────────────────────────────────────
+const BOARD_W = 854;
+const BOARD_H = 112;
+const LED_ON = "#89E219";
+const LED_OFF = "#0F2209";
+const FONT_5x7 = {
+  0: "01110100011001110101110011000101110", 1: "00100011000010000100001000010001110",
+  2: "01110100010000100010001000100011111", 3: "11110000010000101110000010000111110",
+  4: "00010001100101010010111110001000010", 5: "11111100001111000001000011000101110",
+  6: "00110010001000011110100011000101110", 7: "11111000010001000100010000100001000",
+  8: "01110100011000101110100011000101110", 9: "01110100011000101111000010001001100",
+};
+// 정면 부엉이 (12x12)
+const OWL_FRONT = ["..d......d..", ".ddg....gdd.", ".gggggggggg.", "gwwwwggwwwwg", "gwwkkggwwkkg", "gwwkkggwwkkg", "gwwwwoowwwwg", "glllllllllg".padEnd(11, "l") + "g", "dgllllllllgd", "dgllllllllgd", ".dgllllllgd.", "..oo....oo.."];
+const OWL_PAL = { g: "#58CC02", d: "#58A700", l: "#89E219", w: "#FFFFFF", k: "#0A1A05", o: "#FF9600" };
+
+// 숫자를 3x5 도트로 그린다. 꺼진 도트도 찍어 전광판 느낌을 낸다. 반환: [svg, 너비]
+function ledNumber(text, x, y, dot, gap) {
+  const step = dot + gap;
+  const r = +(dot / 3).toFixed(1);
+  let cx = x, out = "";
+  const led = (px, py, on) => `<rect x="${+px.toFixed(1)}" y="${+py.toFixed(1)}" width="${dot}" height="${dot}" rx="${r}" fill="${on ? LED_ON : LED_OFF}"/>`;
+  for (const ch of String(text)) {
+    if (ch === ",") {
+      out += led(cx, y + 6 * step, true) + led(cx, y + 5 * step, true);
+      cx += step * 2;
+      continue;
+    }
+    const bits = FONT_5x7[ch];
+    if (!bits) continue;
+    [...bits].forEach((b, i) => (out += led(cx + (i % 5) * step, y + Math.floor(i / 5) * step, b === "1")));
+    cx += 6 * step; // 글자 사이 한 칸 비움
+  }
+  return [out, cx - x - step];
+}
 
 function renderSvg(state, today) {
   const fmt = (n) => Number(n).toLocaleString("en-US");
-  const tile = (i, body) => {
-    const x = i * (TILE_W + TILE_GAP);
-    return `<g transform="translate(${x},0)"><rect class="bg" width="${TILE_W}" height="${TILE_H}" rx="10"/>${body}</g>`;
-  };
-  const stat = (label, value, unit, sub) =>
-    `<text x="${TEXT_X}" y="${Y_LAB}" class="lab">${label}</text>` +
-    `<text x="${TEXT_X}" y="${Y_VAL}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
-    `<text x="${TEXT_X}" y="${Y_SUB}" class="sub">${sub}</text>`;
-  // 아이콘을 아이콘 칸(PAD_X..PAD_X+ICON_W)과 타일 세로 가운데에 놓는다
-  const icon = (rows, s, cls = "") => {
-    const w = rows[0].length * s, h = rows.length * s;
-    return `<g transform="translate(${+(PAD_X + (ICON_W - w) / 2).toFixed(1)},${+((TILE_H - h) / 2).toFixed(1)})"${cls ? ` class="${cls}"` : ""}>${dotGrid(rows, 0, 0, s)}</g>`;
-  };
-  const owl = `${icon(OWL_A, 2.3, "fa")}${icon(OWL_B, 2.3, "fb")}`;
-  const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
   const prog = state.progress;
+  const owl = OWL_FRONT.map((row, r) =>
+    [...row].map((c, k) => (OWL_PAL[c] ? `<rect x="${k * 5}" y="${r * 5}" width="4.4" height="4.4" rx="1" fill="${OWL_PAL[c]}"/>` : "")).join("")
+  ).join("");
+
+  const [xpDots] = ledNumber(fmt(state.totalXp), 104, 34, 4.6, 1.4);
+  const small = (label, value, unit, sub, x) => {
+    const [dots, w] = ledNumber(String(value), x, 38, 3.2, 0.8);
+    return `<text x="${x}" y="24" class="lab">${label}</text>${dots}<text x="${+(x + w + 6).toFixed(1)}" y="66" class="unit">${unit}</text><text x="${x}" y="88" class="sub">${sub}</text>`;
+  };
+  const since = state.firstStudyDay ? `since ${state.firstStudyDay.slice(2).replace(/-/g, ".")}` : "";
 
   const rows = state.courses
     .map((c, idx) => {
       const meta = LANG_MAP[c.lang] || { label: c.lang.toUpperCase(), color: CHIP_PALETTE[idx % CHIP_PALETTE.length] };
-      const y = Y_LAB + 16 + idx * 14; // 마지막 줄이 보조줄(Y_SUB)과 같은 높이
-      const tag = prog && prog.lang === c.lang ? `<tspan class="mut"> S${prog.section}·U${prog.unit}</tspan>` : "";
-      return `<rect x="${PAD_X}" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="${PAD_X + 14}" y="${y}" class="row">${esc(meta.label)}${tag}</text><text x="${TILE_W - PAD_X}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
+      const y = 46 + idx * 21;
+      const tag = prog && prog.lang === c.lang ? `<tspan class="dim"> S${prog.section}·U${prog.unit}</tspan>` : "";
+      return `<rect x="624" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="638" y="${y}" class="row">${esc(meta.label)}${tag}</text><text x="830" y="${y}" class="row" text-anchor="end">${fmt(c.xp)}</text>`;
     })
     .join("");
 
-  return `<svg viewBox="0 0 854 ${TILE_H}" width="854" height="${TILE_H}" xmlns="http://www.w3.org/2000/svg">
+  const sep = (x) => `<line x1="${x}" y1="20" x2="${x}" y2="92" stroke="#1F3A12" stroke-width="2" stroke-dasharray="2 4"/>`;
+
+  return `<svg viewBox="0 0 ${BOARD_W} ${BOARD_H}" width="${BOARD_W}" height="${BOARD_H}" xmlns="http://www.w3.org/2000/svg">
   <style>
     text{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
-    .bg{fill:#f6f8fa}
-    .lab{font-size:11px;font-weight:600;fill:#59636e}
-    .val{font-size:22px;font-weight:700;fill:#1f2328}
-    .unit{font-size:12px;font-weight:600;fill:#59636e}
-    .sub{font-size:10px;fill:#59636e}
-    .row{font-size:11.5px;fill:#1f2328}
-    .mut{fill:#59636e}
-    @media (prefers-color-scheme:dark){.bg{fill:#161b22}.val,.row{fill:#e6edf3}.lab,.unit,.sub,.mut{fill:#8b949e}}
+    .lab{font-size:11px;font-weight:700;fill:${LED_ON};letter-spacing:.5px}
+    .unit{font-size:11px;fill:#58A700}
+    .sub{font-size:10px;fill:#58A700}
+    .row{font-size:12px;fill:#C8F0A8}
+    .dim{fill:#58A700}
     .fa{animation:fa .9s steps(1) infinite}
-    .fb{opacity:0;animation:fb .9s steps(1) infinite}
-    @keyframes fa{0%{opacity:1}50%{opacity:0}}
-    @keyframes fb{0%{opacity:0}50%{opacity:1}}
   </style>
-  ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp), "", `+${fmt(state.dailyXp[today] || 0)} today`))}
-  ${tile(1, icon(CAL, 6) + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
-  ${tile(2, icon(FLAME, 4) + stat("STREAK", fmt(state.streak), "days", `best ${fmt(state.bestStreak || 0)}d`))}
-  ${tile(3, `<text x="${PAD_X}" y="${Y_LAB}" class="lab">COURSES</text>${rows}`)}
+  <rect width="${BOARD_W}" height="${BOARD_H}" rx="14" fill="#0A1A05"/>
+  <g transform="translate(24,26)">${owl}</g>
+  <text x="104" y="24" class="lab">TOTAL XP</text>
+  ${xpDots}
+  <text x="104" y="96" class="sub">+${fmt(state.dailyXp[today] || 0)} today</text>
+  ${sep(290)}
+  ${small("STUDY DAYS", fmt(state.studyDays).replace(/,/g, ""), "days", since, 310)}
+  ${small("STREAK", state.streak, "days", "current", 418)}
+  ${small("BEST", state.bestStreak || 0, "days", "longest", 512)}
+  ${sep(604)}
+  <text x="624" y="24" class="lab">COURSES</text>
+  ${rows}
 </svg>`;
 }
 
