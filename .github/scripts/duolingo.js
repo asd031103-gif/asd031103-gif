@@ -71,20 +71,23 @@ const OWL_B = [
 ];
 
 const PC = {
-  o: "#357a00",
+  o: "#46a302",
   d: "#46a302",
   G: "#58CC02",
   l: "#89E219",
   b: "#B4F272",
   W: "#FFFFFF",
+  w: "#FFF3B0",
   K: "#2B2B2B",
   Y: "#FFC800",
   O: "#FF9600",
   r: "#E5534B",
+  k: "#57606a",
+  s: "#d0d7de",
 };
 
-const FLAME = ["...O....", "...OO...", "..OOO.O.", ".OOYYOO.", ".OYYYYO.", "OYYWWYYO", "OYYWWYYO", ".OOOOOO."];
-const CAL = [".r....r.", "rrrrrrrr", "WWWWWWWW", "WGWGWGWW", "WWWWWWWW", "WGWGWbWW", "WWWWWWWW", "oooooooo"];
+const FLAME = ["....O.....", "....OO....", "...OOO..O.", "...OOOO.O.", "..OOOOOOO.", ".OOOYOOOOO", ".OOYYYOOOO", "OOOYYYYOOO", "OOYYwYYYOO", "OOYYwwYYOO", ".OOYwwYYO.", "..OOOOOO.."];
+const CAL = ["..k....k..", ".rkrrrrkr.", "rrrrrrrrrr", "sWWWWWWWWs", "sWWWWWWGGs", "sWWWWWGGWs", "sGGWWGGWWs", "sWGGGGWWWs", "sWWGGWWWWs", "sWWWWWWWWs", ".ssssssss."];
 
 const dotGrid = (rows, x, y, s) =>
   rows
@@ -228,9 +231,9 @@ function renderSvg(state) {
     `<text x="${TEXT_X}" y="${sub ? 57 : 63}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
     (sub ? `<text x="${TEXT_X}" y="72" class="sub">${sub}</text>` : "");
 
-  const owl = `<g transform="translate(14,14)"><g class="fa">${dotGrid(OWL_A, 0, 0, 2.6)}</g><g class="fb">${dotGrid(OWL_B, 0, 0, 2.6)}</g></g>`;
-  const flame = `<g transform="translate(26,18)"><g class="flk">${dotGrid(FLAME, 0, 0, 6)}</g></g>`;
-  const cal = `<g transform="translate(26,18)">${dotGrid(CAL, 0, 0, 6)}</g>`;
+  const owl = `<g transform="translate(24,17)"><g class="fa">${dotGrid(OWL_A, 0, 0, 2.3)}</g><g class="fb">${dotGrid(OWL_B, 0, 0, 2.3)}</g></g>`;
+  const flame = `<g transform="translate(30,13)"><g class="flk">${dotGrid(FLAME, 0, 0, 4.8)}</g></g>`;
+  const cal = `<g transform="translate(30,16)">${dotGrid(CAL, 0, 0, 4.8)}</g>`;
   const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
   const prog = state.progress;
 
