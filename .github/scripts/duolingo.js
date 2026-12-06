@@ -75,6 +75,9 @@ const PC = {
   r: "#E5534B",
 };
 
+const FLAME = ["...O....", "...OO...", "..OOO.O.", ".OOYYOO.", ".OYYYYO.", "OYYWWYYO", "OYYWWYYO", ".OOOOOO."];
+const CAL = [".r....r.", "rrrrrrrr", "WWWWWWWW", "WGWGWGWW", "WWWWWWWW", "WGWGWbWW", "WWWWWWWW", "oooooooo"];
+
 const dotGrid = (rows, x, y, s) =>
   rows
     .map((row, r) =>
@@ -103,7 +106,35 @@ async function fetchDuolingo(username) {
   return user;
 }
 
-function updateState(user, today) {
+// 로그인 토큰(DUOLINGO_JWT)이 있으면 가입일부터 오늘까지 일별 XP를 가져온다. 실패하면 null.
+async function fetchHistory(user, today) {
+  const jwt = process.env.DUOLINGO_JWT;
+  if (!jwt) return null;
+  const start = user.creationDate ? kstDate(new Date(user.creationDate * 1000)) : addDays(today, -730);
+  const url = `https://www.duolingo.com/2017-06-30/users/${user.id}/xp_summaries?startDate=${start}&endDate=${today}&timezone=Asia/Seoul`;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; github-profile-sync/1.0)",
+        Accept: "application/json",
+        Authorization: `Bearer ${jwt}`,
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const days = {};
+    for (const s of data?.summaries || []) {
+      if (typeof s.date !== "number") continue;
+      days[kstDate(new Date(s.date * 1000))] = Number(s.gainedXp || 0);
+    }
+    return days;
+  } catch (e) {
+    console.warn(`history skipped: ${e.message}`);
+    return null;
+  }
+}
+
+function updateState(user, today, history) {
   let state = { username: USERNAME, currentDay: today, baselineXp: null, lastTotalXp: null, dailyXp: {}, courses: [] };
   if (fs.existsSync(DATA_FILE)) {
     try {
@@ -131,6 +162,14 @@ function updateState(user, today) {
 
   const todayXp = Math.max(0, totalXp - state.baselineXp);
   state.dailyXp = { ...state.dailyXp, [today]: todayXp };
+  if (history) {
+    for (const [d, xp] of Object.entries(history)) state.dailyXp[d] = Math.max(state.dailyXp[d] || 0, xp);
+    state.historySyncedAt = today;
+  }
+  state.dailyXp = Object.fromEntries(Object.entries(state.dailyXp).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const active = Object.keys(state.dailyXp).filter((d) => state.dailyXp[d] > 0);
+  state.studyDays = active.length;
+  state.firstStudyDay = active[0] || null;
   state.lastTotalXp = totalXp;
   state.streak = streak;
   state.totalXp = totalXp;
@@ -140,61 +179,44 @@ function updateState(user, today) {
   return state;
 }
 
-function weekDatesKst(today) {
-  const d = new Date(Date.parse(today + "T00:00:00Z"));
-  const dow = (d.getUTCDay() + 6) % 7; // 월=0 .. 일=6
-  const monday = addDays(today, -dow);
-  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
-}
+const TILE_W = 203;
+const TILE_GAP = 14;
+const TILE_H = 84;
 
-function renderSvg(state, today) {
-  const weekDates = weekDatesKst(today);
-  const labels = ["M", "T", "W", "T", "F", "S", "S"];
+function renderSvg(state) {
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const tile = (i, body) => {
+    const x = i * (TILE_W + TILE_GAP);
+    return `<g transform="translate(${x},0)"><rect class="bd" x="0.6" y="0.6" width="${TILE_W - 1.2}" height="${TILE_H - 1.2}" rx="10" fill="none" stroke-width="1.2"/>${body}</g>`;
+  };
+  const stat = (label, value, unit, sub) =>
+    `<text x="82" y="${sub ? 30 : 36}" class="lab">${label}</text>` +
+    `<text x="82" y="${sub ? 57 : 63}" class="val">${value}${unit ? `<tspan class="unit"> ${unit}</tspan>` : ""}</text>` +
+    (sub ? `<text x="82" y="72" class="sub">${sub}</text>` : "");
 
-  const tiles = weekDates
-    .map((date, i) => {
-      const xp = state.dailyXp[date] || 0;
-      const active = xp > 0;
-      const isToday = date === today;
-      const x = 564 + i * 38;
-      const fill = active ? "#58CC02" : "rgba(139,148,158,0.18)";
-      const textCol = active ? "#FFFFFF" : "#8b949e";
-      const subCol = active ? "#46A302" : "#8b949e";
-      const subTxt = date > today ? "" : active ? `+${xp}` : "-";
+  const owl = `<g transform="translate(16,19)"><g class="bob">${dotGrid(OWL_BODY, 0, 0, 2.5)}<g class="eyes">${dotGrid(OWL_EYES, 0, 0, 2.5)}</g><g class="blink">${dotGrid(OWL_BLINK, 0, 0, 2.5)}</g></g></g>`;
+  const flame = `<g transform="translate(18,18)"><g class="flk">${dotGrid(FLAME, 0, 0, 6)}</g></g>`;
+  const cal = `<g transform="translate(18,18)">${dotGrid(CAL, 0, 0, 6)}</g>`;
+  const since = state.firstStudyDay ? `since ${state.firstStudyDay.replace(/-/g, ".")}` : "";
 
-      return `<g ${isToday && active ? 'class="pls"' : ""}>
-      <rect x="${x}" y="22" width="30" height="30" rx="7" fill="${fill}"${isToday ? ' stroke="#FFC800" stroke-width="2"' : ""}/>
-      <text x="${x + 15}" y="41" text-anchor="middle" style="font:800 11px -apple-system,'Segoe UI',sans-serif;fill:${textCol}">${labels[i]}</text>
-      <text x="${x + 15}" y="66" text-anchor="middle" style="font:700 10px ui-monospace,Consolas,monospace;fill:${subCol}">${subTxt}</text>
-    </g>`;
-    })
-    .join("");
-
-  let chipX = 104;
-  const chips = state.courses
+  const rows = state.courses
     .map((c, idx) => {
       const meta = LANG_MAP[c.lang] || { label: c.lang.toUpperCase(), color: CHIP_PALETTE[idx % CHIP_PALETTE.length] };
-      const text = `${meta.label} ${c.xp.toLocaleString()}`;
-      const width = Math.max(48, text.length * 7.2 + 16);
-      const x = chipX;
-      chipX += width + 6;
-      return `<rect x="${x}" y="61" width="${width.toFixed(0)}" height="16" rx="4" fill="${meta.color}"/><text x="${(x + width / 2).toFixed(1)}" y="73" text-anchor="middle" style="font:700 10px -apple-system,'Segoe UI',sans-serif;fill:#FFFFFF">${esc(text)}</text>`;
+      const y = 44 + idx * 15;
+      return `<rect x="16" y="${y - 8}" width="8" height="8" rx="2" fill="${meta.color}"/><text x="30" y="${y}" class="row">${esc(meta.label)}</text><text x="${TILE_W - 16}" y="${y}" class="row mut" text-anchor="end">${fmt(c.xp)}</text>`;
     })
     .join("");
 
-  const owl = `<g transform="translate(24,18)">
-    <g class="bob">
-      ${dotGrid(OWL_BODY, 0, 0, 2.8)}
-      <g class="eyes">${dotGrid(OWL_EYES, 0, 0, 2.8)}</g>
-      <g class="blink">${dotGrid(OWL_BLINK, 0, 0, 2.8)}</g>
-    </g>
-  </g>`;
-
-  return `<svg viewBox="0 0 854 90" width="854" height="90" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="0 0 854 ${TILE_H}" width="854" height="${TILE_H}" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .title{font:800 15px -apple-system,'Segoe UI',sans-serif;fill:#24292f}
     .bd{stroke:#d0d7de}
-    @media (prefers-color-scheme:dark){.title{fill:#e6edf3}.bd{stroke:#30363d}}
+    .lab{font:600 11px ui-monospace,Consolas,monospace;fill:#59636e}
+    .val{font:800 24px -apple-system,'Segoe UI',sans-serif;fill:#1f2328}
+    .unit{font:600 13px -apple-system,'Segoe UI',sans-serif;fill:#59636e}
+    .sub{font:10px ui-monospace,Consolas,monospace;fill:#59636e}
+    .row{font:12px ui-monospace,Consolas,monospace;fill:#1f2328}
+    .mut{fill:#59636e}
+    @media (prefers-color-scheme:dark){.bd{stroke:#30363d}.val,.row{fill:#e6edf3}.lab,.unit,.sub,.mut{fill:#8b949e}}
     .bob{animation:bob 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
     @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
     .eyes{animation:eo 4.2s infinite}
@@ -202,27 +224,21 @@ function renderSvg(state, today) {
     .blink{opacity:0;animation:eb 4.2s infinite}
     @keyframes eb{0%,88%,100%{opacity:0}91%,96%{opacity:1}}
     .flk{animation:flk 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-    @keyframes flk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.14)}}
-    .pls{animation:pls 1.8s ease-in-out infinite}
-    @keyframes pls{0%,100%{opacity:1}50%{opacity:.65}}
+    @keyframes flk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.1)}}
   </style>
-  <rect class="bd" x="1" y="2" width="852" height="86" rx="12" fill="none" stroke-width="1.2"/>
-  ${owl}
-  <text x="104" y="31" class="title">Duolingo · ${esc(state.username)}</text>
-  <path class="flk" d="M109 38 C112 42,114 45,114 49 A5 5 0 0 1 104 49 C104 45,107 42,109 38 Z" fill="#FF9600"/>
-  <path class="flk" d="M109 43 C111 45,111.5 48,111.5 50 A2.5 2.5 0 0 1 106.5 50 C106.5 48,107.5 45,109 43 Z" fill="#FFC800"/>
-  <text x="120" y="52" style="font:800 12.5px -apple-system,'Segoe UI',sans-serif;fill:#FF9600">${state.streak}d streak <tspan fill="#58CC02" font-weight="700">· ${state.totalXp.toLocaleString()} XP</tspan></text>
-  ${chips}
-  <line class="bd" x1="538" y1="18" x2="538" y2="72" stroke-dasharray="3 3"/>
-  ${tiles}
+  ${tile(0, owl + stat("TOTAL XP", fmt(state.totalXp)))}
+  ${tile(1, flame + stat("STREAK", fmt(state.streak), "days"))}
+  ${tile(2, cal + stat("STUDY DAYS", fmt(state.studyDays), "days", since))}
+  ${tile(3, `<text x="16" y="24" class="lab">COURSES</text>${rows}`)}
 </svg>`;
 }
 
 (async () => {
   const today = kstDate();
   const user = await fetchDuolingo(USERNAME);
-  const state = updateState(user, today);
+  const history = await fetchHistory(user, today);
+  const state = updateState(user, today, history);
   fs.writeFileSync(DATA_FILE, JSON.stringify(state, null, 2) + "\n");
-  fs.writeFileSync(OUT_SVG, renderSvg(state, today));
-  console.log(`ok: ${state.username} | streak=${state.streak}d | totalXp=${state.totalXp} | today=${state.dailyXp[today]}XP`);
+  fs.writeFileSync(OUT_SVG, renderSvg(state));
+  console.log(`ok: ${state.username} | streak=${state.streak}d | totalXp=${state.totalXp} | studyDays=${state.studyDays} | history=${history ? Object.keys(history).length + "d" : "none"}`);
 })();

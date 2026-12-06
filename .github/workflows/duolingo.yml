@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: node .github/scripts/duolingo.js ph.y7rG1n duolingo.json duolingo.svg
+        env:
+          DUOLINGO_JWT: ${{ secrets.DUOLINGO_JWT }}
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
