@@ -105,8 +105,13 @@
   ],
   "streak": 0,
   "totalXp": 4623,
-  "updatedAtKst": "2026-12-06 18:20 KST",
+  "updatedAtKst": "2026-12-06 18:34 KST",
   "historySyncedAt": "2026-12-06",
   "studyDays": 55,
-  "firstStudyDay": "2026-02-15"
+  "firstStudyDay": "2026-02-15",
+  "progress": {
+    "lang": "zh",
+    "section": 1,
+    "unit": 6
+  }
 }
