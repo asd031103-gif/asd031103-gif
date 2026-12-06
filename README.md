@@ -39,7 +39,7 @@ Web Engineering Student @ Hansung Univ.
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/garden.svg" width="100%" alt="Weekly Pots — Codetree solves grow a pot each week" />
 
 ## 🦉 Duolingo
-<a href="https://www.duolingo.com/profile/ph.y7rG1n"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/duolingo.svg?v=owl6" width="100%" alt="Duolingo — ph.y7rG1n" /></a>
+<a href="https://www.duolingo.com/profile/ph.y7rG1n"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/duolingo.svg?v=owl7" width="100%" alt="Duolingo — ph.y7rG1n" /></a>
 
 ## 📊 Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />

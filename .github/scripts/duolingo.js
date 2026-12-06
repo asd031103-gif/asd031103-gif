@@ -87,9 +87,9 @@ const PC = {
   s: "#d0d7de",
   v: "#e6ebef",
   q: "#f85149",
-  z: "#e6edf3",
+  z: "#f0f3f6",
   x: "#39d353",
-  y: "#8b949e",
+  y: "#b1bac4",
 };
 
 const FLAME = ["......O.....", ".....OO.....", ".....OOO....", "....OOOO..O.", "...OOOOOO.O.", "...OOOOOOO..", "..OOOOYOOOO.", ".OOOOYYOOOO.", ".OOOYYYYOOOO", "OOOYYwwYYOOO", "OOOYwwwwYOOO", ".OOYwwwwYOO.", "..OOYwwYOO..", "...OOOOOO..."];
