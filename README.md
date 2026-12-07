@@ -23,7 +23,7 @@ Web Engineering Student @ Hansung Univ.
 기획서와 코드를 비교해 구현 여부를 판정하는 AI 검증 도구  
 <sub>2026.09 ~ 2026.11 · 팀 4명 · 요구사항 추출 담당 · Python · FastAPI · Claude API</sub>
 
-- 판정 오류 원인을 분석해 검색 재현율 80% → 100%로 개선 (이후 Code Map으로 대체)
+- 판정 오류 원인을 분석해 검색 재현율 80% → 100%로 개선
 - 블라인드 정답지 2인 라벨링과 단계별 실험 설계로 검증 체계 구축
 - 요구사항 추출 파이프라인에 정규화·JSON 내보내기·단독 실행 API 추가
 <br clear="right">
