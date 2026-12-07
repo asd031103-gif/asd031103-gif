@@ -54,7 +54,7 @@ function render(base, projects) {
   let ls = 3;
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
-  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e));
+  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e) && !/width="2\.4"/.test(e)); // 버섯은 뺌 (덜 정신없게)
   // 버섯은 D 블럭 쪽으로 붙여서 (블럭·깃발 정가운데는 피함) (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
   for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 40).toFixed(1)}"`);
   const colTop = {};
@@ -176,8 +176,8 @@ function render(base, projects) {
   };
   const px = (rows, ox, oy, p, C) => rows.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${ox + k * p}" y="${oy + r * p}" width="${p}" height="${p}" fill="${C[c]}"/>`)).join("")).join("");
   const pop = (cls, t, inner) => { css += `.${cls}{opacity:0;animation:${cls} ${T}s infinite}@keyframes ${cls}{0%,${t.toFixed(1)}%{opacity:0;transform:none}${(t + 1).toFixed(1)}%{opacity:1}${(t + 7).toFixed(1)}%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}`; return `<g class="${cls}">${inner}</g>`; };
-  // 코인: 3개만
-  [204, 218, 232].forEach((x, i) => {
+  // 코인: 뺌 (덜 정신없게)
+  [].forEach((x, i) => {
     const t = tAt(x), y = g(x) - 30;
     css += `.cn${i}{animation:cn${i} ${T}s infinite}@keyframes cn${i}{0%,${(t - 0.4).toFixed(1)}%{opacity:1;transform:none}${(t + 1.5).toFixed(1)}%{opacity:0;transform:translateY(-10px)}97%{opacity:0;transform:none}100%{opacity:1}}`;
     o += `<g class="cn${i}"><rect x="${x}" y="${y}" width="8" height="10" rx="3" fill="#f2c94c" stroke="#c99a12"/><rect x="${x + 3}" y="${y + 2.5}" width="2" height="5" fill="#fff7c2"/></g>`;
