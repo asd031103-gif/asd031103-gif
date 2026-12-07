@@ -81,8 +81,8 @@ function render(base, projects) {
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
     const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
-    let v = Math.min(3, Math.floor(d * 0.5) + (lr() < 0.4 ? 1 : 0));
-    if (v === 3 && lr() < 0.45) v = 2; // 가장 진한 초록은 조금만
+    let v = Math.min(3, Math.floor(d * 0.53) + (lr() < 0.4 ? 1 : 0));
+    if (v === 3 && lr() < 0.22) v = 2; // 가장 진한 초록은 조금만
     return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
   })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
@@ -154,14 +154,14 @@ function render(base, projects) {
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
   // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 6), sy = g(sx2) - 50;
+  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 10), sy = g(sx2) - 56;
   { // 별 밑에서 점프해서 머리로 먹고 감
     const xAt = (t) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (t >= a && t <= b) return xa + ((xb - xa) * (t - a)) / (b - a || 1); } return sx2; };
     const before = [ts - 2.5, Math.round(xAt(ts - 2.5))], after = [ts + 2.5, Math.round(xAt(ts + 2.5))];
-    pts.push(before, [ts, sx2 + 7 - CW / 2, 20], after); pts.sort((p, q) => p[0] - q[0]);
+    pts.push(before, [ts, sx2 + 10 - CW / 2, 22], after); pts.sort((p, q) => p[0] - q[0]);
   }
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-6px)}}`;
-  o += `<g class="st"><g class="sb">${px(STAR, sx2, sy, 2, { y: "#ffd33d" })}<rect x="${sx2 + 6}" y="${sy + 4}" width="2" height="2" fill="#fff"/></g></g>` + pop("sl", ts, label(sx2 + 7, sy - 4, "STAR!", "#e3a008"));
+  o += `<g class="st"><g class="sb">${px(STAR, sx2, sy, 3, { y: "#ffd33d" })}<rect x="${sx2 + 9}" y="${sy + 6}" width="3" height="3" fill="#fff"/></g></g>` + pop("sl", ts, label(sx2 + 10, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
   [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
