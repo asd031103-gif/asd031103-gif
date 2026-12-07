@@ -10,10 +10,6 @@ Web Engineering Student @ Hansung Univ.
 
 <img src="skills.svg?v=2" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
 
-## <img src="icons/goal.svg" width="18" height="18"> Goals
-
-<img src="goals.svg?v=3" width="100%" alt="겨울방학 목표: Codetree 200문제, solvesql 41문제, 매일 커밋, Codetree JavaScript 시작, 한국사능력검정 심화 1~2급, 정보처리기사 필기, SQLD, 책 3권 이상" />
-
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
 ### [Dogether](https://github.com/asd031103-gif/Dogether)
@@ -43,6 +39,10 @@ Web Engineering Student @ Hansung Univ.
 [![solvesql](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/badge.json&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D&v=4)](https://github.com/asd031103-gif/solvesql) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/solvesql)
 
 <a href="https://github.com/asd031103-gif/solvesql"><img src="https://raw.githubusercontent.com/asd031103-gif/solvesql/main/sql.svg" width="100%" alt="solvesql ERD — solved, levels, today tables" /></a>
+
+## <img src="icons/goal.svg" width="18" height="18"> Goals
+
+<img src="goals.svg?v=3" width="100%" alt="겨울방학 목표: Codetree 200문제, solvesql 41문제, 매일 커밋, Codetree JavaScript 시작, 한국사능력검정 심화 1~2급, 정보처리기사 필기, SQLD, 책 3권 이상" />
 
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
