@@ -35,11 +35,11 @@ const PITCH = 4; // 점 간격 (배너는 10)
 const DOT = 3; // 점 크기 (배너는 8)
 const WIDTH = 854; // 배너와 같은 폭
 const HEIGHT = 7 * PITCH + 16;
-const COLORS = ["#39d353", "#26a641"]; // 배너와 같은 초록 두 가지
+const COLORS = ["#40c463", "#40c463"]; // 한 가지 초록 (체크무늬 없이 차분하게)
 
-const TYPE = 0.08; // 한 글자 치는 시간(초)
-const HOLD = 1.6; // 다 친 뒤 보여 주는 시간
-const GAP = 0.35; // 지운 뒤 다음 문장까지
+const TYPE = 0.11; // 한 글자 치는 시간(초)
+const HOLD = 4.5; // 다 친 뒤 보여 주는 시간
+const GAP = 0.8; // 지운 뒤 다음 문장까지
 
 // 문장마다 글자 위치 계산 (가운데 정렬)
 const layout = LINES.map((line) => {
