@@ -6,6 +6,8 @@
 
 ## <img src="icons/me.svg" width="18" height="18"> About Me
 
+Web Engineering Student @ Hansung Univ.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=dark" />
   <img src="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=light" height="44" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
