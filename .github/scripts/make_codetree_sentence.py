@@ -4,8 +4,8 @@
 import os, re, sys, math, random, subprocess, datetime as dt, html, collections
 CT, OUT = sys.argv[1], sys.argv[2]
 KST = dt.timezone(dt.timedelta(hours=9))
-G, G1, G3 = '#2fb867', '#9be9a8', '#216e39'
-GR = ['#9be9a8', '#40c463', '#30a14e', '#216e39']
+G, G1, G3 = '#22e06b', '#7dfc9a', '#12943f'   # 형광 톤
+GR = ['#a8ffbe', '#4cf283', '#25d466', '#16a34a']
 F = "'Segoe UI','Malgun Gothic',-apple-system,sans-serif"
 TH = [0, 10, 30, 60, 120, 250]   # 나무 단계별 누적 풀이 수
 NAMES = ['씨앗', '새싹', '묘목', '어린 나무', '나무', '큰 나무']
@@ -70,7 +70,7 @@ def pxbar(x, y, w, frac, n=20):
 def T(x, y, s, cls): return f'<text x="{x}" y="{y}" text-anchor="middle" class="{cls}">{esc(s)}</text>'
 SPROUT = [".a.b.", "aa.bb", "..s..", "..s.."]
 spr = ('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" style="vertical-align:-2px">' +
-       ''.join(f'<rect x="{i * 3}" y="{j * 3}" width="2.4" height="2.4" rx=".6" fill="{ {"a": "#40c463", "b": G, "s": G3}[c] }"/>' for j, r in enumerate(SPROUT) for i, c in enumerate(r) if c != '.') + '</svg>')
+       ''.join(f'<rect x="{i * 3}" y="{j * 3}" width="2.4" height="2.4" rx=".6" fill="{ {"a": "#4cf283", "b": G, "s": G3}[c] }"/>' for j, r in enumerate(SPROUT) for i, c in enumerate(r) if c != '.') + '</svg>')
 
 frac = (TOTAL - TH[stage]) / (nxt - TH[stage]) if nxt else 1
 left = f'다음 단계까지 {nxt - TOTAL}문제' if nxt else '다 자랐어요!'
