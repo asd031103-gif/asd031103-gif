@@ -8,7 +8,7 @@
 
 Web Engineering Student @ Hansung Univ.
 
-## <img src="icons/proj.svg" width="18" height="18"> Projects
+## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
 ### [Dogether](https://github.com/asd031103-gif/Dogether)
 
@@ -38,7 +38,7 @@ Web Engineering Student @ Hansung Univ.
 
 <a href="https://github.com/asd031103-gif/solvesql"><img src="https://raw.githubusercontent.com/asd031103-gif/solvesql/main/sql.svg" width="100%" alt="solvesql ERD — solved, levels, today tables" /></a>
 
-## <img src="icons/lang.svg" width="18" height="18"> Top Languages
+## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
 <br>
