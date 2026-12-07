@@ -9,8 +9,8 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [150, 470];
-const LIFT = [8, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
-const GX = 790;                              // 골 깃대 x
+const LIFT = [18, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
+const GX = 780;                              // 골 깃대 x
 const DOWN = 92, TXT = 12;                   // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
 const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
@@ -117,7 +117,7 @@ function render(base, projects) {
       blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
         : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
     }
-    for (let k = -(n >> 1); k <= n >> 1; k++) if (rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
+    for (let k = -(n >> 1); k <= n >> 1; k++) if (i === 1 || rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
     o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
