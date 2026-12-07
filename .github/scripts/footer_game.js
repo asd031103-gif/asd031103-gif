@@ -11,7 +11,7 @@ const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대
 const SPOT = [150, 545];
 const LIFT = [28, -7];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
-const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
+const DOWN = 72, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
 const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -108,6 +108,15 @@ function render(base, projects) {
     }
   }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
+  /* 땅 높이를 낮춤: 열마다 두께를 약 0.65배로 (최소 1칸), 바닥(120)은 그대로 */
+  {
+    const BOT = 120;
+    for (const x of Object.keys(colTop)) {
+      const rows = (BOT - colTop[x]) / 10 + 1, nr = Math.max(1, Math.round(rows * 0.65));
+      colTop[x] = BOT - (nr - 1) * 10;
+    }
+    for (let k = raw.length - 1; k >= 0; k--) { const m = raw[k].match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && +m[2] >= 55 && colTop[m[1]] !== undefined && +m[2] < colTop[m[1]]) raw.splice(k, 1); }
+  }
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
     const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
     let v = Math.min(3, Math.floor(d * 0.53) + (lr() < 0.4 ? 1 : 0));
