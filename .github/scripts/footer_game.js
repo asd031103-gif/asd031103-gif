@@ -52,15 +52,11 @@ function render(base, projects) {
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e));
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
-  // 열마다 부드럽게 오르내리는 깊이 → 위는 연하고 아래로 갈수록 진한 층, 가끔만 한 칸씩 다른 색
-  const xs = Object.keys(colTop).map(Number).sort((p, q) => p - q), wave = {};
-  let wv = 0;
-  for (const x of xs) { wv = wv * 0.8 + (lr() - 0.5) * 0.5; wave[x] = wv; }
+  // 땅 색: 무늬 없이 땅 모양을 따라 층으로만 (위 초록 잔디 → 아래로 차분한 초록)
+  const LAYER = ['#4bcc64', '#3eb256', '#62c576', '#6cc87e', '#67c17b', '#70bc84', '#70bc84'];
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
-    const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
-    let v = Math.round(Math.max(0, Math.min(3, 0.8 + d * 0.7 + wave[x])));
-    if (lr() < 0.08) v = Math.max(0, Math.min(3, v + (lr() < 0.5 ? -1 : 1)));
-    return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
+    const d = Math.min(LAYER.length - 1, Math.round((+y - colTop[x]) / 10)); // 위에서 몇 칸
+    return `<rect x="${x}" y="${y}" width="9"${mid}fill="${LAYER[d]}"`;
   })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
   for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"[^>]*fill="(#\w+)"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) { top[+m[1]] = +m[2]; topFill[+m[1]] = m[3]; }
