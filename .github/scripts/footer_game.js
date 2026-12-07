@@ -184,7 +184,7 @@ function render(base, projects) {
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
   // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
-  [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
+  [[GX - 92, ptop - 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 24, 13, "#f778ba", 82.5], [GX + 44, ptop - 2, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
     for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4; b += `<rect x="${(cx + Math.cos(a) * R - 1.5).toFixed(1)}" y="${(cy + Math.sin(a) * R - 1.5).toFixed(1)}" width="3" height="3" rx=".8" fill="${c}"/><rect x="${(cx + Math.cos(a + 0.4) * R * 0.5 - 1).toFixed(1)}" y="${(cy + Math.sin(a + 0.4) * R * 0.5 - 1).toFixed(1)}" width="2" height="2" fill="${c}"/>`; }
     css += `.fw${i}{opacity:0;transform-origin:${cx}px ${cy}px;animation:fw${i} ${T}s infinite}@keyframes fw${i}{0%,${dl}%{opacity:0;transform:scale(.2)}${dl + 2}%{opacity:1;transform:scale(1)}${dl + 7}%{opacity:0;transform:scale(1.35)}100%{opacity:0}}`;
