@@ -46,6 +46,6 @@ Web Engineering Student @ Hansung Univ.
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
-<br><br><br>
+<br><br><br><br><br>
 
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game45" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
