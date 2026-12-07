@@ -55,8 +55,8 @@ function render(base, projects) {
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e));
-  // 버섯은 D 블럭과 깃발 사이 평평한 땅으로 (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
-  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 77).toFixed(1)}"`);
+  // 버섯은 D 블럭 쪽으로 붙여서 (블럭·깃발 정가운데는 피함) (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
+  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 40).toFixed(1)}"`);
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
   // 땅 윗면을 배너처럼 울퉁불퉁하게: 열마다 한 칸 빼거나 한두 칸 더 쌓음
