@@ -104,7 +104,7 @@ function render(base, projects) {
     const h = [3.5, 4, 4.5, 5, 5.5][Math.floor(rand() * 5)], ww = w + Math.round(rand() * 6) - 2, dx = Math.round(rand() * 4) - 2;
     return `<rect x="${x - 0.5 + dx}" y="${y - h + 1}" width="${ww}" height="${h}" rx="2" fill="${SNW[nq++ % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
   };
-  for (const x of Object.keys(top).map(Number)) if (rand() > 0.48) caps += cap(x, top[x]); // 군데군데만
+  for (const x of Object.keys(top).map(Number)) if (rand() > 0.38) caps += cap(x, top[x]); // 군데군데만
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12 - LIFT[i], hit = 10 + i * 20;
