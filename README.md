@@ -36,9 +36,6 @@ Web Engineering Student @ Hansung Univ.
 ## 🔶 solvesql
 [![solvesql](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/badge.json&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D&v=3)](https://github.com/asd031103-gif/solvesql) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/today.json&style=flat-square&v=3)](https://github.com/asd031103-gif/solvesql)
 
-## 🦉 Duolingo
-<a href="https://www.duolingo.com/profile/ph.y7rG1n"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/duolingo.svg?v=led2" width="100%" alt="Duolingo — ph.y7rG1n" /></a>
-
 ## 📊 Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
