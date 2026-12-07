@@ -9,7 +9,7 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [150, 470];
-const LIFT = [8, 18];                        // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
+const LIFT = [8, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 790;                              // 골 깃대 x
 const DOWN = 72, TXT = 22;                   // 풍경은 72 아래로, 글씨는 22만 → 글씨가 잔디에서 50px 위
 const T = 14;                                // 한 바퀴 초
@@ -57,12 +57,20 @@ function render(base, projects) {
   const keep = new Set(); // 작은 장식(버섯 등) 밑 열은 그대로 둬서 파묻히지 않게
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/); if (m && m[2] !== "9") for (let k = -1; k <= 1; k++) keep.add(String(Math.floor(+m[1] / 10) * 10 + k * 10)); }
   const changed = new Set();
+  // 혼자 툭 튀어나온 칸·혼자 패인 칸은 옆 칸 높이로 다듬음
+  for (const x of Object.keys(colTop).sort((p, q) => p - q)) {
+    if (keep.has(x)) continue;
+    const L = colTop[String(+x - 10)], R = colTop[String(+x + 10)];
+    if (L === undefined || R === undefined) continue;
+    if (colTop[x] < L && colTop[x] < R) { const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
+    else if (colTop[x] > L && colTop[x] > R) { raw.push(`<rect x="${x}" y="${colTop[x] - 10}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10; }
+  }
   for (const x of Object.keys(colTop).sort((p, q) => p - q)) {
     if (keep.has(x)) continue;
     if (changed.has(String(+x - 10))) { lr(); continue; } // 옆 칸이 바뀌었으면 그대로 → 완만하게
     const r = lr(), n = raw.filter((e) => e.includes(`<rect x="${x}" y=`) && e.includes('width="9"')).length;
-    if (r < 0.1 && n > 2) { changed.add(x); const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
-    else if (r > 0.9) { changed.add(x); const k = 1; /* 한 칸만, 가끔 */ for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
+    if (r < 0.06 && n > 2) { changed.add(x); const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
+    else if (r > 2) { changed.add(x); const k = 1; /* 한 칸만, 가끔 */ for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
   }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
