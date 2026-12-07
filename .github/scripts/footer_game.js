@@ -8,7 +8,7 @@ const fs = require("fs");
 const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = process.argv.slice(2);
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
-const SPOT = [140, 530];
+const SPOT = [150, 545];
 const LIFT = [18, 3];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
@@ -55,8 +55,8 @@ function render(base, projects) {
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e));
-  // 오른쪽 버섯을 D 블럭 옆으로 옮겨 한 무리로 (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
-  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 30).toFixed(1)}"`);
+  // 버섯은 골짜기 바닥으로 (가운데에서 살짝 비껴) (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
+  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x - 168).toFixed(1)}"`);
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
   // 땅 윗면을 배너처럼 울퉁불퉁하게: 열마다 한 칸 빼거나 한두 칸 더 쌓음
@@ -155,7 +155,7 @@ function render(base, projects) {
     "..rrrrrr..", "...wwwrr..", "t.wwwwww.t", ".twwkwwwt.", "..wwwwww..", ".wwwwkwww.", ".wwwwwwww.", "..wwwwww..",
   ];
   const SC = { w: "#f2f8ff", k: "#30363d", n: "#f0883e", r: "#e5534b", t: "#7a5c48" };
-  const smx = 636, smy = Math.min(g(smx), g(smx + 10), g(smx + 19)) - SNOWMAN.length * 2; // 평평한 땅 위, 발밑 가장 높은 땅에 맞춤
+  const smx = 640, smy = Math.min(g(smx), g(smx + 10), g(smx + 19)) - SNOWMAN.length * 2; // 평평한 땅 위, 발밑 가장 높은 땅에 맞춤
   o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
@@ -177,7 +177,7 @@ function render(base, projects) {
   const px = (rows, ox, oy, p, C) => rows.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${ox + k * p}" y="${oy + r * p}" width="${p}" height="${p}" fill="${C[c]}"/>`)).join("")).join("");
   const pop = (cls, t, inner) => { css += `.${cls}{opacity:0;animation:${cls} ${T}s infinite}@keyframes ${cls}{0%,${t.toFixed(1)}%{opacity:0;transform:none}${(t + 1).toFixed(1)}%{opacity:1}${(t + 7).toFixed(1)}%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}`; return `<g class="${cls}">${inner}</g>`; };
   // 코인: 3개만
-  [192, 206, 220].forEach((x, i) => {
+  [204, 218, 232].forEach((x, i) => {
     const t = tAt(x), y = g(x) - 30;
     css += `.cn${i}{animation:cn${i} ${T}s infinite}@keyframes cn${i}{0%,${(t - 0.4).toFixed(1)}%{opacity:1;transform:none}${(t + 1.5).toFixed(1)}%{opacity:0;transform:translateY(-10px)}97%{opacity:0;transform:none}100%{opacity:1}}`;
     o += `<g class="cn${i}"><rect x="${x}" y="${y}" width="8" height="10" rx="3" fill="#f2c94c" stroke="#c99a12"/><rect x="${x + 3}" y="${y + 2.5}" width="2" height="5" fill="#fff7c2"/></g>`;
