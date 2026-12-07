@@ -10,6 +10,10 @@ Web Engineering Student @ Hansung Univ.
 
 <img src="skills.svg?v=2" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
 
+## <img src="icons/goal.svg" width="18" height="18"> Goals
+
+<img src="goals.svg" width="100%" alt="겨울방학 목표: Codetree 200문제, solvesql 41문제, Codetree JavaScript 시작, 한국사능력검정 심화 1~2급, 정보처리기사 필기, SQLD" />
+
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
 ### [Dogether](https://github.com/asd031103-gif/Dogether)
