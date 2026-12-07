@@ -66,7 +66,7 @@ def tree_svg(s, cx, base, p):
     # 잎 칸마다 초록 4단계를 따로따로 천천히 오가며 색이 바뀜 (줄기는 가만히)
     rr = random.Random(42)
     def leaf(v):
-        return f' class="lf{v}" style="animation-duration:{rr.uniform(4, 7):.1f}s;animation-delay:{-rr.uniform(0, 7):.1f}s"'
+        return f' class="lf{v}" style="animation-duration:{rr.uniform(8, 12):.1f}s;animation-delay:{-rr.uniform(0, 12):.1f}s"'
     return ''.join(f'<rect x="{cx + x * p:.1f}" y="{base + y * p - p:.1f}" width="{p - .8:.1f}" height="{p - .8:.1f}" rx="{p / 5:.1f}" fill="{COL[v]}"' + (leaf(v) if v not in ('t', 'T') else '') + '/>' for (x, y), v in grass_tree(s).items())
 def pxbar(x, y, w, frac, n=20):
     # 잔디 칸: 오른쪽으로 갈수록 한 칸씩 진해짐 (연두 → 진초록)
