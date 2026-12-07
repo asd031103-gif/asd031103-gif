@@ -9,7 +9,7 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [150, 545];
-const LIFT = [28, 3];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
+const LIFT = [28, -7];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
