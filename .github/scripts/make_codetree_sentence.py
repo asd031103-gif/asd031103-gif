@@ -83,9 +83,11 @@ spr = ('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" style="ve
 # ── 눈 (푸터와 같은 눈송이·쌓인 눈, 불규칙하게) ──
 import random as _rnd
 SNOW = ('#f2f8ff', '#dcecff', '#a9cdf0')
-def snow_caps(x0, x1, y, seed):
+def snow_caps(x0, x1, y, seed, holes=0):
+    # holes: 군데군데 크게 비울 확률 (0이면 촘촘)
     r = _rnd.Random(seed); o = ''; x = x0 + r.uniform(0, 6)
     while x < x1 - 6:
+        if holes and r.random() < holes: x += r.choice([14, 18, 24]); continue
         w = r.choice([6, 8, 9, 11, 13, 16, 20]); h = r.choice([3.5, 4, 4.5, 5, 5.5]); w = min(w, x1 - x)
         o += f'<rect x="{x:.1f}" y="{y - h + 1:.1f}" width="{w:.1f}" height="{h}" rx="2" fill="{SNOW[r.randint(0, 1)]}" stroke="{SNOW[2]}" stroke-width=".9"/>'
         x += w + r.choice([0, 0, 1, 3, 6, 10, 16])
@@ -116,7 +118,7 @@ text = (f'<div style="font-size:28px;line-height:1.6;padding:0 0 0 24px">지금�
 ex = (tree_svg(stage, 720, 132, 8) + f'<path d="M630 132H812" stroke="{G1}" stroke-width="3" stroke-linecap="round"/>'
       + T(720, 152, f'Lv.{stage + 1} {NAMES[stage]}', 'lv') + pxbar(640, 160, 160, frac)
       + T(720, 186, f'{TOTAL} / {nxt} · {left}' if nxt else left, 'sm')
-      + snow_caps(630, 812, 132, 7) + snow_flakes(854, 196, 7, 3))
+      + snow_caps(630, 812, 132, 7, holes=.08) + snow_flakes(854, 196, 7, 3))
 H = 196
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="854" height="{H}" viewBox="0 0 854 {H}"><style>{SVGCSS}</style>{ex}'
        f'<foreignObject x="0" y="0" width="600" height="{H}"><div xmlns="http://www.w3.org/1999/xhtml" class="w"><style>{CSS}</style>{text}</div></foreignObject></svg>')
