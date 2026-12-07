@@ -72,10 +72,17 @@ function render(base, projects) {
     if (r < 0.06 && n > 2) { changed.add(x); const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
     else if (r > 2) { changed.add(x); const k = 1; /* 한 칸만, 가끔 */ for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
   }
+  // 깃발 밑은 평평하게 채워서 깃발이 땅에 단단히 서게
+  {
+    const xs = [-30, -20, -10, 0, 10].map((d) => String(Math.round((GX + d) / 10) * 10)).filter((x) => colTop[x] !== undefined);
+    const tgt = Math.min(...xs.map((x) => colTop[x]));
+    for (const x of xs) while (colTop[x] > tgt) { colTop[x] -= 10; raw.push(`<rect x="${x}" y="${colTop[x]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
+  }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
     const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
-    const v = Math.min(3, Math.floor(d * 0.55) + (lr() < 0.4 ? 1 : 0));
+    let v = Math.min(3, Math.floor(d * 0.5) + (lr() < 0.4 ? 1 : 0));
+    if (v === 3 && lr() < 0.45) v = 2; // 가장 진한 초록은 조금만
     return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
   })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
