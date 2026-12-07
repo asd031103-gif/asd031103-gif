@@ -69,8 +69,12 @@ def tree_svg(s, cx, base, p):
         return f' class="lf{v}" style="animation-duration:{rr.uniform(4, 7):.1f}s;animation-delay:{-rr.uniform(0, 7):.1f}s"'
     return ''.join(f'<rect x="{cx + x * p:.1f}" y="{base + y * p - p:.1f}" width="{p - .8:.1f}" height="{p - .8:.1f}" rx="{p / 5:.1f}" fill="{COL[v]}"' + (leaf(v) if v not in ('t', 'T') else '') + '/>' for (x, y), v in grass_tree(s).items())
 def pxbar(x, y, w, frac, n=20):
+    # 잔디 칸: 오른쪽으로 갈수록 한 칸씩 진해짐 (연두 → 진초록)
+    def shade(i):
+        t_ = i / (n - 1); a, b = GR[0], GR[3]
+        return '#' + ''.join(f'{round(int(a[k:k + 2], 16) * (1 - t_) + int(b[k:k + 2], 16) * t_):02x}' for k in (1, 3, 5))
     cw = w / n
-    return ''.join(f'<rect x="{x + i * cw:.1f}" y="{y}" width="{cw - 1.5:.1f}" height="8" rx="1.5" class="{"on" if i < round(frac * n) else "off"}"/>' for i in range(n))
+    return ''.join(f'<rect x="{x + i * cw:.1f}" y="{y}" width="{cw - 1.5:.1f}" height="8" rx="1.5"' + (f' fill="{shade(i)}"' if i < round(frac * n) else ' class="off"') + '/>' for i in range(n))
 def T(x, y, s, cls): return f'<text x="{x}" y="{y}" text-anchor="middle" class="{cls}">{esc(s)}</text>'
 SPROUT = [".a.b.", "aa.bb", "..s..", "..s.."]
 spr = ('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="12" style="vertical-align:-2px">' +
