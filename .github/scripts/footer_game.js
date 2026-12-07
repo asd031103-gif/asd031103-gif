@@ -11,7 +11,7 @@ const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대
 const SPOT = [140, 530];
 const LIFT = [18, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
-const DOWN = 92, TXT = 12;                   // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
+const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
 const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
