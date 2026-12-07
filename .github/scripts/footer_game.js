@@ -108,7 +108,7 @@ function render(base, projects) {
   const H = 130 + DOWN;
   // 배너처럼 내리는 눈: 흰 눈 블럭이 위에서 바닥까지 천천히 비스듬히
   let flakes = "";
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 24; i++) { // 위 배너(20개+잔디 22개)보다 적게, 가운데 카드(7~8개)보다는 많이
     const x = Math.round(rand() * 854), s = rand() < 0.5 ? 5 : 6, dur = (7 + rand() * 6).toFixed(1), del = (-rand() * 12).toFixed(1), drift = Math.round(-14 + rand() * 28);
     flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${i % 2 ? "#dcecff" : "#f2f8ff"}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
   }
