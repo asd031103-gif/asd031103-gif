@@ -31,7 +31,7 @@ Web Engineering Student @ Hansung Univ.
 ## 🌳 Codetree
 [![Codetree](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/badge.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/codetree/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/codetree)
 
-<a href="https://github.com/asd031103-gif/codetree"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/codetree.svg" width="100%" alt="Codetree dashboard — current lesson and solve stats" /></a>
+<a href="https://github.com/asd031103-gif/codetree"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/codetree.svg" width="100%" alt="Codetree — 지금 배우는 레슨과 자라는 잔디 나무" /></a>
 
 ## 🔶 solvesql
 [![solvesql](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/badge.json&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D&v=3)](https://github.com/asd031103-gif/solvesql) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/today.json&style=flat-square&v=3)](https://github.com/asd031103-gif/solvesql)
