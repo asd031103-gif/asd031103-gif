@@ -8,7 +8,7 @@
 
 Web Engineering Student @ Hansung Univ.
 
-<img src="skills.svg" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
+<img src="skills.svg?v=2" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
 
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
