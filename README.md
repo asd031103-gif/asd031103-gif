@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/banner.svg?v=hill6" width="100%" alt="YUBIN" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/banner.svg?v=hill7" width="100%" alt="YUBIN" /></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/typing.svg?v=2" width="100%" alt="Tracing code, one value at a time. From spec to screen." /></p>
 
@@ -43,4 +43,4 @@ Web Engineering Student @ Hansung Univ.
 
 <br>
 
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game46" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game47" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
