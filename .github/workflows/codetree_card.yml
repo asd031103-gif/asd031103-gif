@@ -1,0 +1,30 @@
+# 코드트리 저장소의 풀이 기록을 읽어 에디터 모양 카드(codetree.svg)를 다시 그림
+# 챕터·레슨·문제 이름과 숫자는 README·커밋에서 읽으므로 진도가 나가면 저절로 바뀜
+name: codetree-card
+on:
+  schedule:
+    - cron: '17 * * * *'  # 매시간 (바뀐 게 없으면 커밋 안 함)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: codetree-card
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/codetree
+          path: ct
+          fetch-depth: 0
+      - run: python3 .github/scripts/make_codetree_card.py ct codetree.svg
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add codetree.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update codetree card"
+          for i in 1 2 3; do timeout 30 git push && exit 0; git pull --rebase; done; exit 1
