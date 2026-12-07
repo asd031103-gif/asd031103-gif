@@ -6,7 +6,7 @@
 
 ## <img src="icons/me.svg" width="18" height="18"> About Me
 
-Web Engineering Student @ Hansung Univ.
+<img src="about.svg" width="100%" alt="Web Engineering · Hansung Univ. — React로 화면을 만들고, Python으로 AI 결과를 검증해요. 요즘은 Python · Java로 매일 알고리즘을, SQL로 쿼리를 연습해요." />
 
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
