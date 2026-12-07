@@ -46,7 +46,19 @@ function render(base, projects) {
   const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
   const isFlake = (e) => /class="fl"/.test(e);  // 원래 짧게 떨어지던 눈 → 배너처럼 새로 그림
   const isMush = (e) => /width="1\.4"/.test(e);  // x≈300 작은 버섯 → 눈사람으로 바꿈
-  const land = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e)).join(""), text = parts.filter(isText).join("");
+  let ls = 3;
+  const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
+  const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
+  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e));
+  const colTop = {};
+  for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
+  const colShift = {}; // 열마다 살짝 다른 밝기 → 줄무늬가 안 보이게
+  const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
+    if (colShift[x] === undefined) colShift[x] = lr() * 1.6 - 0.8;
+    const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
+    const v = Math.round(Math.max(0, Math.min(3, 0.6 + d * 0.45 + colShift[x] + (lr() - 0.5) * 1.6)));
+    return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
+  })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
   for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"[^>]*fill="(#\w+)"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) { top[+m[1]] = +m[2]; topFill[+m[1]] = m[3]; }
   const g = (x) => top[Math.max(0, Math.min(850, Math.round(x / 10) * 10))];
@@ -55,8 +67,12 @@ function render(base, projects) {
   // 배너처럼: 맨 위 칸마다 얇은 눈이 천천히 쌓였다가 같이 사라짐 (20초 주기)
   let seed = 7;
   const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  const cap = (x, y, w = 9) => { const on = (10 + rand() * 60).toFixed(2), k = nq++; css += `@keyframes q${k}{0%,${on}%{opacity:0}${(+on + 3).toFixed(2)}%,86%{opacity:1}94%,100%{opacity:0}}.q${k}{animation-name:q${k}}`; return `<rect class="q q${k}" x="${x - 0.5}" y="${y - 3.5}" width="${w}" height="4.5" rx="2" fill="${k % 2 ? "#f2f8ff" : "#dcecff"}" stroke="#a9cdf0" stroke-width=".9"/>`; };
-  for (const x of Object.keys(top).map(Number)) if (!/^#(e3efff|dcecff|f2f8ff)$/i.test(topFill[x])) caps += cap(x, top[x]);
+  const SNW = ["#f2f8ff", "#dcecff"];
+  const cap = (x, y, w = 9) => { // 코드트리처럼: 폭·두께·위치 제각각
+    const h = [3.5, 4, 4.5, 5, 5.5][Math.floor(rand() * 5)], ww = w + Math.round(rand() * 6) - 2, dx = Math.round(rand() * 4) - 2;
+    return `<rect x="${x - 0.5 + dx}" y="${y - h + 1}" width="${ww}" height="${h}" rx="2" fill="${SNW[nq++ % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
+  };
+  for (const x of Object.keys(top).map(Number)) if (rand() > 0.3) caps += cap(x, top[x]); // 30%쯤은 비움
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12, hit = 10 + i * 20;
@@ -69,7 +85,7 @@ function render(base, projects) {
       blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
         : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
     }
-    for (let k = -(n >> 1); k <= n >> 1; k++) blocks += cap(x - 6 + k * 12, by, 12);
+    for (let k = -(n >> 1); k <= n >> 1; k++) if (rand() > 0.25) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
     o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
