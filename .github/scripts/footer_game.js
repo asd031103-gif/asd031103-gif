@@ -8,7 +8,8 @@ const fs = require("fs");
 const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = process.argv.slice(2);
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
-const SPOT = [150, 470];                     // 블럭 줄 가운데 x
+const SPOT = [150, 470];
+const LIFT = [8, 18];                        // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 790;                              // 골 깃대 x
 const DOWN = 72, TXT = 22;                   // 풍경은 72 아래로, 글씨는 22만 → 글씨가 잔디에서 50px 위
 const T = 14;                                // 한 바퀴 초
@@ -74,7 +75,7 @@ function render(base, projects) {
   for (const x of Object.keys(top).map(Number)) if (rand() > 0.6) caps += cap(x, top[x]); // 군데군데만
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
-    const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12, hit = 10 + i * 20;
+    const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12 - LIFT[i], hit = 10 + i * 20;
     leg += `<rect x="${lx}" y="4" width="10" height="10" rx="2.5" fill="${c}"/><text x="${lx + 17}" y="13.5" class="lt">${esc(p.name)} <tspan class="lp">${esc(p.lang)}</tspan></text>`;
     lx += 17 + (p.name.length + 1 + p.lang.length) * 7.2 + 22;
     const n = 2 * Math.max(0, Math.min(3, Math.round((Math.log10(Math.max(p.kb, 1)) - 1.2) * 2) >> 1)) + 1; // 1,3,5,7칸
@@ -90,7 +91,7 @@ function render(base, projects) {
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
     css += `.gm${i}{animation:gm${i} ${T}s infinite}@keyframes gm${i}{0%,${hit}%{opacity:0;transform:none}${hit + 2}%{opacity:1;transform:translateY(-6px)}${hit + 16}%{opacity:1;transform:translateY(-6px)}${hit + 20}%,100%{opacity:0;transform:translateY(-6px)}}`;
     const sx = x - CW / 2;
-    pts.push([hit - 5, sx], [hit - 2, sx], [hit, sx, 12], [hit + 3, sx], [hit + 6, sx]);
+    pts.push([hit - 5, sx], [hit - 2, sx], [hit, sx, 12 + LIFT[i]], [hit + 3, sx], [hit + 6, sx]);
   });
 
   // 눈사람 (버섯 하나 대신): 2px 칸, w 눈, k 눈·단추, n 당근 코, r 목도리, t 나뭇가지 팔
