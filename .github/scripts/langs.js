@@ -47,7 +47,7 @@ function card(totals, style) {
     body += legend(2 + COLS * 12 + 18, 2, 2, 150);
     W = 2 + COLS * 12 + 18 + 300; H = Math.max(ROWS * 12 + 4, 22 * Math.ceil(top.length / 2));
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.p{fill:#30a14e;font-weight:600}</style>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.t{font:12px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',monospace;fill:#8b949e}.p{fill:#30a14e;font-weight:600}</style>${body}</svg>`;
 }
 
 if (require.main === module) {

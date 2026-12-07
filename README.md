@@ -43,4 +43,4 @@
 
 <br>
 
-<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game44" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
+<img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game45" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />

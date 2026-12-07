@@ -6,7 +6,7 @@ CT, OUT = sys.argv[1], sys.argv[2]
 KST = dt.timezone(dt.timedelta(hours=9))
 G, G1, G3 = '#28cc69', '#8cf2a1', '#19813c'   # 기본과 형광의 중간 톤
 GR = ['#a1f4b3', '#46db73', '#2aba5a', '#1b8841']
-F = "'Segoe UI','Malgun Gothic',-apple-system,sans-serif"
+F = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"  # 프로필 전체 공통: 영어는 시스템 UI 글꼴, 한국어는 Apple SD 고딕 Neo / 맑은 고딕
 TH = [0, 10, 30, 60, 120, 250]   # 나무 단계별 누적 풀이 수
 NAMES = ['씨앗', '새싹', '묘목', '어린 나무', '나무', '큰 나무']
 def esc(s): return html.escape(str(s), quote=False)

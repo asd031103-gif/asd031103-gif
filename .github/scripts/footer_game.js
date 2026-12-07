@@ -28,7 +28,7 @@ const F = {
 };
 const glyph = (ch, x, y, p, col) => (F[ch] || F.O).split(" ").map((row, r) => [...row].map((b, k) => (b === "1" ? `<rect x="${+(x + k * p).toFixed(2)}" y="${+(y + r * p).toFixed(2)}" width="${+(p * 0.85).toFixed(2)}" height="${+(p * 0.85).toFixed(2)}" fill="${col}"/>` : "")).join("")).join("");
 const blk = (x, y, c, s = 10, extra = "") => `<rect x="${x}" y="${y}" width="${s - 1}" height="${s - 1}" rx="${s / 4}" fill="${c}"${extra}/>`;
-const label = (x, y, t, c = "#8b949e") => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 9px ui-monospace,Consolas,monospace" fill="${c}">${esc(t)}</text>`;
+const label = (x, y, t, c = "#8b949e") => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 9px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',monospace" fill="${c}">${esc(t)}</text>`;
 // 블럭을 치면 이름 위로 함께 튀어나오는 작은 야광 별
 const popStar = (cx, y) => ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."].map((row, r) => [...row].map((ch, k) => (ch === "." ? "" : `<rect x="${(cx - 6.3 + k * 1.4).toFixed(1)}" y="${(y + r * 1.4).toFixed(1)}" width="1.45" height="1.45" fill="#fff12e"/>`)).join("")).join("").replace(/^/, '<g filter="url(#glow)">') + "</g>";
 const sizeTxt = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1) + "MB" : kb + "KB");
@@ -220,7 +220,7 @@ function render(base, projects) {
     flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${i % 2 ? "#dcecff" : "#f2f8ff"}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
   }
   css += `.q{opacity:0;animation-duration:20s;animation-timing-function:linear;animation-iteration-count:infinite}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style><g transform="translate(${(427 - (lx - 24) / 2 - 2).toFixed(1)} ${TXT + 36})">${leg}</g><g transform="translate(${tdx.toFixed(1)} ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${caps}${o}</g>${flakes}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style><g transform="translate(${(427 - (lx - 24) / 2 - 2).toFixed(1)} ${TXT + 36})">${leg}</g><g transform="translate(${tdx.toFixed(1)} ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${caps}${o}</g>${flakes}</svg>`;
 }
 
 // 자체 확인
