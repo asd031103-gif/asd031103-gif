@@ -6,7 +6,10 @@
 
 ## <img src="icons/me.svg" width="18" height="18"> About Me
 
-<img src="about.svg" width="100%" alt="Web Engineering · Hansung Univ. — React로 화면을 만들고, Python으로 AI 결과를 검증해요. 요즘은 Python · Java로 매일 알고리즘을, SQL로 쿼리를 연습해요." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=dark" />
+  <img src="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=light" height="44" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
+</picture>
 
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
@@ -41,6 +44,6 @@
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
-<br>
+<br><br><br>
 
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/footer.svg?v=game45" width="100%" alt="Pixel platformer footer — hitting project blocks (brick row length = code size) then a goal flag, thanks for visiting" />
