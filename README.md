@@ -8,10 +8,7 @@
 
 Web Engineering Student @ Hansung Univ.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=dark" />
-  <img src="https://skillicons.dev/icons?i=py,java,js,react,fastapi,mysql,html,css,git&theme=light" height="44" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
-</picture>
+<img src="skills.svg" alt="Python · Java · JavaScript · React · FastAPI · MySQL · HTML · CSS · Git" />
 
 ## <img src="icons/proj.svg?v=2" width="18" height="18"> Projects
 
