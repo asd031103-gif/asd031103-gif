@@ -178,7 +178,7 @@ function render(base, projects) {
   const pop = (cls, t, inner) => { css += `.${cls}{opacity:0;animation:${cls} ${T}s infinite}@keyframes ${cls}{0%,${t.toFixed(1)}%{opacity:0;transform:none}${(t + 1).toFixed(1)}%{opacity:1}${(t + 7).toFixed(1)}%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}`; return `<g class="${cls}">${inner}</g>`; };
   // 코인: 3개만
   [192, 206, 220].forEach((x, i) => {
-    const t = tAt(x), y = g(x) - 24;
+    const t = tAt(x), y = g(x) - 30;
     css += `.cn${i}{animation:cn${i} ${T}s infinite}@keyframes cn${i}{0%,${(t - 0.4).toFixed(1)}%{opacity:1;transform:none}${(t + 1.5).toFixed(1)}%{opacity:0;transform:translateY(-10px)}97%{opacity:0;transform:none}100%{opacity:1}}`;
     o += `<g class="cn${i}"><rect x="${x}" y="${y}" width="8" height="10" rx="3" fill="#f2c94c" stroke="#c99a12"/><rect x="${x + 3}" y="${y + 2.5}" width="2" height="5" fill="#fff7c2"/></g>`;
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
