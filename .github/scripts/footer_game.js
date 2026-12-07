@@ -9,7 +9,7 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [150, 545];
-const LIFT = [18, 3];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
+const LIFT = [28, 3];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
@@ -55,8 +55,8 @@ function render(base, projects) {
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e));
-  // 버섯은 골짜기 바닥으로 (가운데에서 살짝 비껴) (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
-  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x - 168).toFixed(1)}"`);
+  // 버섯은 D 블럭과 깃발 사이 평평한 땅으로 (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
+  for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 77).toFixed(1)}"`);
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
   // 땅 윗면을 배너처럼 울퉁불퉁하게: 열마다 한 칸 빼거나 한두 칸 더 쌓음
@@ -155,7 +155,7 @@ function render(base, projects) {
     "..rrrrrr..", "...wwwrr..", "t.wwwwww.t", ".twwkwwwt.", "..wwwwww..", ".wwwwkwww.", ".wwwwwwww.", "..wwwwww..",
   ];
   const SC = { w: "#f2f8ff", k: "#30363d", n: "#f0883e", r: "#e5534b", t: "#7a5c48" };
-  const smx = 640, smy = Math.min(g(smx), g(smx + 10), g(smx + 19)) - SNOWMAN.length * 2; // 평평한 땅 위, 발밑 가장 높은 땅에 맞춤
+  const smx = 400, smy = Math.min(g(smx), g(smx + 10), g(smx + 19)) - SNOWMAN.length * 2; // 평평한 땅 위, 발밑 가장 높은 땅에 맞춤
   o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
@@ -192,7 +192,17 @@ function render(base, projects) {
   });
 
   // 걷기: 땅 높이 따라가고, 다음 지점이 왼쪽이면 뒤집기
-  const kf = pts.map(([t, x, j = 0]) => `${t}%{transform:translate(${x}px,${g(x + CW / 2) - CH - j}px)}`).join("");
+  // 걷는 길을 10px마다 쪼개서 잔디 높이를 그대로 따라가게 (잔디 속으로 파고들지 않게)
+  const foot = (x) => Math.min(g(x + 3), g(x + CW - 3));
+  const path = [];
+  pts.forEach(([t, x, j = 0], i) => {
+    path.push([t, x, j]);
+    const n = pts[i + 1];
+    if (!n || j || (n[2] || 0)) return;
+    const steps = Math.floor(Math.abs(n[1] - x) / 10);
+    for (let k = 1; k < steps; k++) path.push([+(t + ((n[0] - t) * k) / steps).toFixed(2), x + ((n[1] - x) * k) / steps, 0]);
+  });
+  const kf = path.map(([t, x, j = 0]) => `${t}%{transform:translate(${x.toFixed(1)}px,${foot(x) - CH - j}px)}`).join("");
   let fk = "";
   pts.forEach(([t, x], i) => { const n = pts[i + 1]; if (n && n[1] !== x) fk += `${t}%{transform:scaleX(${n[1] < x ? -1 : 1})}`; });
   css += `.w{animation:w ${T}s infinite}@keyframes w{${kf}}.flip{transform-box:fill-box;transform-origin:center;animation:wf ${T}s steps(1) infinite}@keyframes wf{${fk}}`;
