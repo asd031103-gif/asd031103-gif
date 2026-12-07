@@ -52,11 +52,11 @@ function render(base, projects) {
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e));
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
-  // 땅 색: 무늬 없이 땅 모양을 따라 층으로만
-  const LAYER = ['#5fd474', '#55c56b', '#4bb662', '#41a759', '#379850', '#2d8947', '#237a3e']; // 위 밝은 초록 → 아래로 갈수록 진하게
+  // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
-    const d = Math.min(LAYER.length - 1, Math.round((+y - colTop[x]) / 10)); // 위에서 몇 칸
-    return `<rect x="${x}" y="${y}" width="9"${mid}fill="${LAYER[d]}"`;
+    const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
+    const v = Math.min(3, Math.floor(d * 0.55) + (lr() < 0.4 ? 1 : 0));
+    return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
   })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
   for (const m of land.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="9"[^>]*fill="(#\w+)"/g)) if (top[+m[1]] === undefined || +m[2] < top[+m[1]]) { top[+m[1]] = +m[2]; topFill[+m[1]] = m[3]; }
@@ -112,29 +112,22 @@ function render(base, projects) {
   css += `.clr{animation:clr ${T}s infinite}@keyframes clr{0%,80%{opacity:0}81%,94%{opacity:1}96%,100%{opacity:0}}`;
   css += `.vis{animation:vis ${T}s infinite}@keyframes vis{0%,89%{opacity:1}90%,99%{opacity:0}100%{opacity:1}}`;
 
-  // ── 볼거리: 구름(처음) · 코인 · 버그 밟기 · 별(중간) · 불꽃놀이(골인) — 서로 떨어뜨려 빈 곳은 비워 둠 ──
+  // ── 볼거리: 코인 · 별 · 불꽃놀이(골인) — 서로 떨어뜨려 빈 곳은 비워 둠 ──
   const tAt = (x) => { // 캐릭터가 x를 지나는 시점(%)
     for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (xb > xa && x >= xa && x <= xb) return a + ((x - xa) / (xb - xa)) * (b - a); }
     return 50;
   };
   const px = (rows, ox, oy, p, C) => rows.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${ox + k * p}" y="${oy + r * p}" width="${p}" height="${p}" fill="${C[c]}"/>`)).join("")).join("");
   const pop = (cls, t, inner) => { css += `.${cls}{opacity:0;animation:${cls} ${T}s infinite}@keyframes ${cls}{0%,${t.toFixed(1)}%{opacity:0;transform:none}${(t + 1).toFixed(1)}%{opacity:1}${(t + 7).toFixed(1)}%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}`; return `<g class="${cls}">${inner}</g>`; };
-  // 구름: 왼쪽·가운데 하늘에만 3개, 아주 천천히
-  const CLOUD = ["..www...", ".wwwwww.", "wwwwwwww"];
-  [[40, -30, 70], [300, -42, 90], [470, -18, 80]].forEach(([x, y, d]) => { o += `<g opacity=".95"><animateTransform attributeName="transform" type="translate" values="0 0;50 0;0 0" dur="${d}s" repeatCount="indefinite"/>${px(CLOUD, x, y, 4, { w: "#eef5ff" })}</g>`; });
-  // 코인: 두 군데에 3개씩만
-  [222, 236, 250, 508, 522, 536].forEach((x, i) => {
+  // 코인: 3개만
+  [222, 236, 250].forEach((x, i) => {
     const t = tAt(x), y = g(x) - 24;
     css += `.cn${i}{animation:cn${i} ${T}s infinite}@keyframes cn${i}{0%,${(t - 0.4).toFixed(1)}%{opacity:1;transform:none}${(t + 1.5).toFixed(1)}%{opacity:0;transform:translateY(-10px)}97%{opacity:0;transform:none}100%{opacity:1}}`;
     o += `<g class="cn${i}"><rect x="${x}" y="${y}" width="8" height="10" rx="3" fill="#f2c94c" stroke="#c99a12"/><rect x="${x + 3}" y="${y + 2.5}" width="2" height="5" fill="#fff7c2"/></g>`;
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
-  // 버그: 골짜기에서 어슬렁 → 캐릭터가 밟으면 납작 + BUG FIXED +1
-  const BUG = [".k...k.", "..k.k..", ".rrrrr.", "rrwrwrr", "rrrrrrr", ".k.k.k."], bx = 400, tb = tAt(bx), byy = g(bx) - 12;
-  css += `.bug{transform-box:fill-box;transform-origin:bottom;animation:bug ${T}s infinite}@keyframes bug{0%{transform:translateX(-16px)}${(tb - 1).toFixed(1)}%{transform:translateX(0)}${tb.toFixed(1)}%,${(tb + 8).toFixed(1)}%{transform:scaleY(.3);opacity:1}${(tb + 10).toFixed(1)}%,96%{opacity:0;transform:scaleY(.3)}100%{opacity:1;transform:translateX(-16px)}}`;
-  o += `<g class="bug">${px(BUG, bx, byy, 2, { k: "#30363d", r: "#8957e5", w: "#fff" })}</g>` + pop("bf", tb, label(bx + 7, byy - 6, "BUG FIXED +1", "#8957e5"));
-  // 별: 오른쪽 언덕 위에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 6), sy = g(sx2) - 34;
+  // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
+  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 6), sy = g(sx2) - 62;
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-6px)}}`;
   o += `<g class="st"><g class="sb">${px(STAR, sx2, sy, 2, { y: "#ffd33d" })}<rect x="${sx2 + 6}" y="${sy + 4}" width="2" height="2" fill="#fff"/></g></g>` + pop("sl", ts, label(sx2 + 7, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 CLEAR! 때 5개, 색·크기·시점 제각각 (윗줄 글씨는 피해서)
