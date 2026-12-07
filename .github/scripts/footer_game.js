@@ -60,7 +60,7 @@ function render(base, projects) {
     if (keep.has(x)) continue;
     const r = lr(), n = raw.filter((e) => e.includes(`<rect x="${x}" y=`) && e.includes('width="9"')).length;
     if (r < 0.25 && n > 2) { const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
-    else if (r > 0.62) { const k = r > 0.9 ? 2 : 1; for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
+    else if (r > 0.8) { const k = 1; /* 한 칸만, 가끔 */ for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
   }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
