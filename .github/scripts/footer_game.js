@@ -74,7 +74,7 @@ function render(base, projects) {
   }
   // 깃발 밑은 평평하게 채워서 깃발이 땅에 단단히 서게
   {
-    const xs = [-30, -20, -10, 0, 10].map((d) => String(Math.round((GX + d) / 10) * 10)).filter((x) => colTop[x] !== undefined);
+    const xs = [-30, -20, -10, 0].map((d) => String(Math.round((GX + d) / 10) * 10)).filter((x) => colTop[x] !== undefined);
     const tgt = Math.min(...xs.map((x) => colTop[x]));
     for (const x of xs) while (colTop[x] > tgt) { colTop[x] -= 10; raw.push(`<rect x="${x}" y="${colTop[x]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
   }
@@ -130,7 +130,7 @@ function render(base, projects) {
   o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
-  const gy = Math.min(...[-30, -20, -10, 0, 10].map((d) => g(GX + d))), ph = 58, ptop = gy - ph; // 깃발·받침이 옆 땅에 안 겹치게 가장 높은 땅에 맞춤
+  const gy = Math.min(...[-30, -20, -10, 0].map((d) => g(GX + d))), ph = 58, ptop = gy - ph; // 깃발·받침이 옆 땅에 안 겹치게 가장 높은 땅에 맞춤
   o += blk(GX - 6, gy - 10, "#8b949e", 12) + `<rect x="${GX - 1}" y="${ptop}" width="2.4" height="${ph - 10}" fill="#8b949e"/><rect x="${GX - 3}" y="${ptop - 6}" width="7" height="7" rx="3.5" fill="#2da44e"/>`;
   o += `<g class="gf"><path d="M${GX - 1} ${gy - 22}h-22l6 5-6 5h22z" fill="#2da44e"/></g>`;
   o += `<g class="clr" opacity="0">${label(GX - 62, ptop + 4, "CLEAR!", "#2da44e")}${label(GX - 62, ptop + 14, `${projects.length} PROJECTS`)}</g>`;
@@ -154,14 +154,14 @@ function render(base, projects) {
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
   // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["....y....", "...yyy...", "yyyyyyyyy", ".yykykyy.", "..pyyyp..", ".yyy.yyy.", ".yy...yy."], sx2 = 655, ts = tAt(sx2 + 12), sy = g(sx2) - 56;
+  const STAR = ["....y....", "...yyy...", "yyyyyyyyy", ".yykykyy.", "..pyyyp..", ".yyy.yyy.", ".yy...yy."], sx2 = 655, ts = tAt(sx2 + 10), sy = g(sx2) - 54;
   { // 별 밑에서 점프해서 머리로 먹고 감
     const xAt = (t) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (t >= a && t <= b) return xa + ((xb - xa) * (t - a)) / (b - a || 1); } return sx2; };
     const before = [ts - 2.5, Math.round(xAt(ts - 2.5))], after = [ts + 2.5, Math.round(xAt(ts + 2.5))];
-    pts.push(before, [ts, sx2 + 12 - CW / 2, 22], after); pts.sort((p, q) => p[0] - q[0]);
+    pts.push(before, [ts, sx2 + 10 - CW / 2, 22], after); pts.sort((p, q) => p[0] - q[0]);
   }
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-5px) rotate(6deg)}}.sb{transform-box:fill-box;transform-origin:center}`;
-  o += `<g class="st"><g class="sb">${STAR.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${sx2 + k * 2.6}" y="${sy + r * 2.6}" width="2.75" height="2.75" fill="${{ y: "#ffd33d", k: "#5b3a22", p: "#ff9eb5" }[c]}"/>`)).join("")).join("")}</g></g>` + pop("sl", ts, label(sx2 + 12, sy - 4, "STAR!", "#e3a008"));
+  o += `<g class="st"><g class="sb">${STAR.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${sx2 + k * 2.2}" y="${sy + r * 2.2}" width="2.25" height="2.25" fill="${{ y: "#ffd33d", k: "#5b3a22", p: "#ff9eb5" }[c]}"/>`)).join("")).join("")}</g></g>` + pop("sl", ts, label(sx2 + 10, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
   [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
