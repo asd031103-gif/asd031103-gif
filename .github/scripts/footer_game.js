@@ -103,7 +103,7 @@ function render(base, projects) {
     if (pos.length) {
       const x0 = Math.min(...pos.map((p) => p[0])), x1 = Math.max(...pos.map((p) => p[0])) + 2.4, bot = Math.max(...pos.map((p) => p[1])) + 2.4;
       const cols = Object.keys(colTop).filter((x) => +x + 9 > x0 && +x < x1), grd = Math.min(...cols.map((x) => colTop[x]));
-      const dy = grd - bot;
+      const dy = grd - bot - 3; // 잔디 위로 살짝 띄움
       for (const k of idx) raw[k] = raw[k].replace(/ y="([\d.]+)"/, (m, y) => ` y="${(+y + dy).toFixed(1)}"`);
     }
   }
