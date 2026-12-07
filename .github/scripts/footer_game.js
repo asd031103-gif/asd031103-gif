@@ -30,7 +30,7 @@ const glyph = (ch, x, y, p, col) => (F[ch] || F.O).split(" ").map((row, r) => [.
 const blk = (x, y, c, s = 10, extra = "") => `<rect x="${x}" y="${y}" width="${s - 1}" height="${s - 1}" rx="${s / 4}" fill="${c}"${extra}/>`;
 const label = (x, y, t, c = "#8b949e") => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 9px ui-monospace,Consolas,monospace" fill="${c}">${esc(t)}</text>`;
 // 블럭을 치면 이름 위로 함께 튀어나오는 작은 야광 별
-const popStar = (cx, y) => ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."].map((row, r) => [...row].map((ch, k) => (ch === "." ? "" : `<rect x="${(cx - 9.9 + k * 2.2).toFixed(1)}" y="${(y + r * 2.2).toFixed(1)}" width="2.25" height="2.25" fill="#fff12e"/>`)).join("")).join("").replace(/^/, '<g filter="url(#glow)">') + "</g>";
+const popStar = (cx, y) => ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."].map((row, r) => [...row].map((ch, k) => (ch === "." ? "" : `<rect x="${(cx - 11.7 + k * 2.6).toFixed(1)}" y="${(y + r * 2.6).toFixed(1)}" width="2.65" height="2.65" fill="#fff12e"/>`)).join("")).join("").replace(/^/, '<g filter="url(#glow)">') + "</g>";
 const sizeTxt = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1) + "MB" : kb + "KB");
 
 // 빨간 모자 캐릭터 (2px 칸, 오른쪽 보기)
@@ -131,7 +131,7 @@ function render(base, projects) {
     }
     for (let k = -(n >> 1); k <= n >> 1; k++) if (i === 1 || rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
-    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}${i === 0 ? popStar(x, by - 56) : ""}</g>`;
+    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}${i === 0 ? popStar(x, by - 61) : ""}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
     css += `.gm${i}{animation:gm${i} ${T}s infinite}@keyframes gm${i}{0%,${hit}%{opacity:0;transform:none}${hit + 2}%{opacity:1;transform:translateY(-6px)}${hit + 16}%{opacity:1;transform:translateY(-6px)}${hit + 20}%,100%{opacity:0;transform:translateY(-6px)}}`;
     const sx = x - CW / 2;
@@ -157,7 +157,8 @@ function render(base, projects) {
   css += `.clr{animation:clr ${T}s infinite}@keyframes clr{0%,80%{opacity:0}81%,94%{opacity:1}96%,100%{opacity:0}}`;
   css += `.vis{animation:vis ${T}s infinite}@keyframes vis{0%,89%{opacity:1}90%,99%{opacity:0}100%{opacity:1}}`;
 
-  // ── 볼거리: 코인 · 별 · 불꽃놀이(골인) — 서로 떨어뜨려 빈 곳은 비워 둠 ──
+  // ── 볼거리: 코인 · 불꽃놀이(골인)
+  o += `<defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`; // 야광 별 빛 번짐 — 서로 떨어뜨려 빈 곳은 비워 둠 ──
   const tAt = (x) => { // 캐릭터가 x를 지나는 시점(%)
     for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (xb > xa && x >= xa && x <= xb) return a + ((x - xa) / (xb - xa)) * (b - a); }
     return 50;
@@ -171,15 +172,6 @@ function render(base, projects) {
     o += `<g class="cn${i}"><rect x="${x}" y="${y}" width="8" height="10" rx="3" fill="#f2c94c" stroke="#c99a12"/><rect x="${x + 3}" y="${y + 2.5}" width="2" height="5" fill="#fff7c2"/></g>`;
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
-  // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."], sx2 = 700, ts = tAt(sx2 + 10), sy = g(sx2) - 54;
-  { // 별 밑에서 점프해서 머리로 먹고 감
-    const xAt = (t) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (t >= a && t <= b) return xa + ((xb - xa) * (t - a)) / (b - a || 1); } return sx2; };
-    const before = [ts - 2.5, Math.round(xAt(ts - 2.5))], after = [ts + 2.5, Math.round(xAt(ts + 2.5))];
-    pts.push(before, [ts, sx2 + 10 - CW / 2, 22], after); pts.sort((p, q) => p[0] - q[0]);
-  }
-  css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-5px) rotate(6deg)}}.sb{transform-box:fill-box;transform-origin:center}`;
-  o += `<defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="st"><g class="sb" filter="url(#glow)">${STAR.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${sx2 + k * 2.2}" y="${sy + r * 2.2}" width="2.25" height="2.25" fill="${{ y: "#fff12e", k: "#5b3a22", p: "#ff9eb5" }[c]}"/>`)).join("")).join("")}</g></g>` + pop("sl", ts, label(sx2 + 10, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
   [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
