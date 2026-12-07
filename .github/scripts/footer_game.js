@@ -10,7 +10,7 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [150, 470];
 const LIFT = [18, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
-const GX = 780;                              // 골 깃대 x
+const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 12;                   // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
 const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
@@ -46,11 +46,12 @@ function render(base, projects) {
   const parts = base.slice(head.length).replace(style, "").replace(/<\/svg>\s*$/, "").match(/<rect[^>]*\/>|<[^>]+>[^<]*<\/[^>]+>|<[^>]+\/>/g) || [];
   const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
   const isFlake = (e) => /class="fl"/.test(e);  // 원래 짧게 떨어지던 눈 → 배너처럼 새로 그림
-  const isMush = (e) => /width="1\.4"/.test(e);  // x≈300 작은 버섯 → 눈사람으로 바꿈
+  const isMush = (e) => /width="1\.4"/.test(e);
+  const nearFlag = (e) => { const m = e.match(/<rect x="([\d.]+)" y="[\d.]+" width="1\.6"/); return m && +m[1] > GX - 40 && +m[1] < GX + 10; }; // 깃발 천에 가리는 작은 장식은 뺌  // x≈300 작은 버섯 → 눈사람으로 바꿈
   let ls = 3;
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
-  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e));
+  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e));
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
   // 땅 윗면을 배너처럼 울퉁불퉁하게: 열마다 한 칸 빼거나 한두 칸 더 쌓음
