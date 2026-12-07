@@ -160,7 +160,7 @@ function render(base, projects) {
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
   // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["....y....", "...yyy...", "yyyyyyyyy", ".yyyyyyy.", "..yyyyy..", ".yyy.yyy.", ".yy...yy."], sx2 = 655, ts = tAt(sx2 + 10), sy = g(sx2) - 54;
+  const STAR = ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."], sx2 = 655, ts = tAt(sx2 + 10), sy = g(sx2) - 54;
   { // 별 밑에서 점프해서 머리로 먹고 감
     const xAt = (t) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (t >= a && t <= b) return xa + ((xb - xa) * (t - a)) / (b - a || 1); } return sx2; };
     const before = [ts - 2.5, Math.round(xAt(ts - 2.5))], after = [ts + 2.5, Math.round(xAt(ts + 2.5))];
