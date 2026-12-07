@@ -78,6 +78,12 @@ function render(base, projects) {
     if (r < 0.06 && n > 2) { changed.add(x); const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
     else if (r > 2) { changed.add(x); const k = 1; /* 한 칸만, 가끔 */ for (let j = 1; j <= k; j++) raw.push(`<rect x="${x}" y="${colTop[x] - 10 * j}" width="9" height="9" rx="2.5" fill="#40c463"/>`); colTop[x] -= 10 * k; }
   }
+  // 동전 쪽 평평한 땅에 살짝 굴곡 (+ 한 칸 올림, - 한 칸 내림)
+  for (const [x, d] of [["170", 1], ["180", 1], ["210", -1], ["240", 1]]) {
+    if (colTop[x] === undefined) continue;
+    if (d > 0) { colTop[x] -= 10; raw.push(`<rect x="${x}" y="${colTop[x]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
+    else { const i = raw.findIndex((e) => e.startsWith(`<rect x="${x}" y="${colTop[x]}" width="9"`)); if (i >= 0) { raw.splice(i, 1); colTop[x] += 10; } }
+  }
   // 깃발 밑은 평평하게 채워서 깃발이 땅에 단단히 서게
   {
     const xs = [-30, -20, -10, 0].map((d) => String(Math.round((GX + d) / 10) * 10)).filter((x) => colTop[x] !== undefined);
