@@ -63,7 +63,9 @@ def grass_tree(s):
     return g
 COL = {0: GR[0], 1: GR[1], 2: GR[2], 3: GR[3], 't': '#c4915e', 'T': '#a8774a'}
 def tree_svg(s, cx, base, p):
-    return ''.join(f'<rect x="{cx + x * p:.1f}" y="{base + y * p - p:.1f}" width="{p - .8:.1f}" height="{p - .8:.1f}" rx="{p / 5:.1f}" fill="{COL[v]}"/>' for (x, y), v in grass_tree(s).items())
+    # 잎은 YUBIN 글자처럼 왼쪽→오른쪽 물결로 은은하게 반짝 (줄기는 가만히)
+    def leaf(x, y): return f' class="lf" style="animation-delay:{-(x + 8) * .14 - (-y) * .04:.2f}s"'
+    return ''.join(f'<rect x="{cx + x * p:.1f}" y="{base + y * p - p:.1f}" width="{p - .8:.1f}" height="{p - .8:.1f}" rx="{p / 5:.1f}" fill="{COL[v]}"' + (leaf(x, y) if v not in ('t', 'T') else '') + '/>' for (x, y), v in grass_tree(s).items())
 def pxbar(x, y, w, frac, n=20):
     cw = w / n
     return ''.join(f'<rect x="{x + i * cw:.1f}" y="{y}" width="{cw - 1.5:.1f}" height="8" rx="1.5" class="{"on" if i < round(frac * n) else "off"}"/>' for i in range(n))
@@ -97,7 +99,8 @@ CSS = (f"*{{margin:0;box-sizing:border-box}}.w{{font-family:{F};color:#57606a;he
        f"b{{color:{G3};font-weight:800}}.mk{{background:linear-gradient(transparent 58%,{G1} 58%,{G1} 92%,transparent 92%);padding:0 2px}}"
        ".s{font-size:13px;color:#8b949e;margin-top:14px;display:flex;align-items:center;gap:8px}"
        "@media (prefers-color-scheme:dark){.w{color:#9da7b3}b{color:#56d364}.mk{background:linear-gradient(transparent 58%,#1f6f3a 58%,#1f6f3a 92%,transparent 92%)}}")
-SVGCSS = (f".lv{{font:800 13px {F};fill:{G3}}}.sm{{font:11px {F};fill:#8b949e}}.on{{fill:{G}}}.off{{fill:#e5e7eb}}"
+SVGCSS = (".lf{animation:lf 2.6s ease-in-out infinite}@keyframes lf{0%,100%{opacity:1}50%{opacity:.6}}"
+          f".lv{{font:800 13px {F};fill:{G3}}}.sm{{font:11px {F};fill:#8b949e}}.on{{fill:{G}}}.off{{fill:#e5e7eb}}"
           "@media (prefers-color-scheme:dark){.lv{fill:#56d364}.off{fill:#30363d}}")
 text = (f'<div style="font-size:28px;line-height:1.6;padding:0 0 0 24px">지금은 <b class="mk">{esc(LES)}</b>을 배우는 중이고,<br/>'
         f'<b class="mk">{streak}일째</b> 매일 코드를 짜서 <b class="mk">{TOTAL}번</b> 통과했어요.</div>'
