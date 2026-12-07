@@ -52,11 +52,14 @@ function render(base, projects) {
   const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e));
   const colTop = {};
   for (const e of raw) { const m = e.match(/<rect x="([\d.]+)" y="([\d.]+)" width="9"/); if (m && (colTop[m[1]] === undefined || +m[2] < colTop[m[1]])) colTop[m[1]] = +m[2]; }
-  const colShift = {}; // 열마다 살짝 다른 밝기 → 줄무늬가 안 보이게
+  // 열마다 부드럽게 오르내리는 깊이 → 위는 연하고 아래로 갈수록 진한 층, 가끔만 한 칸씩 다른 색
+  const xs = Object.keys(colTop).map(Number).sort((p, q) => p - q), wave = {};
+  let wv = 0;
+  for (const x of xs) { wv = wv * 0.8 + (lr() - 0.5) * 0.5; wave[x] = wv; }
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
-    if (colShift[x] === undefined) colShift[x] = lr() * 1.6 - 0.8;
     const d = (+y - colTop[x]) / 10; // 위에서 몇 칸
-    const v = Math.round(Math.max(0, Math.min(3, 0.6 + d * 0.45 + colShift[x] + (lr() - 0.5) * 1.6)));
+    let v = Math.round(Math.max(0, Math.min(3, 0.8 + d * 0.7 + wave[x])));
+    if (lr() < 0.08) v = Math.max(0, Math.min(3, v + (lr() < 0.5 ? -1 : 1)));
     return `<rect x="${x}" y="${y}" width="9"${mid}fill="${GREENS[v]}"`;
   })).join(""), text = parts.filter(isText).join("");
   const top = {}, topFill = {};
@@ -72,7 +75,7 @@ function render(base, projects) {
     const h = [3.5, 4, 4.5, 5, 5.5][Math.floor(rand() * 5)], ww = w + Math.round(rand() * 6) - 2, dx = Math.round(rand() * 4) - 2;
     return `<rect x="${x - 0.5 + dx}" y="${y - h + 1}" width="${ww}" height="${h}" rx="2" fill="${SNW[nq++ % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
   };
-  for (const x of Object.keys(top).map(Number)) if (rand() > 0.3) caps += cap(x, top[x]); // 30%쯤은 비움
+  for (const x of Object.keys(top).map(Number)) if (rand() > 0.6) caps += cap(x, top[x]); // 군데군데만
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12, hit = 10 + i * 20;
@@ -85,7 +88,7 @@ function render(base, projects) {
       blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
         : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
     }
-    for (let k = -(n >> 1); k <= n >> 1; k++) if (rand() > 0.25) blocks += cap(x - 6 + k * 12, by, 12);
+    for (let k = -(n >> 1); k <= n >> 1; k++) if (rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
     o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
