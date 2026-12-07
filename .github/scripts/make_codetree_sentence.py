@@ -111,7 +111,7 @@ SVGCSS = (LEAF_CSS +
           f".lv{{font:800 13px {F};fill:{G3}}}.sm{{font:11px {F};fill:#8b949e}}.on{{fill:{G}}}.off{{fill:#e5e7eb}}"
           "@media (prefers-color-scheme:dark){.lv{fill:#56d364}.off{fill:#30363d}}")
 text = (f'<div style="font-size:28px;line-height:1.6;padding:0 0 0 24px">지금은 <b class="mk">{esc(LES)}</b>을 배우는 중이고,<br/>'
-        f'<b class="mk">{streak}일째</b> 매일 코드를 짜서 <b class="mk">{TOTAL}번</b> 통과했어요.</div>'
+        f'<b class="mk">{len(days)}일</b> 동안 코드를 짜서 <b class="mk">{TOTAL}번</b> 통과했어요.</div>'
         f'<div class="s" style="padding:0 24px">{spr}{esc(meta)}</div>')
 ex = (tree_svg(stage, 720, 132, 8) + f'<path d="M630 132H812" stroke="{G1}" stroke-width="3" stroke-linecap="round"/>'
       + T(720, 152, f'Lv.{stage + 1} {NAMES[stage]}', 'lv') + pxbar(640, 160, 160, frac)
@@ -121,4 +121,4 @@ H = 196
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="854" height="{H}" viewBox="0 0 854 {H}"><style>{SVGCSS}</style>{ex}'
        f'<foreignObject x="0" y="0" width="600" height="{H}"><div xmlns="http://www.w3.org/1999/xhtml" class="w"><style>{CSS}</style>{text}</div></foreignObject></svg>')
 open(OUT, 'w', encoding='utf-8').write(svg)
-print(f'{TOTAL} solved, streak {streak}, {LES}, stage {stage + 1} ({NAMES[stage]})')
+print(f'{TOTAL} solved, {len(days)} days, streak {streak}, {LES}, stage {stage + 1} ({NAMES[stage]})')
