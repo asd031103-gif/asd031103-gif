@@ -81,7 +81,7 @@ function render(base, projects) {
     const h = [3.5, 4, 4.5, 5, 5.5][Math.floor(rand() * 5)], ww = w + Math.round(rand() * 6) - 2, dx = Math.round(rand() * 4) - 2;
     return `<rect x="${x - 0.5 + dx}" y="${y - h + 1}" width="${ww}" height="${h}" rx="2" fill="${SNW[nq++ % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
   };
-  for (const x of Object.keys(top).map(Number)) if (rand() > 0.6) caps += cap(x, top[x]); // 군데군데만
+  for (const x of Object.keys(top).map(Number)) if (rand() > 0.48) caps += cap(x, top[x]); // 군데군데만
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12 - LIFT[i], hit = 10 + i * 20;
@@ -137,7 +137,12 @@ function render(base, projects) {
     o += pop(`cp${i}`, t, label(x + 4, y - 3, "+1", "#c99a12"));
   });
   // 별: 오른쪽 언덕 위 하늘에서 통통 튀며 반짝 → 캐릭터가 닿으면 STAR!
-  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 6), sy = g(sx2) - 62;
+  const STAR = ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", ".yy.yy.", "y.....y"], sx2 = 655, ts = tAt(sx2 + 6), sy = g(sx2) - 50;
+  { // 별 밑에서 점프해서 머리로 먹고 감
+    const xAt = (t) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, xa] = pts[i], [b, xb] = pts[i + 1]; if (t >= a && t <= b) return xa + ((xb - xa) * (t - a)) / (b - a || 1); } return sx2; };
+    const before = [ts - 2.5, Math.round(xAt(ts - 2.5))], after = [ts + 2.5, Math.round(xAt(ts + 2.5))];
+    pts.push(before, [ts, sx2 + 7 - CW / 2, 20], after); pts.sort((p, q) => p[0] - q[0]);
+  }
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-6px)}}`;
   o += `<g class="st"><g class="sb">${px(STAR, sx2, sy, 2, { y: "#ffd33d" })}<rect x="${sx2 + 6}" y="${sy + 4}" width="2" height="2" fill="#fff"/></g></g>` + pop("sl", ts, label(sx2 + 7, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 CLEAR! 때 5개, 색·크기·시점 제각각 (윗줄 글씨는 피해서)
