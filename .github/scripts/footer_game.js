@@ -123,7 +123,7 @@ function render(base, projects) {
   o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
-  const gy = g(GX), ph = 58, ptop = gy - ph;
+  const gy = Math.min(...[-30, -20, -10, 0, 10].map((d) => g(GX + d))), ph = 58, ptop = gy - ph; // 깃발·받침이 옆 땅에 안 겹치게 가장 높은 땅에 맞춤
   o += blk(GX - 6, gy - 10, "#8b949e", 12) + `<rect x="${GX - 1}" y="${ptop}" width="2.4" height="${ph - 10}" fill="#8b949e"/><rect x="${GX - 3}" y="${ptop - 6}" width="7" height="7" rx="3.5" fill="#2da44e"/>`;
   o += `<g class="gf"><path d="M${GX - 1} ${gy - 22}h-22l6 5-6 5h22z" fill="#2da44e"/></g>`;
   o += `<g class="clr" opacity="0">${label(GX - 62, ptop + 4, "CLEAR!", "#2da44e")}${label(GX - 62, ptop + 14, `${projects.length} PROJECTS`)}</g>`;
@@ -155,8 +155,8 @@ function render(base, projects) {
   }
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-6px)}}`;
   o += `<g class="st"><g class="sb">${px(STAR, sx2, sy, 2, { y: "#ffd33d" })}<rect x="${sx2 + 6}" y="${sy + 4}" width="2" height="2" fill="#fff"/></g></g>` + pop("sl", ts, label(sx2 + 7, sy - 4, "STAR!", "#e3a008"));
-  // 불꽃놀이: 깃발 CLEAR! 때 5개, 색·크기·시점 제각각 (윗줄 글씨는 피해서)
-  [[548, 8, 9, "#f778ba", 79], [622, -4, 15, "#40c463", 81], [700, 14, 7, "#ff9a1f", 83.5], [845, 6, 12, "#58a6ff", 85], [470, -14, 10, "#ffd33d", 87.5]].forEach(([cx, cy, R, c, dl], i) => {
+  // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
+  [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
     for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4; b += `<rect x="${(cx + Math.cos(a) * R - 1.5).toFixed(1)}" y="${(cy + Math.sin(a) * R - 1.5).toFixed(1)}" width="3" height="3" rx=".8" fill="${c}"/><rect x="${(cx + Math.cos(a + 0.4) * R * 0.5 - 1).toFixed(1)}" y="${(cy + Math.sin(a + 0.4) * R * 0.5 - 1).toFixed(1)}" width="2" height="2" fill="${c}"/>`; }
     css += `.fw${i}{opacity:0;transform-origin:${cx}px ${cy}px;animation:fw${i} ${T}s infinite}@keyframes fw${i}{0%,${dl}%{opacity:0;transform:scale(.2)}${dl + 2}%{opacity:1;transform:scale(1)}${dl + 7}%{opacity:0;transform:scale(1.35)}100%{opacity:0}}`;
