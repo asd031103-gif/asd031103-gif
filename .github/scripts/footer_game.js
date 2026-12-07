@@ -144,7 +144,7 @@ function render(base, projects) {
     "..rrrrrr..", "...wwwrr..", "t.wwwwww.t", ".twwkwwwt.", "..wwwwww..", ".wwwwkwww.", ".wwwwwwww.", "..wwwwww..",
   ];
   const SC = { w: "#f2f8ff", k: "#30363d", n: "#f0883e", r: "#e5534b", t: "#7a5c48" };
-  const smx = 312, smy = g(321) - SNOWMAN.length * 2;
+  const smx = 636, smy = Math.min(g(smx), g(smx + 10), g(smx + 19)) - SNOWMAN.length * 2; // 평평한 땅 위, 발밑 가장 높은 땅에 맞춤
   o += SNOWMAN.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${smx + k * 2}" y="${smy + r * 2}" width="2" height="2" fill="${SC[c]}"${c === "w" ? ' stroke="#a9cdf0" stroke-width=".25"' : ""}/>`)).join("")).join("");
 
   // 골 깃대: 점프해서 매달려 미끄러져 내려오면 깃발이 올라가고 CLEAR!
