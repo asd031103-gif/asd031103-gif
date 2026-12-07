@@ -9,7 +9,7 @@ const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = p
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
 const SPOT = [140, 530];
-const LIFT = [18, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
+const LIFT = [18, 3];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 2;                    // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
@@ -95,6 +95,17 @@ function render(base, projects) {
     const k = String(x), pk = String(x - 10);
     if (colTop[k] === undefined || colTop[pk] === undefined) continue;
     while (colTop[k] > colTop[pk] + 10) { colTop[k] -= 10; raw.push(`<rect x="${k}" y="${colTop[k]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
+  }
+  // 버섯을 발밑 잔디 위에 딱 붙게
+  {
+    const idx = raw.map((e, k) => (/width="2\.4"/.test(e) ? k : -1)).filter((k) => k >= 0);
+    const pos = idx.map((k) => raw[k].match(/<rect x="([\d.]+)" y="([\d.]+)"/)).map((m) => [+m[1], +m[2]]);
+    if (pos.length) {
+      const x0 = Math.min(...pos.map((p) => p[0])), x1 = Math.max(...pos.map((p) => p[0])) + 2.4, bot = Math.max(...pos.map((p) => p[1])) + 2.4;
+      const cols = Object.keys(colTop).filter((x) => +x + 9 > x0 && +x < x1), grd = Math.min(...cols.map((x) => colTop[x]));
+      const dy = grd - bot;
+      for (const k of idx) raw[k] = raw[k].replace(/ y="([\d.]+)"/, (m, y) => ` y="${(+y + dy).toFixed(1)}"`);
+    }
   }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
