@@ -8,7 +8,7 @@ const fs = require("fs");
 const [USER = "asd031103-gif", BASE = "footer_base.svg", OUT = "footer.svg"] = process.argv.slice(2);
 
 const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대로 왼쪽부터)
-const SPOT = [140, 540];
+const SPOT = [140, 530];
 const LIFT = [18, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 770;                              // 골 깃대 x
 const DOWN = 92, TXT = 12;                   // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
@@ -47,11 +47,12 @@ function render(base, projects) {
   const isText = (e) => /width="2\.13"/.test(e); // THANKS FOR VISITING 점 글씨
   const isFlake = (e) => /class="fl"/.test(e);  // 원래 짧게 떨어지던 눈 → 배너처럼 새로 그림
   const isMush = (e) => /width="1\.4"/.test(e);
+  const leftMush = (e) => { const m = e.match(/<rect x="([\d.]+)" y="[\d.]+" width="2"/); return m && +m[1] < 130; }; // 맨 왼쪽 버섯은 뺌
   const nearFlag = (e) => { const m = e.match(/<rect x="([\d.]+)" y="[\d.]+" width="1\.6"/); return m && +m[1] > GX - 40 && +m[1] < GX + 10; }; // 깃발 천에 가리는 작은 장식은 뺌  // x≈300 작은 버섯 → 눈사람으로 바꿈
   let ls = 3;
   const lr = () => ((ls = (ls * 9301 + 49297) % 233280) / 233280);
   const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39"];
-  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e));
+  const raw = parts.filter((e) => !isText(e) && !isFlake(e) && !isMush(e) && !nearFlag(e) && !leftMush(e));
   // 오른쪽 버섯을 D 블럭 옆으로 옮겨 한 무리로 (간격에 리듬: 모인 곳은 모이고 빈 곳은 비게)
   for (let k = 0; k < raw.length; k++) if (/width="2\.4"/.test(raw[k])) raw[k] = raw[k].replace(/<rect x="([\d.]+)"/, (m, x) => `<rect x="${(+x + 30).toFixed(1)}"`);
   const colTop = {};
