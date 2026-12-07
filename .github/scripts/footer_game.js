@@ -127,7 +127,7 @@ function render(base, projects) {
     const h = [3.5, 4, 4.5, 5, 5.5][Math.floor(rand() * 5)], ww = w + Math.round(rand() * 6) - 2, dx = Math.round(rand() * 4) - 2;
     return `<rect x="${x - 0.5 + dx}" y="${y - h + 1}" width="${ww}" height="${h}" rx="2" fill="${SNW[nq++ % 2]}" stroke="#a9cdf0" stroke-width=".9"/>`;
   };
-  for (const x of Object.keys(top).map(Number)) if (rand() > 0.38) caps += cap(x, top[x]); // 군데군데만
+  for (const x of Object.keys(top).map(Number)) if (rand() > 0.6) caps += cap(x, top[x]); // 군데군데만
   const pts = [[0, 30]]; // [시점%, x, 점프 높이]
   projects.forEach((p, i) => {
     const x = SPOT[i], c = COLORS[p.lang] || "#8b949e", by = g(x) - CH - 14 - 12 - LIFT[i], hit = 10 + i * 20;
@@ -140,9 +140,9 @@ function render(base, projects) {
       blocks += k === 0 ? blk(bx, by, c, 12, ` stroke="#00000022"`) + glyph(p.name[0].toUpperCase(), bx + 3.3, by + 2.2, 1.1, "#fff")
         : blk(bx, by, "#c8805a", 12, ` stroke="#00000022"`) + `<rect x="${bx + 1}" y="${by + 5}" width="9" height=".8" fill="#8a5238"/><rect x="${bx + 5}" y="${by + 1}" width=".8" height="4" fill="#8a5238"/>`;
     }
-    for (let k = -(n >> 1); k <= n >> 1; k++) if (i === 1 || rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
+    for (let k = -(n >> 1); k <= n >> 1; k++) { rand(); } /* 블럭 위 눈 없음 (난수 순서 유지) */
     o += `<g class="bk${i}">${blocks}</g>`;
-    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}${i === 0 ? popStar(x, by - 47) : ""}</g>`;
+    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
     css += `.gm${i}{animation:gm${i} ${T}s infinite}@keyframes gm${i}{0%,${hit}%{opacity:0;transform:none}${hit + 2}%{opacity:1;transform:translateY(-6px)}${hit + 16}%{opacity:1;transform:translateY(-6px)}${hit + 20}%,100%{opacity:0;transform:translateY(-6px)}}`;
     const sx = x - CW / 2;
@@ -215,7 +215,7 @@ function render(base, projects) {
   const tdx = 427 - (Math.min(...txs) + Math.max(...txs) + 2) / 2;
   // 배너처럼 내리는 눈: 흰 눈 블럭이 위에서 바닥까지 천천히 비스듬히
   let flakes = "";
-  for (let i = 0; i < 24; i++) { // 위 배너(20개+잔디 22개)보다 적게, 가운데 카드(7~8개)보다는 많이
+  for (let i = 0; i < 12; i++) { // 위 배너(20개+잔디 22개)보다 적게, 가운데 카드(7~8개)보다는 많이
     const x = Math.round(rand() * 854), s = rand() < 0.5 ? 5 : 6, dur = (7 + rand() * 6).toFixed(1), del = (-rand() * 12).toFixed(1), drift = Math.round(-14 + rand() * 28);
     flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${i % 2 ? "#dcecff" : "#f2f8ff"}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
   }
