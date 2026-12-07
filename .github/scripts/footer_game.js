@@ -29,6 +29,8 @@ const F = {
 const glyph = (ch, x, y, p, col) => (F[ch] || F.O).split(" ").map((row, r) => [...row].map((b, k) => (b === "1" ? `<rect x="${+(x + k * p).toFixed(2)}" y="${+(y + r * p).toFixed(2)}" width="${+(p * 0.85).toFixed(2)}" height="${+(p * 0.85).toFixed(2)}" fill="${col}"/>` : "")).join("")).join("");
 const blk = (x, y, c, s = 10, extra = "") => `<rect x="${x}" y="${y}" width="${s - 1}" height="${s - 1}" rx="${s / 4}" fill="${c}"${extra}/>`;
 const label = (x, y, t, c = "#8b949e") => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 9px ui-monospace,Consolas,monospace" fill="${c}">${esc(t)}</text>`;
+// 블럭을 치면 이름 위로 함께 튀어나오는 작은 야광 별
+const popStar = (cx, y) => ["....y....", "....y....", "...yyy...", "yyyyyyyyy", "..yyyyy..", "..yyyyy..", ".yy...yy.", ".y.....y."].map((row, r) => [...row].map((ch, k) => (ch === "." ? "" : `<rect x="${(cx - 9.9 + k * 2.2).toFixed(1)}" y="${(y + r * 2.2).toFixed(1)}" width="2.25" height="2.25" fill="#fff12e"/>`)).join("")).join("").replace(/^/, '<g filter="url(#glow)">') + "</g>";
 const sizeTxt = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1) + "MB" : kb + "KB");
 
 // 빨간 모자 캐릭터 (2px 칸, 오른쪽 보기)
@@ -123,7 +125,7 @@ function render(base, projects) {
     }
     for (let k = -(n >> 1); k <= n >> 1; k++) if (i === 1 || rand() > 0.5) blocks += cap(x - 6 + k * 12, by, 12);
     o += `<g class="bk${i}">${blocks}</g>`;
-    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}</g>`;
+    o += `<g class="gm${i}" opacity="0"><rect x="${x - 3}" y="${by - 10}" width="6" height="6" rx="1.3" transform="rotate(45 ${x} ${by - 7})" fill="${c}" stroke="#fff" stroke-width=".8"/>${label(x, by - 26, p.name, c)}${label(x, by - 17, sizeTxt(p.kb))}${i === 0 ? popStar(x, by - 56) : ""}</g>`;
     css += `.bk${i}{animation:bk${i} ${T}s infinite}@keyframes bk${i}{0%,${hit - 1}%{transform:none}${hit}%{transform:translateY(-4px)}${hit + 2}%,100%{transform:none}}`;
     css += `.gm${i}{animation:gm${i} ${T}s infinite}@keyframes gm${i}{0%,${hit}%{opacity:0;transform:none}${hit + 2}%{opacity:1;transform:translateY(-6px)}${hit + 16}%{opacity:1;transform:translateY(-6px)}${hit + 20}%,100%{opacity:0;transform:translateY(-6px)}}`;
     const sx = x - CW / 2;
