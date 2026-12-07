@@ -11,7 +11,7 @@ const PROJECTS = ["SpecPilot", "Dogether"]; // 보여줄 프로젝트 (순서대
 const SPOT = [150, 470];
 const LIFT = [8, 8];                         // 블럭 줄을 땅에서 더 띄우는 높이 (프로젝트마다 다르게)                     // 블럭 줄 가운데 x
 const GX = 790;                              // 골 깃대 x
-const DOWN = 72, TXT = 22;                   // 풍경은 72 아래로, 글씨는 22만 → 글씨가 잔디에서 50px 위
+const DOWN = 92, TXT = 12;                   // 풍경은 92 아래로, 글씨는 12만 → 글씨·범례와 블럭 사이 여유
 const T = 14;                                // 한 바퀴 초
 const COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Shell: "#89e051", Kotlin: "#A97BFF", Go: "#00ADD8", Rust: "#dea584" };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -77,6 +77,12 @@ function render(base, projects) {
     const xs = [-30, -20, -10, 0].map((d) => String(Math.round((GX + d) / 10) * 10)).filter((x) => colTop[x] !== undefined);
     const tgt = Math.min(...xs.map((x) => colTop[x]));
     for (const x of xs) while (colTop[x] > tgt) { colTop[x] -= 10; raw.push(`<rect x="${x}" y="${colTop[x]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
+  }
+  // 깃발 오른쪽은 계단처럼 한 칸씩만 내려가게
+  for (let x = Math.round(GX / 10) * 10 + 10; x <= 850; x += 10) {
+    const k = String(x), pk = String(x - 10);
+    if (colTop[k] === undefined || colTop[pk] === undefined) continue;
+    while (colTop[k] > colTop[pk] + 10) { colTop[k] -= 10; raw.push(`<rect x="${k}" y="${colTop[k]}" width="9" height="9" rx="2.5" fill="#40c463"/>`); }
   }
   // 땅 색: 위 배너처럼 깃허브 잔디 4색을 칸마다 섞되, 아래로 갈수록 진하게
   const land = raw.map((e) => e.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="9"([^>]*?)fill="#\w+"( stroke="[^"]*" stroke-width="[^"]*")?/, (m, x, y, mid) => {
@@ -161,7 +167,7 @@ function render(base, projects) {
     pts.push(before, [ts, sx2 + 10 - CW / 2, 22], after); pts.sort((p, q) => p[0] - q[0]);
   }
   css += `.st{animation:st ${T}s infinite}@keyframes st{0%,${(ts - 0.5).toFixed(1)}%{opacity:1}${(ts + 1).toFixed(1)}%,97%{opacity:0}100%{opacity:1}}.sb{animation:sb .9s ease-in-out infinite alternate}@keyframes sb{to{transform:translateY(-5px) rotate(6deg)}}.sb{transform-box:fill-box;transform-origin:center}`;
-  o += `<g class="st"><g class="sb">${STAR.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${sx2 + k * 2.2}" y="${sy + r * 2.2}" width="2.25" height="2.25" fill="${{ y: "#ffd33d", k: "#5b3a22", p: "#ff9eb5" }[c]}"/>`)).join("")).join("")}</g></g>` + pop("sl", ts, label(sx2 + 10, sy - 4, "STAR!", "#e3a008"));
+  o += `<defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="st"><g class="sb" filter="url(#glow)">${STAR.map((row, r) => [...row].map((c, k) => (c === "." ? "" : `<rect x="${sx2 + k * 2.2}" y="${sy + r * 2.2}" width="2.25" height="2.25" fill="${{ y: "#fff12e", k: "#5b3a22", p: "#ff9eb5" }[c]}"/>`)).join("")).join("")}</g></g>` + pop("sl", ts, label(sx2 + 10, sy - 4, "STAR!", "#e3a008"));
   // 불꽃놀이: 깃발 근처에만 3개, 색·크기·시점 제각각
   [[GX - 92, ptop + 8, 9, "#ff9a1f", 80], [GX - 22, ptop - 8, 13, "#f778ba", 82.5], [GX + 44, ptop + 14, 10, "#58a6ff", 85]].forEach(([cx, cy, R, c, dl], i) => {
     let b = "";
@@ -179,6 +185,9 @@ function render(base, projects) {
   o += `<g class="w"><g class="vis">${hero}</g></g>`;
 
   const H = 130 + DOWN;
+  // 글씨 가운데 정렬: THANKS FOR VISITING을 가운데, 범례는 그 바로 아래 가운데
+  const txs = [...text.matchAll(/ x="([\d.]+)"/g)].map((m) => +m[1]);
+  const tdx = 427 - (Math.min(...txs) + Math.max(...txs) + 2) / 2;
   // 배너처럼 내리는 눈: 흰 눈 블럭이 위에서 바닥까지 천천히 비스듬히
   let flakes = "";
   for (let i = 0; i < 24; i++) { // 위 배너(20개+잔디 22개)보다 적게, 가운데 카드(7~8개)보다는 많이
@@ -186,7 +195,7 @@ function render(base, projects) {
     flakes += `<rect x="${x}" y="-8" width="${s}" height="${s}" rx="1.5" fill="${i % 2 ? "#dcecff" : "#f2f8ff"}" stroke="#a9cdf0" stroke-width=".9"><animateTransform attributeName="transform" type="translate" values="0 0;${drift} ${H + 12}" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/></rect>`;
   }
   css += `.q{opacity:0;animation-duration:20s;animation-timing-function:linear;animation-iteration-count:infinite}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style>${leg}<g transform="translate(0 ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${caps}${o}</g>${flakes}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="854" height="${H}" viewBox="0 0 854 ${H}">${style}<style>.lt{font:12px ui-monospace,Consolas,monospace;fill:#8b949e}.lp{fill:#30a14e;font-weight:600}${css}</style><g transform="translate(${(427 - (lx - 24) / 2 - 2).toFixed(1)} ${TXT + 36})">${leg}</g><g transform="translate(${tdx.toFixed(1)} ${TXT})">${text}</g><g transform="translate(0 ${DOWN})">${land}${caps}${o}</g>${flakes}</svg>`;
 }
 
 // 자체 확인
