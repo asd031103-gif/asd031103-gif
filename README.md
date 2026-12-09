@@ -40,10 +40,6 @@ Web Engineering Student @ Hansung Univ.
 
 <a href="https://github.com/asd031103-gif/solvesql"><img src="https://raw.githubusercontent.com/asd031103-gif/solvesql/main/sql.svg" width="100%" alt="solvesql ERD — solved, levels, today tables" /></a>
 
-## <img src="icons/goal.svg" width="18" height="18"> Goals
-
-<img src="goals.svg?v=3" width="100%" alt="겨울방학 목표: Codetree 200문제, solvesql 41문제, 매일 커밋, Codetree JavaScript 시작, 한국사능력검정 심화 1~2급, 정보처리기사 필기, SQLD, 책 3권 이상" />
-
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
 
