@@ -35,10 +35,10 @@ Web Engineering Student @ Hansung Univ.
 
 <a href="https://github.com/asd031103-gif/codetree"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/codetree.svg" width="100%" alt="Codetree — 지금 배우는 레슨과 자라는 잔디 나무" /></a>
 
-## <img src="icons/sql.svg" width="18" height="18"> solvesql
-[![solvesql](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/badge.json&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D&v=4)](https://github.com/asd031103-gif/solvesql) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/solvesql/main/today.json&style=flat-square&v=4)](https://github.com/asd031103-gif/solvesql)
+## <img src="icons/sql.svg" width="18" height="18"> SQLBolt
+[![SQLBolt](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/badge.json&style=flat-square&v=1)](https://github.com/asd031103-gif/sqlbolt) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/today.json&style=flat-square&v=1)](https://github.com/asd031103-gif/sqlbolt)
 
-<a href="https://github.com/asd031103-gif/solvesql"><img src="https://raw.githubusercontent.com/asd031103-gif/solvesql/main/sql.svg" width="100%" alt="solvesql ERD — solved, levels, today tables" /></a>
+<a href="https://github.com/asd031103-gif/sqlbolt"><img src="https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/sqlbolt.svg" width="100%" alt="SQLBolt ERD — lesson, topics, today tables" /></a>
 
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
