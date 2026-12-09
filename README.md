@@ -35,10 +35,10 @@ Web Engineering Student @ Hansung Univ.
 
 <a href="https://github.com/asd031103-gif/codetree"><img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/codetree.svg" width="100%" alt="Codetree — 지금 배우는 레슨과 자라는 잔디 나무" /></a>
 
-## <img src="icons/sql.svg" width="18" height="18"> SQLBolt
-[![SQLBolt](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/badge.json&style=flat-square&v=1)](https://github.com/asd031103-gif/sqlbolt) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/today.json&style=flat-square&v=1)](https://github.com/asd031103-gif/sqlbolt)
+## <img src="icons/sql.svg" width="18" height="18"> Programmers SQL
+[![Programmers SQL](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/programmers/main/badge.json&style=flat-square&v=1)](https://github.com/asd031103-gif/programmers) [![Today](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/asd031103-gif/programmers/main/today.json&style=flat-square&v=1)](https://github.com/asd031103-gif/programmers)
 
-<a href="https://github.com/asd031103-gif/sqlbolt"><img src="https://raw.githubusercontent.com/asd031103-gif/sqlbolt/main/sqlbolt.svg" width="100%" alt="SQLBolt ERD — lesson, topics, today tables" /></a>
+<a href="https://github.com/asd031103-gif/programmers"><img src="https://raw.githubusercontent.com/asd031103-gif/programmers/main/sql.svg" width="100%" alt="Programmers SQL ERD — solution, levels, today tables" /></a>
 
 ## <img src="icons/lang.svg?v=2" width="18" height="18"> Top Languages
 <img src="https://raw.githubusercontent.com/asd031103-gif/asd031103-gif/main/langs.svg" alt="Top Languages" />
